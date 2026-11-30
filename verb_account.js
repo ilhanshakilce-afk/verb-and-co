@@ -3,7 +3,7 @@
    (verb_account.js)
    - Zero forced login popups: guests browse freely; login opens ONLY when
      clicking the top-right Human/Account icon (or visiting account.html).
-   - Email-only 1-time verification code (from concierge@verbandco.com.bd) with
+   - Email-only 1-time verification code (from concierge@verbanco.com.bd) with
      strict 60-second (01:00 -> 00:00) countdown & 4-digit OTP boxes.
    - Multi-user isolated profile & 3-year Purchase History DB keyed by
      Email + linked Bangladesh Phone Number (+880...).
@@ -16,7 +16,7 @@
   var GLOBAL_ORDERS_KEY = 'verb_global_orders_v1';
   var SESSION_KEY = 'verb_active_session_v1';
   var OTP_STATE_KEY = 'verb_pending_otp_v1';
-  var SENDER_EMAIL = 'concierge@verbandco.com.bd';
+  var SENDER_EMAIL = 'concierge@verbanco.com.bd';
   var OTP_TTL_MS = 120 * 1000; // Strict 2-minute (120 seconds) verification window
   var DEFAULT_OTP_DIGITS = 6;
   var YEAR_MS = 365.25 * 24 * 60 * 60 * 1000;

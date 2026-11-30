@@ -20,10 +20,10 @@ from typing import Any, Dict, List, Optional, Tuple
 
 
 DEFAULT_ALLOWED_DOMAINS = (
-    "verbandco.com.bd",
-    "www.verbandco.com.bd",
-    "verbandco-bd.com",
-    "www.verbandco-bd.com",
+    "verbanco.com.bd",
+    "www.verbanco.com.bd",
+    "verbanco-bd.com",
+    "www.verbanco-bd.com",
 )
 OFFICIAL_WHATSAPP_URL = "https://wa.me/8801774041984"
 OFFICIAL_INSTAGRAM_URL = "https://instagram.com/verbandco_bd"

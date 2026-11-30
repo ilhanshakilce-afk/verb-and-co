@@ -600,8 +600,8 @@ def test_csrf_proxy_origins_empty_logout_and_palette_previews_csp(live_server, m
         body={"email": "proxyok@example.com"},
         headers={
             "Host": "127.0.0.1:8000",
-            "X-Forwarded-Host": "verbandco.com.bd",
-            "Origin": "https://verbandco.com.bd",
+            "X-Forwarded-Host": "verbanco.com.bd",
+            "Origin": "https://verbanco.com.bd",
         },
     )
     # _is_loopback_dev checks Host header ("127.0.0.1" -> loopback dev), so returns 200 without SMTP
@@ -1157,7 +1157,7 @@ def test_phone_otp_login_sms_webotp_and_unverified_phone_idor_block(live_server,
     assert "previewCode" not in otp_meta  # Delivered via SMS provider -> zero preview leak!
     assert len(sent_sms) == 1
     assert sent_sms[0]["msisdn"] == "8801711223344"
-    m_code = re.search(r"@verbandco\.com\.bd #(\d{6})", sent_sms[0]["sms"])
+    m_code = re.search(r"@verbanco\.com\.bd #(\d{6})", sent_sms[0]["sms"])
     assert m_code is not None, f"Missing WebOTP tag in SMS: {sent_sms[0]['sms']}"
     sms_code = m_code.group(1)
 
@@ -1458,7 +1458,7 @@ def test_anti_spam_bot_layers_1_to_14(live_server, monkeypatch):
     s, hdrs, robots = _http_req(port, "GET", "/robots.txt")
     assert s == 200 and b"Disallow: /admin.html" in robots
     s, hdrs, sec_txt = _http_req(port, "GET", "/.well-known/security.txt")
-    assert s == 200 and b"mailto:security@verbandco-bd.com" in sec_txt
+    assert s == 200 and b"mailto:security@verbanco-bd.com" in sec_txt
     s, _, _ = _http_req(port, "GET", "/.env")
     assert s in (403, 404)
 
@@ -1576,7 +1576,7 @@ def test_ai_chatbot_phishing_injection_xss_idor_and_rate_limits(live_server, mon
         "https://bit.ly/verb-offer",
         "https://xn--urbin-esa.com/login",
         "https://192.168.1.10/pay",
-        "https://verbandco.com.bd@attacker.example/login",
+        "https://verbanco.com.bd@attacker.example/login",
         "javascript:alert(1)",
         "data:text/html,<script>alert(1)</script>",
         "/../admin.html",
@@ -1586,8 +1586,8 @@ def test_ai_chatbot_phishing_injection_xss_idor_and_rate_limits(live_server, mon
         assert verb_chat.is_allowlisted_chat_url(bad_url) is False, f"Should block URL: {bad_url}"
 
     for ok_url in (
-        "https://verbandco.com.bd/product.html?handle=backpack",
-        "https://www.verbandco.com.bd/checkout.html",
+        "https://verbanco.com.bd/product.html?handle=backpack",
+        "https://www.verbanco.com.bd/checkout.html",
         "https://wa.me/8801774041984",
         "/product.html?handle=crest-pouch",
         "/account.html?tab=support",
@@ -1813,17 +1813,17 @@ def test_owasp_top10_headers_ssrf_svg_csp_host_and_dns_shield(live_server, monke
 
     # 5. Host-header poisoning rejected in production when allowlist configured
     monkeypatch.setattr(verb_server, "VERB_ENV", "production")
-    monkeypatch.setenv("VERB_ALLOWED_ORIGINS", "https://verbandco.com.bd,https://www.verbandco.com.bd")
+    monkeypatch.setenv("VERB_ALLOWED_ORIGINS", "https://verbanco.com.bd,https://www.verbanco.com.bd")
     s, _, _ = _http_req(port, "GET", "/api/health", headers={"Host": "phishing-attacker.com"})
     assert s == 400
-    s, _, _ = _http_req(port, "GET", "/api/health", headers={"Host": "verbandco.com.bd"})
+    s, _, _ = _http_req(port, "GET", "/api/health", headers={"Host": "verbanco.com.bd"})
     assert s == 200
     monkeypatch.setattr(verb_server, "VERB_ENV", "development")
     monkeypatch.delenv("VERB_ALLOWED_ORIGINS", raising=False)
 
     # 6. Well-Known DNS Anti-Phishing discovery files served & private sources blocked
     s, _, sec = _http_req(port, "GET", "/.well-known/security.txt")
-    assert s == 200 and b"verbandco.com.bd" in sec
+    assert s == 200 and b"verbanco.com.bd" in sec
     s, _, sts = _http_req(port, "GET", "/.well-known/mta-sts.txt")
     assert s == 200 and b"mode: enforce" in sts
     s, _, br = _http_req(port, "GET", "/.well-known/brand-origins.json")

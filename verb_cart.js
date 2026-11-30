@@ -804,8 +804,8 @@
     '/accessories.html': 1, '/women-accessories.html': 1, '/jackets.html': 1, '/professionals.html': 1
   };
   var _SAFE_ABS_CHAT_HOSTS = {
-    'verbandco.com.bd': 1, 'www.verbandco.com.bd': 1,
-    'verbandco-bd.com': 1, 'www.verbandco-bd.com': 1
+    'verbanco.com.bd': 1, 'www.verbanco.com.bd': 1,
+    'verbanco-bd.com': 1, 'www.verbanco-bd.com': 1
   };
 
   function isSafeVerbChatUrl(rawHref) {
@@ -1053,7 +1053,7 @@
     var links = [
       { label: 'WhatsApp Order & Support (+880 1774-041984)', href: 'https://wa.me/8801774041984', ext: true },
       { label: 'Call Concierge Desk (01774-041984)', href: 'tel:+8801774041984', ext: false },
-      { label: 'Email: concierge@verbandco.com.bd', href: 'mailto:concierge@verbandco.com.bd', ext: false },
+      { label: 'Email: concierge@verbanco.com.bd', href: 'mailto:concierge@verbanco.com.bd', ext: false },
       { label: 'Follow @verbandco_bd on Instagram', href: 'https://instagram.com/verbandco_bd', ext: true },
       { label: 'RAW Corporation Corporate Atelier', href: 'index.html', ext: false }
     ];

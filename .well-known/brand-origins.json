@@ -1,10 +1,10 @@
 {
   "brand": "VERB AND CO / RAW Corporation Atelier",
   "officialOrigins": [
-    "https://verbandco.com.bd",
-    "https://www.verbandco.com.bd",
-    "https://verbandco-bd.com",
-    "https://www.verbandco-bd.com"
+    "https://verbanco.com.bd",
+    "https://www.verbanco.com.bd",
+    "https://verbanco-bd.com",
+    "https://www.verbanco-bd.com"
   ],
   "officialPaymentGateways": [
     "https://securepay.sslcommerz.com"
@@ -12,7 +12,7 @@
   "officialSupportChannels": {
     "whatsapp": "https://wa.me/8801774041984",
     "phone": "+8801774041984",
-    "email": "concierge@verbandco.com.bd",
+    "email": "concierge@verbanco.com.bd",
     "instagram": "https://instagram.com/verbandco_bd"
   },
   "securityWarning": "VERB AND CO will never request OTP codes, bKash/Nagad PINs, or payments via third-party shortened links."

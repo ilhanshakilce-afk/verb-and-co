@@ -169,7 +169,7 @@ def evaluate_security_posture(base_dir: str, env_mode: str, db, redis_store) -> 
 
     dns_templates = {
         "spf": "v=spf1 include:_spf.resend.com include:_spf.google.com -all",
-        "dmarc": "v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s; pct=100; rua=mailto:dmarc@verbandco.com.bd;",
+        "dmarc": "v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s; pct=100; rua=mailto:dmarc@verbanco.com.bd;",
         "caa": '0 issue "letsencrypt.org" | 0 issue "pki.goog" | 0 issuewild ";"',
         "mtaSts": "v=STSv1; id=20261130T01;",
     }
@@ -201,7 +201,7 @@ if __name__ == "__main__":
     import json
 
     parser = argparse.ArgumentParser(description="Audit VERB AND CO DNS & Anti-Phishing Records")
-    parser.add_argument("--domain", default="verbandco.com.bd")
+    parser.add_argument("--domain", default="verbanco.com.bd")
     args = parser.parse_args()
     dom = args.domain.strip().lower()
     live_records = {

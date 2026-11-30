@@ -52,7 +52,7 @@ def init_sslcommerz_session(order: dict, public_origin: str, tran_id: str) -> di
     items = order.get("items") or []
     item_summary = ", ".join(f"{it.get('title', 'VERB AND CO Piece')} x{int(it.get('qty', 1))}" for it in items[:5])[:220] or "VERB AND CO Atelier Craft"
     total_qty = sum(max(1, int(it.get("qty", 1))) for it in items) or 1
-    cus_email = str(order.get("email") or "").strip() or "concierge@verbandco.com.bd"
+    cus_email = str(order.get("email") or "").strip() or "concierge@verbanco.com.bd"
     cus_phone = ("0" + str(order.get("phone10") or "").strip()) if order.get("phone10") else "01774041984"
 
     form_fields = {

@@ -15,7 +15,7 @@ Because the site uses starter leathercraft catalog slots so every flow runs imme
 - **Storefront Showcase Carousels & Collection Pages:** Update the cards/navigation titles in [verbandco.html](verbandco.html), [bags.html](bags.html), [backpacks.html](backpacks.html), [accessories.html](accessories.html), [professionals.html](professionals.html), [women.html](women.html), [women-accessories.html](women-accessories.html), [jackets.html](jackets.html), [wallets.html](wallets.html), and [bestsellers.html](bestsellers.html).
 
 ## 3. Update Official Domain, Email, Phone & Flagship Address
-- **Contact Details:** Update placeholder values (`concierge@verbandco.com.bd`, `https://verbandco.com.bd`, `@verbandco_bd`, `+8801774041984`, and Dhaka salon address) across:
+- **Contact Details:** Update placeholder values (`concierge@verbanco.com.bd`, `https://verbanco.com.bd`, `@verbandco_bd`, `+8801774041984`, and Dhaka salon address) across:
   - [verb_server.py](verb_server.py), [verb_chat.py](verb_chat.py), [verb_sslcommerz.py](verb_sslcommerz.py)
   - [verb_account.js](verb_account.js) (`SENDER_EMAIL`)
   - [.well-known/brand-origins.json](.well-known/brand-origins.json), [.well-known/security.txt](.well-known/security.txt), [DNS_SECURITY_RECORDS.md](DNS_SECURITY_RECORDS.md)
