@@ -1,0 +1,7 @@
+Contact: mailto:security@verbandco.com.bd
+Contact: mailto:security@verbandco-bd.com
+Expires: 2027-12-31T23:59:59Z
+Preferred-Languages: en, bn
+Canonical: https://verbandco.com.bd/.well-known/security.txt
+Policy: https://verbandco.com.bd/#security
+Hiring: https://verbandco.com.bd/

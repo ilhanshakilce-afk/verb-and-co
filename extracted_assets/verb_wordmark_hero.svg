@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 220" width="920" height="220" role="img" aria-label="VERB AND CO">
+  <g fill="#FFFFFF" shape-rendering="geometricPrecision">
+    <text x="460" y="106" text-anchor="middle" font-family="Cinzel, 'Cormorant Garamond', Didot, 'Bodoni MT', Georgia, serif" font-size="96" font-weight="600" letter-spacing="28">VERB</text>
+    <line x1="250" y1="136" x2="365" y2="136" stroke="#CABB9F" stroke-width="1.5" opacity="0.88" />
+    <text x="460" y="144" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="14" fill="#CABB9F">AND CO</text>
+    <line x1="555" y1="136" x2="670" y2="136" stroke="#CABB9F" stroke-width="1.5" opacity="0.88" />
+    <text x="460" y="184" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="8" opacity="0.82">ATELIER &amp; MODERN LEATHERCRAFT</text>
+  </g>
+</svg>

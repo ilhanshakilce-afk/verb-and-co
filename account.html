@@ -1,0 +1,2464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+  <title>My Account — VERB AND CO Member Atelier</title>
+  <meta name="description" content="Manage your VERB AND CO Privilege Membership, online & studio purchase history, delivery profile, and gift vouchers.">
+  <link rel="icon" type="image/svg+xml" href="verb_favicon.svg?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="verb_favicon_32.png?v=3">
+  <link rel="icon" type="image/png" sizes="48x48" href="verb_favicon_48.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="verb_favicon_192.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="verb_favicon_180.png?v=3">
+  <link rel="shortcut icon" href="favicon.ico?v=3">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --forest: #182B1F;
+      --forest-deep: #122118;
+      --gold: #CABB9F;
+      --gold-muted: #8B7355;
+      --ink: #161718;
+      --muted: #5E6165;
+      --line: #E6E6E3;
+      --canvas: #F1F1EF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-y: scroll; height: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body > main { flex: 1 0 auto; width: 100%; padding-top: 64px; display: flex; flex-direction: column; }
+    a { color: inherit; text-decoration: none; }
+
+    /* =========================================================================
+       1. PIXEL-LOCKED CANONICAL VERB AND CO HEADER & MEGA-DROPDOWNS
+       ========================================================================= */
+    #posh-header {
+      position: fixed !important;
+      top: 0; left: 0; right: 0; width: 100%;
+      z-index: 1000;
+      background: #FFFFFF !important;
+      border-bottom: 1px solid #ECECEC !important;
+      min-height: 64px !important;
+      height: 64px !important;
+      padding: 0 !important;
+      display: flex;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+    .header-container-trio {
+      max-width: 100%;
+      margin: 0 auto;
+      padding-left: 40px !important;
+      padding-right: 40px !important;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+    }
+    .header-left-nav {
+      display: flex; align-items: center; gap: 16px !important; justify-content: flex-start; flex: 0 1 auto;
+    }
+    .nav-static-link, .nav-trigger-btn {
+      font-family: "Plus Jakarta Sans", sans-serif !important;
+      font-size: 10.5px !important;
+      font-weight: 500 !important;
+      letter-spacing: 0.12em !important;
+      text-transform: uppercase !important;
+      color: #1C1D1F !important;
+      background: transparent !important;
+      border: none !important;
+      cursor: pointer !important;
+      padding: 0.75rem 0 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      white-space: nowrap !important;
+      line-height: 1 !important;
+      transition: color 0.2s ease !important;
+    }
+    .nav-static-link:hover, .nav-trigger-btn:hover,
+    .nav-dropdown-wrap:hover .nav-trigger-btn, .nav-dropdown-wrap.is-open .nav-trigger-btn {
+      color: #8B7355 !important;
+    }
+    .nav-dropdown-wrap { position: relative; display: inline-flex; align-items: center; }
+    .nav-dropdown-wrap::after {
+      content: ""; position: absolute; top: 100%; left: -15px; right: -15px; height: 45px;
+      background: transparent; z-index: 1002; pointer-events: none;
+    }
+    .nav-dropdown-wrap:hover::after,
+    .nav-dropdown-wrap.is-open::after {
+      pointer-events: auto;
+    }
+    .header-center-lockup {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      display: flex; justify-content: center; align-items: center; z-index: 1010;
+    }
+    #posh-header .verb-wordmark-text {
+      font-family: "Plus Jakarta Sans", sans-serif !important;
+      font-size: 1.24rem !important; font-weight: 800 !important;
+      letter-spacing: 0.16em !important; color: #122118 !important;
+      text-transform: uppercase !important; white-space: nowrap !important; line-height: 1 !important;
+    }
+    .header-right-nav { display: flex; align-items: center; justify-content: flex-end; }
+    .header-utility-icons { display: flex; align-items: center; gap: 1.25rem; }
+    .util-icon-btn {
+      color: #1C1D1F; display: inline-flex; align-items: center; justify-content: center;
+      position: relative; transition: color 0.2s ease;
+    }
+    .util-icon-btn:hover { color: #8B7355; }
+    .cart-count {
+      position: absolute; top: -6px; right: -8px; background: #00524d; color: #FFFFFF;
+      font-size: 0.65rem; font-weight: 700; width: 16px; height: 16px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .header-menu-hamburger {
+      display: none; background: none; border: none; font-size: 1.25rem; cursor: pointer; color: #1C1D1F;
+    }
+    .mega-full-dropdown {
+      position: fixed; top: 63px !important; left: 0; right: 0; width: 100% !important;
+      background: #FFFFFF; border-top: none !important; border-bottom: 1px solid #ECECEC;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.07); padding: 1.75rem 0 2.5rem !important;
+      opacity: 0; pointer-events: none; visibility: hidden; transform: translateY(-4px);
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease; z-index: 999;
+    }
+    .nav-dropdown-wrap:hover .mega-full-dropdown,
+    .nav-dropdown-wrap.is-open .mega-full-dropdown {
+      opacity: 1 !important; pointer-events: auto !important; visibility: visible !important; transform: translateY(0) !important;
+    }
+    .mega-panel-inner {
+      display: flex; justify-content: space-between; align-items: flex-start; width: 100%; padding: 0 40px !important;
+    }
+    .mega-subcats-col { display: flex; flex-direction: column; gap: 1.35rem; min-width: 240px; }
+    .mega-subcat-item { font-size: 1rem; font-weight: 500; color: #1C1D1F; transition: color 0.2s, transform 0.2s; display: inline-block; }
+    .mega-subcat-item:hover { color: #8B7355; transform: translateX(4px); }
+    .mega-visuals-col { display: flex; gap: 1.75rem; align-items: center; }
+    .mega-card-item {
+      position: relative; width: 220px; height: 225px; border-radius: 4px; overflow: hidden;
+      display: block; background: #F4F2EC; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08); transition: transform 0.35s ease;
+    }
+    .mega-card-item:hover { transform: translateY(-3px); }
+    .mega-card-item img { width: 100%; height: 100%; object-fit: cover; object-position: center 42%; display: block; }
+    .mega-card-item::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.08) 28%, rgba(0,0,0,0) 52%);
+      pointer-events: none; z-index: 1;
+    }
+    .mega-card-pill {
+      position: absolute; bottom: 14px; left: 16px; z-index: 2;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: #FFFFFF; text-shadow: 0 1px 8px rgba(0,0,0,0.55);
+    }
+
+    /* Mobile Drawer */
+    .overlay-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 2000;
+      opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.28s ease, visibility 0.28s;
+    }
+    .overlay-backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; }
+    .side-drawer-panel {
+      position: fixed; top: 0; left: 0; bottom: 0; width: min(340px, 86vw);
+      background: #FFFFFF; padding: 22px 24px; display: flex; flex-direction: column;
+      transform: translateX(-100%); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .overlay-backdrop.open .side-drawer-panel { transform: translateX(0); }
+    .drawer-header-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 16px; border-bottom: 1px solid #EAEAEA; margin-bottom: 16px;
+    }
+    .drawer-title { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--forest); }
+    .drawer-close-x { border: none; background: none; font-size: 1.6rem; cursor: pointer; color: #333; line-height: 1; }
+    .mobile-nav-links { display: flex; flex-direction: column; gap: 14px; }
+    .mobile-nav-links a { font-size: 0.92rem; font-weight: 600; color: #1C1D1F; padding: 6px 0; border-bottom: 1px solid #F3F3F3; }
+
+    /* =========================================================================
+       2. MY ACCOUNT 2-COLUMN DASHBOARD LAYOUT (MATCHING SCREENSHOTS 3 - 7)
+       ========================================================================= */
+    .acc-shell {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      flex: 1 0 auto;
+      min-height: calc(100dvh - 64px);
+      width: 100%;
+    }
+
+    /* Left White Sidebar */
+    .acc-sidebar {
+      background: #FFFFFF;
+      border-right: 1px solid #E8E8E6;
+      padding: 22px 20px 36px;
+      display: flex;
+      flex-direction: column;
+    }
+    .acc-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      color: #555;
+      margin-bottom: 18px;
+    }
+    .acc-breadcrumb a:hover { color: var(--forest); text-decoration: underline; }
+    .acc-breadcrumb strong { color: #161718; font-weight: 600; }
+
+    /* User Profile Summary Box (Top-Left) */
+    .acc-profile-box {
+      position: relative;
+      background: #F6F6F5;
+      border: 1px solid #ECECE9;
+      border-radius: 3px;
+      padding: 18px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .acc-avatar {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      border-radius: 50%;
+      background: #9FA3A7;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .acc-profile-meta {
+      min-width: 0;
+      flex: 1;
+    }
+    .acc-profile-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #111111;
+      margin: 0 0 3px 0;
+      word-break: break-word;
+    }
+    .acc-profile-phone {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #262729;
+      margin: 0;
+      word-break: break-all;
+    }
+    .acc-profile-email-sub {
+      font-size: 0.68rem;
+      color: #6E7175;
+      margin: 2px 0 0 0;
+      word-break: break-all;
+    }
+    .acc-profile-edit-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      border: none;
+      background: transparent;
+      color: #6E7175;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 4px;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+    .acc-profile-edit-btn:hover { color: var(--forest); background: #EAEAE7; }
+
+    /* Sidebar Navigation Links */
+    .acc-nav-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid #EFEFED;
+      margin-bottom: 20px;
+    }
+    .acc-nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 12px;
+      border: none;
+      border-bottom: 1px solid #EFEFED;
+      background: #FFFFFF;
+      color: #2B2D2F;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .acc-nav-btn:hover {
+      background: #FAF8F2;
+    }
+    .acc-nav-btn.active {
+      background: #FBF4DC;
+      color: #141516;
+      font-weight: 600;
+      border-left: 3px solid var(--forest);
+      padding-left: 9px;
+    }
+    .acc-nav-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .acc-nav-chevron {
+      font-size: 0.88rem;
+      color: #666;
+    }
+
+    /* Logout Button */
+    .acc-logout-btn {
+      width: 100%;
+      height: 40px;
+      border: 1px solid #DCDCD9;
+      background: #FFFFFF;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #18191A;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .acc-logout-btn:hover {
+      background: #F6F6F4;
+      border-color: #B8B8B4;
+    }
+    .acc-logout-label {
+      flex: 1;
+      text-align: center;
+      margin-right: 18px;
+    }
+
+    /* Right Gray Studio Content Area */
+    .acc-content {
+      background: var(--canvas);
+      padding: 36px clamp(22px, 5vw, 76px) 72px;
+      min-width: 0;
+    }
+    .acc-pane { display: none; }
+    .acc-pane.active { display: block; }
+
+    /* =========================================================================
+       PANE 1: MEMBERSHIP BENEFITS (SILVER & GOLD METALLIC CARDS)
+       ========================================================================= */
+    .acc-hello-heading {
+      font-size: clamp(1.35rem, 2vw, 1.65rem);
+      font-weight: 500;
+      color: #1C1D1F;
+      margin: 0 0 26px 0;
+    }
+    .acc-tier-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(260px, 340px));
+      gap: 22px;
+      margin-bottom: 28px;
+    }
+    .acc-tier-card {
+      position: relative;
+      border-radius: 6px;
+      padding: 26px 24px 30px;
+      color: #FFFFFF;
+      min-height: 205px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.09);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .acc-tier-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 1px, transparent 1px, transparent 4px),
+        repeating-linear-gradient(90deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 5px);
+      pointer-events: none;
+    }
+    .acc-tier-silver {
+      background: linear-gradient(135deg, #B8BCC2 0%, #9CA1A8 48%, #AEB3BA 100%);
+    }
+    .acc-tier-gold {
+      background: linear-gradient(135deg, #CFA021 0%, #B8870B 50%, #D4A72C 100%);
+    }
+    .acc-tier-crest-bg {
+      position: absolute;
+      right: -12px;
+      bottom: -14px;
+      width: 118px;
+      height: 118px;
+      opacity: 0.13;
+      pointer-events: none;
+    }
+    .acc-tier-title {
+      position: relative;
+      z-index: 1;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin: 0 0 6px 0;
+    }
+    .acc-tier-sub {
+      position: relative;
+      z-index: 1;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0 0 12px 0;
+    }
+    .acc-tier-desc {
+      position: relative;
+      z-index: 1;
+      font-size: 0.77rem;
+      line-height: 1.55;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    .acc-progress-card {
+      max-width: 702px;
+      background: #FFFFFF;
+      border: 1px solid #E4E4E0;
+      border-radius: 4px;
+      padding: 18px 22px;
+    }
+    .acc-progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.83rem;
+      margin-bottom: 10px;
+    }
+    .acc-progress-bar {
+      width: 100%;
+      height: 7px;
+      background: #ECECE8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .acc-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #182B1F, #C59B27);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* =========================================================================
+       PANE 2: PURCHASE HISTORY (ALL | ONLINE | STORE + LAST 1/2/3 YEARS)
+       ========================================================================= */
+    .acc-history-wrap {
+      max-width: 920px;
+    }
+    .acc-history-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .acc-pane-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #222325;
+      margin: 0;
+    }
+    .acc-channel-tabs {
+      display: inline-flex;
+      background: #FFFFFF;
+      border: 1px solid #E2E2DF;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .acc-ch-btn {
+      border: none;
+      background: #FFFFFF;
+      color: #222;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-right: 1px solid #ECECE8;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .acc-ch-btn:last-child { border-right: none; }
+    .acc-ch-btn.active {
+      background: #182B1F;
+      color: #FFFFFF;
+    }
+    .acc-year-select {
+      height: 38px;
+      min-width: 148px;
+      padding: 0 12px;
+      border: 1px solid #DCDCD8;
+      border-radius: 2px;
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #1C1D1F;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .acc-table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      background: #FFFFFF;
+      border-radius: 2px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    }
+    .acc-orders-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+    }
+    .acc-orders-table thead tr {
+      background: #222222;
+      color: #FFFFFF;
+    }
+    .acc-orders-table th {
+      padding: 13px 16px;
+      text-align: left;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .acc-orders-table th:last-child,
+    .acc-orders-table td:last-child {
+      text-align: right;
+    }
+    .acc-orders-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid #EFEFED;
+      font-size: 0.83rem;
+      color: #222;
+      vertical-align: middle;
+    }
+    .acc-status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      background: #EDF7F1;
+      color: #1B6B41;
+    }
+    .acc-channel-sub {
+      display: block;
+      font-size: 0.7rem;
+      color: #777;
+      margin-top: 2px;
+    }
+    .acc-view-order-btn {
+      border: 1px solid #182B1F;
+      background: #FFFFFF;
+      color: #182B1F;
+      padding: 5px 12px;
+      border-radius: 2px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .acc-view-order-btn:hover {
+      background: #182B1F;
+      color: #FFFFFF;
+    }
+    .acc-empty-orders {
+      padding: 42px 20px;
+      text-align: center;
+      color: #6B6E72;
+      font-size: 0.86rem;
+    }
+
+    /* =========================================================================
+       PANE 3: ACCOUNT SETTINGS / DETAILS (SCREENSHOTS 5 & 6)
+       ========================================================================= */
+    .acc-settings-wrap {
+      max-width: 660px;
+    }
+    .acc-field-group {
+      margin-bottom: 16px;
+    }
+    .acc-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .acc-row-single {
+      grid-template-columns: 1fr;
+    }
+    .acc-label {
+      display: block;
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: #222;
+      margin-bottom: 6px;
+    }
+    .acc-req { color: #D92D20; margin-left: 2px; }
+    .acc-input, .acc-select {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      border: 1px solid #DEDEDB;
+      border-radius: 2px;
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.86rem;
+      color: #161718;
+      outline: none;
+      transition: border-color 0.18s ease;
+    }
+    .acc-input:focus, .acc-select:focus {
+      border-color: #182B1F;
+    }
+    .acc-phone-box {
+      display: flex;
+      align-items: center;
+      height: 44px;
+      background: #FFFFFF;
+      border: 1px solid #DEDEDB;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .acc-phone-box:focus-within { border-color: #182B1F; }
+    .acc-phone-prefix {
+      padding: 0 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #333;
+      border-right: 1px solid #E4E4E0;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .acc-phone-box input {
+      border: none;
+      height: 100%;
+      flex: 1;
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      color: #161718;
+      outline: none;
+      min-width: 0;
+    }
+
+    .acc-save-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      margin-bottom: 34px;
+    }
+    .acc-update-btn {
+      height: 44px;
+      padding: 0 26px;
+      border: none;
+      border-radius: 2px;
+      background: #182B1F;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+    .acc-update-btn:hover { background: #243F2E; }
+    .acc-feedback-msg {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #1B6B41;
+    }
+    .acc-feedback-msg.err { color: #B42318; }
+
+    .acc-delete-zone {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 20px;
+      border-top: 1px solid #E2E2DF;
+    }
+    .acc-delete-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #1B1C1D;
+      margin: 0 0 3px 0;
+    }
+    .acc-delete-sub {
+      font-size: 0.75rem;
+      color: #666;
+      margin: 0;
+    }
+    .acc-delete-btn {
+      height: 40px;
+      padding: 0 20px;
+      border: 1px solid #F99B93;
+      background: #FFF5F4;
+      color: #D92D20;
+      border-radius: 2px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+    .acc-delete-btn:hover { background: #FFE8E6; }
+
+    /* =========================================================================
+       PANE 4: GIFT VOUCHER (SCREENSHOT 7)
+       ========================================================================= */
+    .acc-voucher-sub {
+      font-size: 0.78rem;
+      color: #555;
+      margin: 5px 0 0 0;
+    }
+    .acc-voucher-empty {
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #555;
+    }
+    .acc-voucher-empty p {
+      margin: 14px 0 0 0;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: #333;
+    }
+
+    /* Blueprint Section 3.1 Extensions: Addresses, Sessions, Support, Timeline */
+    .acc-verified-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 0.7rem; font-weight: 700; color: #166534;
+      background: #EAF6EE; border: 1px solid #C6E6D0;
+      padding: 2px 8px; border-radius: 999px; margin-left: 8px;
+    }
+    .acc-card-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .acc-sub-card {
+      background: #FFFFFF; border: 1px solid #E2E2DE; border-radius: 4px; padding: 16px 18px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .acc-sub-card.is-default { border-color: #182B1F; background: #FAFBF9; }
+    .acc-sub-badge {
+      display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 999px;
+      background: #EEF2EF; color: #182B1F;
+    }
+    .acc-mini-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .acc-mini-btn {
+      height: 32px; padding: 0 12px; border: 1px solid #D4D4CF; background: #FFFFFF;
+      color: #182B1F; font-family: inherit; font-size: 0.74rem; font-weight: 600;
+      border-radius: 3px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center;
+    }
+    .acc-mini-btn.primary { background: #182B1F; border-color: #182B1F; color: #FFFFFF; }
+    .acc-mini-btn.danger { border-color: #F3B3AD; color: #B42318; background: #FFF5F4; }
+    .acc-timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 12px 0 14px; }
+    .acc-tl-step { padding: 8px 6px; background: #F4F3EF; border-radius: 3px; text-align: center; font-size: 0.7rem; font-weight: 700; color: #777; border-top: 3px solid #D5D4CE; }
+    .acc-tl-step.done { border-top-color: #182B1F; color: #182B1F; background: #EFF5F1; }
+    .acc-tl-step.current { border-top-color: #C59B27; color: #122118; background: #FAF6EA; }
+    .acc-textarea {
+      width: 100%; min-height: 88px; padding: 10px 14px; border: 1px solid #DEDEDB;
+      border-radius: 2px; background: #FFFFFF; font-family: inherit; font-size: 0.86rem; color: #161718; resize: vertical;
+    }
+    @media (max-width: 720px) { .acc-card-list { grid-template-columns: 1fr; } .acc-timeline { grid-template-columns: repeat(2, 1fr); } }
+
+    /* Order Detail Modal */
+    .acc-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100060;
+      background: rgba(12, 16, 14, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.22s ease, visibility 0.22s;
+    }
+    .acc-modal-backdrop.open {
+      opacity: 1; visibility: visible; pointer-events: auto;
+    }
+    .acc-modal-box {
+      width: 100%;
+      max-width: 520px;
+      background: #FFFFFF;
+      border-radius: 4px;
+      padding: 24px 26px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.22);
+      max-height: 86vh;
+      overflow-y: auto;
+    }
+    .acc-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #ECECE8;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .acc-modal-head h3 { margin: 0; font-size: 1.02rem; color: #122118; }
+    .acc-modal-close {
+      border: none; background: none; font-size: 1.5rem; cursor: pointer; color: #555; line-height: 1;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .acc-shell {
+        grid-template-columns: 1fr;
+      }
+      .acc-sidebar {
+        border-right: none;
+        border-bottom: 1px solid #E4E4E0;
+        padding: 20px 16px 24px;
+      }
+      .acc-content {
+        padding: 26px 16px 52px;
+      }
+      .acc-tier-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .acc-row-2 {
+        grid-template-columns: 1fr;
+      }
+      .acc-history-bar {
+        align-items: stretch;
+      }
+      .acc-channel-tabs {
+        width: 100%;
+      }
+      .acc-ch-btn {
+        flex: 1;
+        padding: 9px 8px;
+        font-size: 0.74rem;
+      }
+      .acc-year-select {
+        width: 100%;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="verb_responsive.css?v=10">
+</head>
+<body>
+
+  <!-- =========================================================================
+       1. PIXEL-LOCKED VERB AND CO HEADER (100% IDENTICAL ACROSS ALL PAGES)
+       ========================================================================= -->
+  <header id="posh-header">
+    <div class="header-container-trio">
+      <nav class="header-left-nav">
+        <div class="nav-dropdown-wrap" data-menu="men">
+          <button class="nav-trigger-btn" type="button" data-href="bags.html?gender=men" aria-expanded="false" aria-haspopup="true">
+            <span>GENT</span>
+          </button>
+          <div class="mega-full-dropdown">
+            <div class="mega-panel-inner">
+              <div class="mega-subcats-col">
+                <a href="backpacks.html?gender=men" class="mega-subcat-item">Bags</a>
+                <a href="accessories.html" class="mega-subcat-item">Accessories</a>
+                <a href="professionals.html?gender=men" class="mega-subcat-item">Professionals</a>
+              </div>
+              <div class="mega-visuals-col">
+                <a href="bags.html?gender=men" class="mega-card-item">
+                  <img src="extracted_assets/store/images/backpack/img_01.jpg" alt="Gent Collection" loading="lazy" decoding="async">
+                  <span class="mega-card-pill pill-light">GENT</span>
+                </a>
+                <a href="accessories.html" class="mega-card-item">
+                  <img src="extracted_assets/store/images/sunglass-holder/img_03.jpg" alt="Accessories" loading="lazy" decoding="async">
+                  <span class="mega-card-pill pill-light">ACCESSORIES</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-dropdown-wrap" data-menu="women">
+          <button class="nav-trigger-btn" type="button" data-href="women.html" aria-expanded="false" aria-haspopup="true">
+            <span>MUSE</span>
+          </button>
+          <div class="mega-full-dropdown">
+            <div class="mega-panel-inner">
+              <div class="mega-subcats-col">
+                <a href="backpacks.html?gender=women" class="mega-subcat-item">Bags</a>
+                <a href="accessories.html" class="mega-subcat-item">Accessories</a>
+                <a href="professionals.html?gender=women" class="mega-subcat-item">Professionals</a>
+              </div>
+              <div class="mega-visuals-col">
+                <a href="women.html" class="mega-card-item">
+                  <img src="extracted_assets/store/images/victoria/img_02.jpg" alt="Muse Collection" loading="lazy" decoding="async">
+                  <span class="mega-card-pill pill-light">MUSE</span>
+                </a>
+                <a href="accessories.html" class="mega-card-item">
+                  <img src="extracted_assets/store/images/sunglass-holder/img_03.jpg" alt="Accessories" loading="lazy" decoding="async">
+                  <span class="mega-card-pill pill-light">ACCESSORIES</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-dropdown-wrap" data-menu="professionals">
+          <button class="nav-trigger-btn" type="button" data-href="professionals.html" aria-expanded="false" aria-haspopup="true">
+            <span>PROFESSIONALS</span>
+          </button>
+          <div class="mega-full-dropdown">
+            <div class="mega-panel-inner">
+              <div class="mega-subcats-col">
+                <a href="professionals.html?gender=men" class="mega-subcat-item">For Gent</a>
+                <a href="professionals.html?gender=women" class="mega-subcat-item">For Muse</a>
+                <a href="professionals.html" class="mega-subcat-item">All Professionals</a>
+              </div>
+              <div class="mega-visuals-col">
+                <a href="professionals.html?gender=men" class="mega-card-item">
+                  <img src="extracted_assets/store/images/urban-exclusive/img_01.jpg" alt="Gent Professionals" loading="lazy" decoding="async">
+                  <span class="mega-card-pill pill-light">FOR GENT</span>
+                </a>
+                <a href="professionals.html?gender=women" class="mega-card-item">
+                  <img src="extracted_assets/store/images/victoria/img_01.jpg" alt="Muse Professionals" loading="lazy" decoding="async">
+                  <span class="mega-card-pill pill-light">FOR MUSE</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a href="accessories.html" class="nav-static-link">ACCESSORIES</a>
+
+        <div class="nav-dropdown-wrap" data-menu="bagpack">
+          <button class="nav-trigger-btn" type="button" data-href="backpacks.html" aria-expanded="false" aria-haspopup="true">
+            <span>BAGPACK</span>
+          </button>
+          <div class="mega-full-dropdown">
+            <div class="mega-panel-inner">
+              <div class="mega-subcats-col">
+                <a href="backpacks.html?gender=men" class="mega-subcat-item">For Gent</a>
+                <a href="backpacks.html?gender=women" class="mega-subcat-item">For Muse</a>
+                <a href="backpacks.html" class="mega-subcat-item">All Bagpacks</a>
+              </div>
+              <div class="mega-visuals-col">
+                <a href="backpacks.html?gender=men" class="mega-card-item">
+                  <img src="extracted_assets/products_hd/backpack_black.jpg" alt="Gent Bagpacks" loading="lazy" decoding="async">
+                  <span class="mega-card-pill pill-light">FOR GENT</span>
+                </a>
+                <a href="backpacks.html?gender=women" class="mega-card-item">
+                  <img src="extracted_assets/products_hd/amara_cognac.jpg" alt="Muse Bagpacks" loading="lazy" decoding="async">
+                  <span class="mega-card-pill pill-light">FOR MUSE</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a href="bestsellers.html" class="nav-static-link">BESTSELLERS</a>
+        <a href="#track-order" class="nav-static-link">ORDER</a>
+      </nav>
+
+      <div class="header-center-lockup" id="header-center-brand">
+        <a href="verbandco.html" class="verb-morph-brand" aria-label="VERB AND CO Home">
+          <div class="verb-wordmark-box">
+            <span class="verb-wordmark-text">VERB AND CO</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="header-right-nav">
+        <div class="header-utility-icons">
+          <a href="#search" class="util-icon-btn" title="Search" data-u-click="toggleSearchModal" data-u-arg="true" data-u-prevent="1" aria-label="Search">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </a>
+          <a href="#account" class="util-icon-btn" title="My Account" aria-label="My Account">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          </a>
+          <a href="#cart" class="util-icon-btn util-cart-badge" title="Shopping Bag" data-u-click="toggleCartDrawer" data-u-arg="true" data-u-prevent="1" aria-label="Shopping Bag">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+            <span class="cart-count">0</span>
+          </a>
+          <button class="header-menu-hamburger" data-u-click="toggleMobileDrawer" data-u-arg="true" data-u-prevent="1" aria-label="Open Navigation Menu">
+            <span>☰</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Logged-Out Split-Screen Email OTP Login Mount -->
+    <div id="account-auth-mount" class="ua-login-overlay ua-inline-page" style="display: none;"></div>
+
+    <!-- Logged-In My Account Dashboard -->
+    <div id="account-dashboard-mount" class="acc-shell" style="display: none;">
+      <!-- LEFT SIDEBAR -->
+      <aside class="acc-sidebar">
+        <nav class="acc-breadcrumb" aria-label="Breadcrumb">
+          <a href="verbandco.html">Home</a>
+          <span>›</span>
+          <strong>My Account</strong>
+        </nav>
+
+        <!-- Live Profile Box (Top-Left: Immediately reflects saved Name + Phone) -->
+        <div class="acc-profile-box" id="acc-profile-card">
+          <div class="acc-avatar" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+          </div>
+          <div class="acc-profile-meta">
+            <p class="acc-profile-name" id="acc-sidebar-name">VERB AND CO Member</p>
+            <p class="acc-profile-phone" id="acc-sidebar-phone"></p>
+            <p class="acc-profile-email-sub" id="acc-sidebar-email"></p>
+          </div>
+          <button type="button" class="acc-profile-edit-btn" id="acc-quick-edit-btn" title="Edit Account Details" aria-label="Edit Account Details">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </button>
+        </div>
+
+        <!-- 4 Navigation Sections -->
+        <div class="acc-nav-list" role="tablist">
+          <button type="button" class="acc-nav-btn active" data-acc-tab="benefits">
+            <span class="acc-nav-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+              <span>Membership Benefits</span>
+            </span>
+            <span class="acc-nav-chevron">›</span>
+          </button>
+
+          <button type="button" class="acc-nav-btn" data-acc-tab="history">
+            <span class="acc-nav-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span>Purchase History</span>
+            </span>
+            <span class="acc-nav-chevron">›</span>
+          </button>
+
+          <button type="button" class="acc-nav-btn" data-acc-tab="settings">
+            <span class="acc-nav-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>Account Settings</span>
+            </span>
+            <span class="acc-nav-chevron">›</span>
+          </button>
+
+          <button type="button" class="acc-nav-btn" data-acc-tab="addresses">
+            <span class="acc-nav-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Saved Addresses</span>
+            </span>
+            <span class="acc-nav-chevron">›</span>
+          </button>
+
+          <button type="button" class="acc-nav-btn" data-acc-tab="sessions">
+            <span class="acc-nav-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>Security &amp; Sessions</span>
+            </span>
+            <span class="acc-nav-chevron">›</span>
+          </button>
+
+          <button type="button" class="acc-nav-btn" data-acc-tab="support">
+            <span class="acc-nav-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span>Returns &amp; Support</span>
+            </span>
+            <span class="acc-nav-chevron">›</span>
+          </button>
+
+          <button type="button" class="acc-nav-btn" data-acc-tab="voucher">
+            <span class="acc-nav-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+              <span>Gift Voucher</span>
+            </span>
+            <span class="acc-nav-chevron">›</span>
+          </button>
+        </div>
+
+        <!-- Logout Button -->
+        <button type="button" class="acc-logout-btn" id="acc-logout-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span class="acc-logout-label">Logout</span>
+        </button>
+      </aside>
+
+      <!-- RIGHT CONTENT WORKSPACE -->
+      <div class="acc-content">
+
+        <!-- PANE 1: MEMBERSHIP BENEFITS -->
+        <section class="acc-pane active" id="acc-pane-benefits">
+          <h1 class="acc-hello-heading">Hello, <span id="acc-hello-name">VERB AND CO Member</span>!</h1>
+
+          <div class="acc-tier-grid">
+            <!-- Silver Member Card -->
+            <div class="acc-tier-card acc-tier-silver">
+              <img src="verb_crest_gold.svg" alt="" class="acc-tier-crest-bg" decoding="async">
+              <h2 class="acc-tier-title">SILVER MEMBER</h2>
+              <p class="acc-tier-sub">Get 5% off on all purchases</p>
+              <p class="acc-tier-desc">
+                Enjoy a 5% privilege discount on every VERB AND CO leather piece, along with early drop updates, seasonal promotions, and complimentary studio leather care with a minimum yearly purchase of just Tk 8,000!
+              </p>
+            </div>
+
+            <!-- Gold Member Card -->
+            <div class="acc-tier-card acc-tier-gold">
+              <img src="verb_crest_gold.svg" alt="" class="acc-tier-crest-bg" decoding="async">
+              <h2 class="acc-tier-title">GOLD MEMBER</h2>
+              <p class="acc-tier-sub">Get 10% off on all purchases</p>
+              <p class="acc-tier-desc">
+                Get a 10% privilege discount on every purchase, early access to limited Nubuck editions, priority bespoke monogramming, private salon invitations and more with a yearly purchase of only Tk 20,000!
+              </p>
+            </div>
+          </div>
+
+          <div class="acc-progress-card">
+            <div class="acc-progress-top">
+              <span id="acc-tier-status-label"><strong>Current Tier:</strong> Classic Member</span>
+              <span id="acc-tier-spend-label">Last 1 Year Spend: <strong>Tk 0.00 BDT</strong></span>
+            </div>
+            <div class="acc-progress-bar">
+              <div class="acc-progress-fill" id="acc-tier-progress-fill"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANE 2: PURCHASE HISTORY -->
+        <section class="acc-pane" id="acc-pane-history">
+          <div class="acc-history-wrap">
+            <div class="acc-history-bar">
+              <h2 class="acc-pane-title">Purchase History</h2>
+
+              <div class="acc-channel-tabs" role="group" aria-label="Purchase Channel Filter">
+                <button type="button" class="acc-ch-btn active" data-channel="all">All</button>
+                <button type="button" class="acc-ch-btn" data-channel="online">Online Purchase</button>
+                <button type="button" class="acc-ch-btn" data-channel="store">Store Purchase</button>
+              </div>
+
+              <select id="acc-history-years" class="acc-year-select" aria-label="Filter by years">
+                <option value="1">Last 1 year</option>
+                <option value="2">Last 2 years</option>
+                <option value="3">Last 3 years</option>
+              </select>
+            </div>
+
+            <div class="acc-table-scroll">
+              <table class="acc-orders-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Order No</th>
+                    <th>Status</th>
+                    <th>Total Amount</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="acc-orders-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANE 3: ACCOUNT SETTINGS / DETAILS -->
+        <section class="acc-pane" id="acc-pane-settings">
+          <div class="acc-settings-wrap">
+            <h2 class="acc-pane-title" style="margin-bottom: 22px;">Account Details</h2>
+
+            <form id="acc-profile-form" noValidate>
+              <div class="acc-field-group">
+                <label class="acc-label" for="acc-in-name">Full Name<span class="acc-req">*</span></label>
+                <input type="text" id="acc-in-name" class="acc-input" placeholder="Enter your full name" maxlength="80" required>
+              </div>
+
+              <div class="acc-row-2">
+                <div>
+                  <label class="acc-label" for="acc-in-phone">Phone Number<span class="acc-req">*</span><span class="acc-verified-pill" id="acc-phone-verified-pill" style="display:none;">✓ Verified</span><button type="button" id="acc-verify-phone-btn" class="acc-mini-btn" style="margin-left:8px; padding:2px 8px; font-size:0.7rem; display:none;">Verify SMS OTP</button></label>
+                  <div class="acc-phone-box">
+                    <span class="acc-phone-prefix">+880</span>
+                    <input type="tel" id="acc-in-phone" placeholder="1XXXXXXXXX" maxlength="14" required>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="acc-label" for="acc-in-email">Email<span class="acc-req" id="acc-email-req">*</span><span class="acc-verified-pill" id="acc-email-verified-pill">✓ Verified</span><button type="button" id="acc-verify-email-btn" class="acc-mini-btn" style="margin-left:8px; padding:2px 8px; font-size:0.7rem; display:none;">Verify Email OTP</button></label>
+                  <input type="email" id="acc-in-email" class="acc-input" placeholder="name@example.com" readonly style="background:#F4F4F0; color:#555;" required>
+                </div>
+              </div>
+
+              <div id="acc-stepup-box" style="display:none; margin-bottom:14px; padding:12px 14px; background:#FAF8F3; border:1px solid #E5DFD0; border-radius:4px;">
+                <p id="acc-stepup-prompt" style="margin:0 0 8px 0; font-size:0.82rem; font-weight:600; color:#182B1F;"></p>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                  <input type="text" id="acc-stepup-code" class="acc-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit OTP code" style="width:180px; letter-spacing:0.14em; font-weight:700;">
+                  <button type="button" id="acc-stepup-confirm-btn" class="acc-mini-btn primary" style="height:40px; padding:0 16px;">Confirm Code</button>
+                  <span class="acc-feedback-msg" id="acc-stepup-feedback"></span>
+                </div>
+              </div>
+
+              <div class="acc-row-2 acc-row-single" id="acc-district-area-row">
+                <div>
+                  <label class="acc-label" for="acc-in-district">District<span class="acc-req">*</span></label>
+                  <select id="acc-in-district" class="acc-select" required>
+                    <option value="">Select District</option>
+                  </select>
+                </div>
+
+                <div id="acc-area-col" style="display: none;">
+                  <label class="acc-label" for="acc-in-area">Area<span class="acc-req">*</span></label>
+                  <select id="acc-in-area" class="acc-select">
+                    <option value="">Select Area</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="acc-field-group">
+                <label class="acc-label" for="acc-in-address">Address<span class="acc-req">*</span></label>
+                <input type="text" id="acc-in-address" class="acc-input" placeholder="Enter Address (e.g. House 8, Road 12)" maxlength="220" required>
+              </div>
+
+              <div class="acc-save-row">
+                <button type="submit" class="acc-update-btn" id="acc-save-profile-btn">Update Profile</button>
+                <span class="acc-feedback-msg" id="acc-profile-feedback"></span>
+              </div>
+            </form>
+
+            <div class="acc-delete-zone">
+              <div>
+                <p class="acc-delete-title">Delete Account</p>
+                <p class="acc-delete-sub">Permanently delete your account and all of your content</p>
+              </div>
+              <button type="button" class="acc-delete-btn" id="acc-delete-btn">Delete Account</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANE 4: SAVED DELIVERY ADDRESSES -->
+        <section class="acc-pane" id="acc-pane-addresses">
+          <div class="acc-settings-wrap">
+            <h2 class="acc-pane-title" style="margin-bottom: 18px;">Saved Delivery Addresses</h2>
+            <div class="acc-card-list" id="acc-addresses-list"></div>
+
+            <form id="acc-address-form" style="padding-top:16px; border-top:1px solid #E4E4E0;" noValidate>
+              <h3 style="font-size:0.95rem; margin:0 0 14px 0; color:#182B1F;">Add New Delivery Address</h3>
+              <div class="acc-row-2">
+                <div>
+                  <label class="acc-label" for="addr-label">Address Label</label>
+                  <select id="addr-label" class="acc-select">
+                    <option value="Home">Home</option>
+                    <option value="Office">Office</option>
+                    <option value="Custom">Custom</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="acc-label" for="addr-name">Recipient Full Name*</label>
+                  <input type="text" id="addr-name" class="acc-input" placeholder="e.g. Amina Rahman" maxlength="80" required>
+                </div>
+              </div>
+              <div class="acc-row-2">
+                <div>
+                  <label class="acc-label" for="addr-phone">Mobile Phone (+880)*</label>
+                  <input type="tel" id="addr-phone" class="acc-input" placeholder="017XXXXXXXX" maxlength="16" required>
+                </div>
+                <div>
+                  <label class="acc-label" for="addr-district">District*</label>
+                  <select id="addr-district" class="acc-select" required><option value="">Select District</option></select>
+                </div>
+              </div>
+              <div class="acc-row-2">
+                <div>
+                  <label class="acc-label" for="addr-area">Area / Thana</label>
+                  <input type="text" id="addr-area" class="acc-input" placeholder="e.g. Banani, Gulshan 2" maxlength="80">
+                </div>
+                <div>
+                  <label class="acc-label" for="addr-postal">Postal Code</label>
+                  <input type="text" id="addr-postal" class="acc-input" placeholder="e.g. 1213" maxlength="16">
+                </div>
+              </div>
+              <div class="acc-field-group">
+                <label class="acc-label" for="addr-street">Street &amp; House Address*</label>
+                <input type="text" id="addr-street" class="acc-input" placeholder="House no, Road no, Block / Floor" maxlength="220" required>
+              </div>
+              <div style="margin-bottom:14px; font-size:0.82rem;">
+                <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer;">
+                  <input type="checkbox" id="addr-default"> Set as default checkout address
+                </label>
+              </div>
+              <div class="acc-save-row" style="margin-top:8px; margin-bottom:0;">
+                <button type="submit" class="acc-update-btn">Save Address</button>
+                <span class="acc-feedback-msg" id="acc-addr-feedback"></span>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- PANE 5: SECURITY & ACTIVE SESSIONS -->
+        <section class="acc-pane" id="acc-pane-sessions">
+          <div class="acc-settings-wrap">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+              <div>
+                <h2 class="acc-pane-title" style="margin-bottom:4px;">Security &amp; Active Sessions</h2>
+                <p style="margin:0; font-size:0.8rem; color:#555;">Manage signed-in devices. Sessions use HttpOnly cryptographic cookies backed by PostgreSQL &amp; Redis.</p>
+              </div>
+              <button type="button" class="acc-mini-btn danger" id="acc-revoke-others-btn">Log Out All Other Devices</button>
+            </div>
+            <p class="acc-feedback-msg" id="acc-sessions-feedback" style="margin-bottom:14px;"></p>
+            <div class="acc-card-list" id="acc-sessions-list"></div>
+          </div>
+        </section>
+
+        <!-- PANE 6: RETURNS & CONCIERGE SUPPORT TICKETS -->
+        <section class="acc-pane" id="acc-pane-support">
+          <div class="acc-settings-wrap">
+            <h2 class="acc-pane-title" style="margin-bottom: 18px;">Returns &amp; Concierge Support</h2>
+            <form id="acc-ticket-form" style="margin-bottom:26px;" noValidate>
+              <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;" aria-hidden="true">
+                <label for="acc-tkt-hp">Leave this field empty</label>
+                <input type="text" id="acc-tkt-hp" name="website_hp" tabindex="-1" autocomplete="off">
+              </div>
+              <div class="acc-row-2">
+                <div>
+                  <label class="acc-label" for="acc-tkt-order">Verified Order Number*</label>
+                  <select id="acc-tkt-order" class="acc-select" required><option value="">Select Order</option></select>
+                </div>
+                <div>
+                  <label class="acc-label" for="acc-tkt-category">Request Category*</label>
+                  <select id="acc-tkt-category" class="acc-select" required>
+                    <option value="Return Request">Return Request</option>
+                    <option value="Size / Color Exchange">Size / Color Exchange</option>
+                    <option value="Delivery Inquiry">Delivery Inquiry</option>
+                    <option value="Leather Care / Warranty">Leather Care / Warranty</option>
+                    <option value="Payment / Invoice">Payment / Invoice</option>
+                  </select>
+                </div>
+              </div>
+              <div class="acc-field-group">
+                <label class="acc-label" for="acc-tkt-subject">Subject*</label>
+                <input type="text" id="acc-tkt-subject" class="acc-input" placeholder="Short summary of your request" maxlength="120" required>
+              </div>
+              <div class="acc-field-group">
+                <label class="acc-label" for="acc-tkt-message">Details*</label>
+                <textarea id="acc-tkt-message" class="acc-textarea" placeholder="Provide details about your order, exchange, or courier question..." maxlength="800" required></textarea>
+              </div>
+              <div class="acc-save-row" style="margin-top:8px; margin-bottom:0;">
+                <button type="submit" class="acc-update-btn">Submit Support Request</button>
+                <span class="acc-feedback-msg" id="acc-ticket-feedback"></span>
+              </div>
+            </form>
+            <h3 style="font-size:0.95rem; margin:0 0 12px 0; color:#182B1F;">Your Support Requests</h3>
+            <div id="acc-tickets-list"></div>
+          </div>
+        </section>
+
+        <!-- PANE 7: GIFT VOUCHER -->
+        <section class="acc-pane" id="acc-pane-voucher">
+          <h2 class="acc-pane-title">Gift Voucher</h2>
+          <p class="acc-voucher-sub">You have available 0 gift voucher.</p>
+
+          <div class="acc-voucher-empty">
+            <svg width="74" height="74" viewBox="0 0 64 64" fill="none" stroke="#8C8F94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 24 L24 12 L52 40 L40 52 Z" stroke-dasharray="3 2"/>
+              <circle cx="29" cy="27" r="2.5"/>
+              <circle cx="35" cy="37" r="2.5"/>
+              <line x1="27" y1="37" x2="37" y2="27"/>
+              <line x1="18" y1="10" x2="18" y2="14"/>
+              <line x1="10" y1="18" x2="14" y2="18"/>
+              <line x1="50" y1="46" x2="54" y2="46"/>
+              <line x1="46" y1="50" x2="46" y2="54"/>
+            </svg>
+            <p>You have no gift voucher available</p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Order Receipt Modal -->
+  <div class="acc-modal-backdrop" id="acc-order-modal" role="dialog" aria-modal="true" aria-label="Order Details">
+    <div class="acc-modal-box">
+      <div class="acc-modal-head">
+        <h3 id="acc-modal-title">Order Details</h3>
+        <button type="button" class="acc-modal-close" id="acc-modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div id="acc-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       UNIFIED PIXEL-LOCKED VERB AND CO FOOTER (NO GIANT WATERMARK, NO CHAT WIDGET)
+       ========================================================================= -->
+  <footer id="site-footer" class="verb-footer">
+    <div class="container footer-grid-balanced">
+      <div class="footer-brand-column">
+        <div class="footer-brand-box">
+          <img src="verb_crest_forest.svg?v=2" alt="VERB AND CO Crest Logo" style="height: 105px; width: auto; object-fit: contain;" decoding="async">
+        </div>
+        <p style="color: rgba(24, 43, 31, 0.84); font-size: 0.96rem; line-height: 1.68; margin-bottom: 1.35rem; max-width: 44ch;">
+          VERB AND CO blends cutting-edge fashion with artisanal craftsmanship. Elevate your look with our meticulously crafted leather goods.
+        </p>
+        <div class="footer-social-icons">
+          <a href="https://instagram.com/verbandco_bd" target="_blank" rel="noopener noreferrer" title="Instagram" class="footer-icon-link" aria-label="Instagram">
+            <img src="social_logos/instagram.svg" alt="Instagram" decoding="async">
+          </a>
+          <a href="https://wa.me/8801774041984" target="_blank" rel="noopener noreferrer" title="WhatsApp Concierge" class="footer-icon-link" aria-label="WhatsApp Concierge">
+            <img src="social_logos/whatsapp.svg" alt="WhatsApp" decoding="async">
+          </a>
+          <a href="https://facebook.com/verbandco.bd/" target="_blank" rel="noopener noreferrer" title="Facebook" class="footer-icon-link" aria-label="Facebook">
+            <img src="social_logos/facebook.svg" alt="Facebook" decoding="async">
+          </a>
+          <a href="mailto:concierge@verbandco.com.bd" title="Email" class="footer-icon-link" aria-label="Email">
+            <img src="social_logos/email.svg" alt="Email" decoding="async">
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-links-columns">
+        <div>
+          <p class="footer-heading" style="color: #182B1F; font-size: 0.84rem; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 1.15rem; font-weight: 700;">Collections &amp; Boutiques</p>
+          <ul class="footer-links" style="list-style: none; display: flex; flex-direction: column; gap: 0.72rem;">
+            <li><a href="professionals.html" style="color: rgba(24, 43, 31, 0.84); text-decoration: none; font-size: 0.88rem;">Professionals</a></li>
+            <li><a href="accessories.html" style="color: rgba(24, 43, 31, 0.84); text-decoration: none; font-size: 0.88rem;">Accessories</a></li>
+            <li><a href="backpacks.html" style="color: rgba(24, 43, 31, 0.84); text-decoration: none; font-size: 0.88rem;">Bagpack</a></li>
+            <li><a href="#track-order" style="color: rgba(24, 43, 31, 0.84); text-decoration: none; font-size: 0.88rem;">Track My Order</a></li>
+            <li><a href="https://ilhanshakilce-afk.github.io/raw-corporation/" target="_blank" rel="noopener noreferrer" style="color: #7A5C38; text-decoration: none; font-size: 0.88rem;">← Return to RAW Atelier</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-heading" style="color: #182B1F; font-size: 0.84rem; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 1.15rem; font-weight: 700;">Flagship Salon &amp; Concierge</p>
+          <ul class="footer-links" style="list-style: none; display: flex; flex-direction: column; gap: 0.72rem;">
+            <li><span style="color: #182B1F; font-size: 0.88rem; font-weight: 600;">Banani Flagship Studio</span></li>
+            <li><span class="footer-address-nowrap" style="color: rgba(24, 43, 31, 0.84); font-size: 0.85rem;">Stitches BD, House 142, Road 12, Banani, Dhaka</span></li>
+            <li><a href="tel:01774041984" style="color: #7A5C38; text-decoration: none; font-size: 0.88rem;">Concierge: 01774-041984</a></li>
+            <li><a href="mailto:concierge@verbandco.com.bd" style="color: rgba(24, 43, 31, 0.84); text-decoration: none; font-size: 0.88rem;">concierge@verbandco.com.bd</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="container" style="max-width: 1400px; margin: 0 auto; border-top: 1px solid rgba(24, 43, 31, 0.14); padding-top: 1.25rem; display: flex; justify-content: flex-start; align-items: center; font-size: 0.78rem; color: rgba(24, 43, 31, 0.72);">
+      <div>
+        <p style="margin: 0;">© 2026 VERB AND CO. All Rights Reserved. A Haute Couture Diffusion Trademark of RAW Corporation.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer-overlay" class="overlay-backdrop left-drawer" data-u-backdrop="toggleMobileDrawer">
+    <div class="side-drawer-panel">
+      <div class="drawer-header-bar">
+        <span class="drawer-title">VERB AND CO Menu</span>
+        <button type="button" class="drawer-close-x" data-u-click="toggleMobileDrawer" data-u-arg="false" aria-label="Close menu">&times;</button>
+      </div>
+      <nav class="mobile-nav-links">
+        <a href="verbandco.html">VERB AND CO Home</a>
+        <a href="bags.html?gender=men">GENT Collection</a>
+        <a href="women.html">MUSE Collection</a>
+        <a href="professionals.html?gender=men">PROFESSIONALS - For Gent</a>
+        <a href="professionals.html?gender=women">PROFESSIONALS - For Muse</a>
+        <a href="accessories.html">ACCESSORIES</a>
+        <a href="backpacks.html?gender=men">BAGPACK - For Gent</a>
+        <a href="backpacks.html?gender=women">BAGPACK - For Muse</a>
+        <a href="backpacks.html">ALL BAGPACKS</a>
+        <a href="bestsellers.html">BESTSELLERS</a>
+        <a href="#track-order" data-u-click="toggleMobileDrawer" data-u-arg="false">ORDER — Track My Order</a>
+      </nav>
+    </div>
+  </div>
+
+  <script src="products_data.js"></script>
+  <script src="verb_account.js?v=3"></script>
+  <script src="verb_search.js?v=5"></script>
+  <script src="verb_cart.js?v=4"></script>
+  <script>
+    function toggleMobileDrawer(open) {
+      var el = document.getElementById('mobile-drawer-overlay');
+      if (el) el.classList.toggle('open', !!open);
+    }
+    window.toggleDrawer = toggleMobileDrawer;
+
+    (function initHeaderDropdowns() {
+      var dropdowns = document.querySelectorAll('.nav-dropdown-wrap');
+      dropdowns.forEach(function (wrap) {
+        var btn = wrap.querySelector('.nav-trigger-btn');
+        var closeTimer = null;
+        wrap.addEventListener('mouseenter', function () {
+          if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+          dropdowns.forEach(function (w) { if (w !== wrap) w.classList.remove('is-open'); });
+          wrap.classList.add('is-open');
+        });
+        wrap.addEventListener('mouseleave', function () {
+          closeTimer = setTimeout(function () { wrap.classList.remove('is-open'); }, 200);
+        });
+        if (btn) {
+          btn.addEventListener('click', function (e) {
+            var targetHref = btn.getAttribute('data-href');
+            var isHoverDevice = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+            if (targetHref && (isHoverDevice || wrap.classList.contains('is-open'))) {
+              window.location.href = targetHref;
+              return;
+            }
+            e.preventDefault();
+            e.stopPropagation();
+            var wasOpen = wrap.classList.contains('is-open');
+            dropdowns.forEach(function (w) { w.classList.remove('is-open'); });
+            if (!wasOpen) wrap.classList.add('is-open');
+          });
+        }
+      });
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('.nav-dropdown-wrap')) {
+          dropdowns.forEach(function (w) { w.classList.remove('is-open'); });
+        }
+      });
+    })();
+
+    /* =========================================================================
+       MY ACCOUNT PORTAL CONTROLLER
+       ========================================================================= */
+    (function initAccountPortal() {
+      var authMount = document.getElementById('account-auth-mount');
+      var dashMount = document.getElementById('account-dashboard-mount');
+      var activeChannel = 'all';
+      var activeYears = 1;
+      var deleteConfirmArmed = false;
+
+      function populateDistrictDropdown(selectedDistrict, selectedArea) {
+        var distSel = document.getElementById('acc-in-district');
+        var areaSel = document.getElementById('acc-in-area');
+        var rowWrap = document.getElementById('acc-district-area-row');
+        var areaCol = document.getElementById('acc-area-col');
+        if (!distSel || !areaSel) return;
+
+        var map = (window.verbAccount && window.verbAccount.districtsMap) || {};
+        if (distSel.options.length <= 1) {
+          Object.keys(map).sort().forEach(function (dName) {
+            var opt = document.createElement('option');
+            opt.value = dName;
+            opt.textContent = dName;
+            distSel.appendChild(opt);
+          });
+        }
+
+        distSel.value = selectedDistrict && map[selectedDistrict] ? selectedDistrict : '';
+
+        function refreshAreas(chosenDist, chosenArea) {
+          areaSel.textContent = '';
+          var defOpt = document.createElement('option');
+          defOpt.value = '';
+          defOpt.textContent = 'Select Area';
+          areaSel.appendChild(defOpt);
+
+          if (chosenDist && map[chosenDist]) {
+            map[chosenDist].forEach(function (aName) {
+              var o = document.createElement('option');
+              o.value = aName;
+              o.textContent = aName;
+              areaSel.appendChild(o);
+            });
+            areaCol.style.display = 'block';
+            rowWrap.classList.remove('acc-row-single');
+            areaSel.value = chosenArea || '';
+          } else {
+            areaCol.style.display = 'none';
+            rowWrap.classList.add('acc-row-single');
+          }
+        }
+
+        refreshAreas(distSel.value, selectedArea);
+        distSel.onchange = function () {
+          refreshAreas(distSel.value, '');
+        };
+      }
+
+      function populateSimpleDistrictSelect(selId) {
+        var sel = document.getElementById(selId);
+        if (!sel || sel.options.length > 1) return;
+        var map = (window.verbAccount && window.verbAccount.districtsMap) || {};
+        Object.keys(map).sort().forEach(function (dName) {
+          var opt = document.createElement('option');
+          opt.value = dName;
+          opt.textContent = dName;
+          sel.appendChild(opt);
+        });
+      }
+
+      function renderAddressesBook() {
+        var box = document.getElementById('acc-addresses-list');
+        if (!box || !window.verbAccount || !window.verbAccount.apiFetch) return;
+        populateSimpleDistrictSelect('addr-district');
+        box.textContent = '';
+        window.verbAccount.apiFetch('/api/account/addresses')
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            box.textContent = '';
+            var list = (d && d.ok && Array.isArray(d.addresses)) ? d.addresses : [];
+            if (!list.length) {
+              var emptyP = document.createElement('p');
+              emptyP.style.fontSize = '0.84rem';
+              emptyP.style.color = '#666';
+              emptyP.textContent = 'No saved addresses yet. Add Home or Office below for faster 1-click checkout.';
+              box.appendChild(emptyP);
+              return;
+            }
+            list.forEach(function (a) {
+              var card = document.createElement('div');
+              card.className = 'acc-sub-card' + (a.isDefault ? ' is-default' : '');
+              var top = document.createElement('div');
+              var b = document.createElement('span');
+              b.className = 'acc-sub-badge';
+              b.textContent = a.label + (a.isDefault ? ' · Default' : '');
+              var p1 = document.createElement('p');
+              p1.style.margin = '8px 0 3px 0';
+              p1.style.fontWeight = '700';
+              p1.style.fontSize = '0.88rem';
+              p1.textContent = a.recipientName + ' · +880' + a.phone10;
+              var p2 = document.createElement('p');
+              p2.style.margin = '0';
+              p2.style.fontSize = '0.8rem';
+              p2.style.color = '#555';
+              p2.textContent = a.streetAddress + (a.area ? ', ' + a.area : '') + ', ' + a.district + (a.postalCode ? ' ' + a.postalCode : '');
+              top.appendChild(b);
+              top.appendChild(p1);
+              top.appendChild(p2);
+
+              var acts = document.createElement('div');
+              acts.className = 'acc-mini-actions';
+              if (!a.isDefault) {
+                var defBtn = document.createElement('button');
+                defBtn.type = 'button';
+                defBtn.className = 'acc-mini-btn';
+                defBtn.textContent = 'Set Default';
+                defBtn.onclick = function () {
+                  window.verbAccount.apiFetch('/api/account/addresses', {
+                    method: 'PUT',
+                    body: JSON.stringify({ id: a.id })
+                  }).then(function () { renderAddressesBook(); });
+                };
+                acts.appendChild(defBtn);
+              }
+              var delBtn = document.createElement('button');
+              delBtn.type = 'button';
+              delBtn.className = 'acc-mini-btn danger';
+              delBtn.textContent = 'Remove';
+              delBtn.onclick = function () {
+                window.verbAccount.apiFetch('/api/account/addresses?id=' + encodeURIComponent(a.id), {
+                  method: 'DELETE',
+                  body: '{}'
+                }).then(function () { renderAddressesBook(); });
+              };
+              acts.appendChild(delBtn);
+
+              card.appendChild(top);
+              card.appendChild(acts);
+              box.appendChild(card);
+            });
+          }).catch(function () {});
+      }
+
+      function renderActiveSessions() {
+        var box = document.getElementById('acc-sessions-list');
+        if (!box || !window.verbAccount || !window.verbAccount.apiFetch) return;
+        box.textContent = '';
+        window.verbAccount.apiFetch('/api/account/sessions')
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            box.textContent = '';
+            var list = (d && d.ok && Array.isArray(d.sessions)) ? d.sessions : [];
+            if (!list.length) {
+              var emp = document.createElement('p');
+              emp.style.fontSize = '0.84rem';
+              emp.style.color = '#666';
+              emp.textContent = 'Current verified browser session active.';
+              box.appendChild(emp);
+              return;
+            }
+            list.forEach(function (s) {
+              var card = document.createElement('div');
+              card.className = 'acc-sub-card' + (s.isCurrent ? ' is-default' : '');
+              var badge = document.createElement('span');
+              badge.className = 'acc-sub-badge';
+              badge.textContent = s.isCurrent ? 'Current Device' : 'Signed-In Device';
+              var title = document.createElement('p');
+              title.style.margin = '8px 0 3px 0';
+              title.style.fontWeight = '700';
+              title.style.fontSize = '0.88rem';
+              title.textContent = s.deviceLabel;
+              var meta = document.createElement('p');
+              meta.style.margin = '0';
+              meta.style.fontSize = '0.78rem';
+              meta.style.color = '#555';
+              meta.textContent = 'IP: ' + s.ipMasked + ' · Signed in ' + new Date(s.createdAt * 1000).toLocaleString();
+              card.appendChild(badge);
+              card.appendChild(title);
+              card.appendChild(meta);
+              box.appendChild(card);
+            });
+          }).catch(function () {});
+      }
+
+      function renderSupportTickets() {
+        var ordSel = document.getElementById('acc-tkt-order');
+        var listBox = document.getElementById('acc-tickets-list');
+        var user = window.verbAccount && window.verbAccount.getCurrentUser();
+        if (ordSel && user) {
+          var prev = ordSel.value;
+          ordSel.textContent = '';
+          var defOpt = document.createElement('option');
+          defOpt.value = '';
+          defOpt.textContent = 'Select Verified Order';
+          ordSel.appendChild(defOpt);
+          window.verbAccount.getCombinedOrders(user).forEach(function (o) {
+            var opt = document.createElement('option');
+            opt.value = o.orderNo;
+            opt.textContent = o.orderNo + ' · ' + o.dateText + ' (' + (o.totalFormatted || '') + ')';
+            ordSel.appendChild(opt);
+          });
+          if (prev) ordSel.value = prev;
+        }
+        if (!listBox || !window.verbAccount || !window.verbAccount.apiFetch) return;
+        listBox.textContent = '';
+        window.verbAccount.apiFetch('/api/account/tickets')
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            listBox.textContent = '';
+            var tlist = (d && d.ok && Array.isArray(d.tickets)) ? d.tickets : [];
+            if (!tlist.length) {
+              var emp = document.createElement('p');
+              emp.style.fontSize = '0.82rem';
+              emp.style.color = '#666';
+              emp.textContent = 'No open concierge or return requests yet.';
+              listBox.appendChild(emp);
+              return;
+            }
+            tlist.forEach(function (t) {
+              var card = document.createElement('div');
+              card.className = 'acc-sub-card';
+              card.style.marginBottom = '10px';
+              var top = document.createElement('div');
+              top.style.display = 'flex';
+              top.style.justifyContent = 'space-between';
+              top.style.alignItems = 'center';
+              var strong = document.createElement('strong');
+              strong.style.fontSize = '0.85rem';
+              strong.textContent = t.ticketNo + ' · ' + t.orderNo + ' (' + t.category + ')';
+              var st = document.createElement('span');
+              st.className = 'acc-sub-badge';
+              st.textContent = t.status;
+              top.appendChild(strong);
+              top.appendChild(st);
+              var subj = document.createElement('p');
+              subj.style.margin = '4px 0';
+              subj.style.fontWeight = '600';
+              subj.style.fontSize = '0.84rem';
+              subj.textContent = t.subject;
+              var msg = document.createElement('p');
+              msg.style.margin = '0';
+              msg.style.fontSize = '0.8rem';
+              msg.style.color = '#444';
+              msg.textContent = t.message;
+              card.appendChild(top);
+              card.appendChild(subj);
+              card.appendChild(msg);
+              if (t.adminReply) {
+                var rep = document.createElement('p');
+                rep.style.margin = '8px 0 0 0';
+                rep.style.padding = '8px 10px';
+                rep.style.background = '#EFF5F1';
+                rep.style.borderRadius = '3px';
+                rep.style.fontSize = '0.79rem';
+                rep.style.color = '#182B1F';
+                rep.textContent = 'Atelier Concierge Reply: ' + t.adminReply;
+                card.appendChild(rep);
+              }
+              listBox.appendChild(card);
+            });
+          }).catch(function () {});
+      }
+
+      function switchTab(tabName) {
+        var btns = document.querySelectorAll('.acc-nav-btn');
+        var panes = document.querySelectorAll('.acc-pane');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle('active', btns[i].getAttribute('data-acc-tab') === tabName);
+        }
+        for (var j = 0; j < panes.length; j++) {
+          panes[j].classList.toggle('active', panes[j].id === 'acc-pane-' + tabName);
+        }
+        if (tabName === 'history') {
+          renderPurchaseHistory();
+        } else if (tabName === 'addresses') {
+          renderAddressesBook();
+        } else if (tabName === 'sessions') {
+          renderActiveSessions();
+        } else if (tabName === 'support') {
+          renderSupportTickets();
+        }
+      }
+
+      function refreshUserUI() {
+        var user = window.verbAccount && window.verbAccount.getCurrentUser();
+        if (!user) {
+          dashMount.style.display = 'none';
+          authMount.style.display = 'grid';
+          window.verbAccount.mountSplitAuthWidget(authMount, {
+            onClose: function () {
+              var ret = '';
+              try { ret = sessionStorage.getItem('verb_return_url') || ''; } catch (e) {}
+              if (ret && ret.indexOf('account.html') === -1) {
+                window.location.href = ret;
+              } else {
+                window.location.href = 'verbandco.html';
+              }
+            },
+            onSuccess: function () {
+              refreshUserUI();
+            }
+          });
+          return;
+        }
+
+        authMount.style.display = 'none';
+        dashMount.style.display = 'grid';
+
+        var dispName = window.verbAccount.getDisplayName(user);
+        var dispPhone = window.verbAccount.formatDisplayPhone(user.phone10);
+
+        // Top-Left Sidebar Summary Card (Updates immediately on profile save!)
+        var sbName = document.getElementById('acc-sidebar-name');
+        var sbPhone = document.getElementById('acc-sidebar-phone');
+        var sbEmail = document.getElementById('acc-sidebar-email');
+        if (sbName) sbName.textContent = dispName;
+        if (sbPhone) {
+          sbPhone.textContent = dispPhone || user.email;
+        }
+        if (sbEmail) {
+          sbEmail.textContent = dispPhone ? user.email : '';
+        }
+
+        // Greeting on Membership Benefits
+        var helloEl = document.getElementById('acc-hello-name');
+        if (helloEl) helloEl.textContent = dispName;
+
+        // Calculate Last 1 Year Spend for Silver (8,000) / Gold (20,000) progress
+        var allOrders = window.verbAccount.getCombinedOrders(user);
+        var oneYrCutoff = Date.now() - (365.25 * 24 * 60 * 60 * 1000);
+        var yrSpend = 0;
+        for (var i = 0; i < allOrders.length; i++) {
+          if (Number(allOrders[i].timestamp || 0) >= oneYrCutoff) {
+            yrSpend += Number(allOrders[i].totalNum || 0);
+          }
+        }
+        var tierStatus = document.getElementById('acc-tier-status-label');
+        var tierSpend = document.getElementById('acc-tier-spend-label');
+        var tierFill = document.getElementById('acc-tier-progress-fill');
+        if (tierStatus) {
+          tierStatus.textContent = '';
+          var stStrong = document.createElement('strong');
+          stStrong.textContent = 'Current Tier: ';
+          tierStatus.appendChild(stStrong);
+          if (yrSpend >= 20000) {
+            tierStatus.appendChild(document.createTextNode('GOLD MEMBER (10% Off Active)'));
+          } else if (yrSpend >= 8000) {
+            tierStatus.appendChild(document.createTextNode('SILVER MEMBER (5% Off Active)'));
+          } else {
+            tierStatus.appendChild(document.createTextNode('Classic Member (Tk ' + (8000 - yrSpend).toLocaleString('en-US') + ' away from Silver)'));
+          }
+        }
+        if (tierSpend) {
+          tierSpend.textContent = 'Last 1 Year Spend: ' + window.verbAccount.formatBDT(yrSpend);
+        }
+        if (tierFill) {
+          tierFill.style.width = Math.min(100, Math.round((yrSpend / 20000) * 100)) + '%';
+        }
+
+        // Pre-populate Account Settings Form & Verified Identifiers
+        document.getElementById('acc-in-name').value = user.fullName || '';
+        document.getElementById('acc-in-phone').value = user.phone10 || '';
+        var emInput = document.getElementById('acc-in-email');
+        var phInput = document.getElementById('acc-in-phone');
+        emInput.value = user.email || '';
+
+        var emailVerified = !!user.emailVerified && !!user.email;
+        var phoneVerified = !!user.phoneVerified && !!user.phone10;
+        var isPhoneKeyed = !!(user.accountKey && user.accountKey.indexOf('phone:') === 0);
+
+        emInput.readOnly = emailVerified;
+        emInput.style.background = emailVerified ? '#F4F4F0' : '#FFFFFF';
+        emInput.style.color = emailVerified ? '#555' : '#161718';
+        emInput.required = !isPhoneKeyed;
+
+        phInput.readOnly = isPhoneKeyed && phoneVerified;
+        phInput.style.background = (isPhoneKeyed && phoneVerified) ? '#F4F4F0' : '#FFFFFF';
+
+        var emReq = document.getElementById('acc-email-req');
+        var emPill = document.getElementById('acc-email-verified-pill');
+        var emVBtn = document.getElementById('acc-verify-email-btn');
+        if (emReq) emReq.style.display = isPhoneKeyed ? 'none' : 'inline';
+        if (emPill) emPill.style.display = emailVerified ? 'inline-block' : 'none';
+        if (emVBtn) emVBtn.style.display = emailVerified ? 'none' : 'inline-block';
+
+        var phPill = document.getElementById('acc-phone-verified-pill');
+        var phVBtn = document.getElementById('acc-verify-phone-btn');
+        if (phPill) phPill.style.display = phoneVerified ? 'inline-block' : 'none';
+        if (phVBtn) phVBtn.style.display = (isPhoneKeyed && phoneVerified) ? 'none' : 'inline-block';
+
+        document.getElementById('acc-in-address').value = user.address || '';
+        populateDistrictDropdown(user.district || '', user.area || '');
+
+        renderPurchaseHistory();
+      }
+
+      function openOrderModal(order) {
+        var modal = document.getElementById('acc-order-modal');
+        var title = document.getElementById('acc-modal-title');
+        var body = document.getElementById('acc-modal-body');
+        if (!modal || !body) return;
+        title.textContent = 'Order ' + order.orderNo;
+        body.textContent = '';
+
+        // 4-Stage Live Dispatch Timeline
+        var stage = Number(order.dispatchStage) || 2;
+        var tl = document.createElement('div');
+        tl.className = 'acc-timeline';
+        ['1. Confirmed', '2. Quality Check', '3. Dispatched', '4. Delivered'].forEach(function (lbl, idx) {
+          var stepNo = idx + 1;
+          var sEl = document.createElement('div');
+          sEl.className = 'acc-tl-step' + (stepNo < stage ? ' done' : (stepNo === stage ? ' current' : ''));
+          sEl.textContent = lbl;
+          tl.appendChild(sEl);
+        });
+        body.appendChild(tl);
+
+        var metaLines = [
+          ['Date', order.dateText],
+          ['Channel', order.channel === 'store' ? 'Banani Flagship Store' : 'Online Storefront'],
+          ['Status', order.status || 'Confirmed'],
+          ['Payment Status', (order.paymentMethod || 'Cash on Delivery') + ' (' + (order.paymentStatus || 'COD_PENDING') + ')'],
+          ['Courier Ref', order.courierNote || 'Preparing at Banani Atelier'],
+          ['Customer', order.customerName + (order.phone10 ? ' (+880' + order.phone10 + ')' : '')],
+          ['Delivery / Pickup', order.deliveryAddress || 'Banani Flagship Studio']
+        ];
+
+        metaLines.forEach(function (pair) {
+          var p = document.createElement('p');
+          p.style.margin = '6px 0';
+          p.style.fontSize = '0.83rem';
+          var b = document.createElement('strong');
+          b.textContent = pair[0] + ': ';
+          p.appendChild(b);
+          p.appendChild(document.createTextNode(pair[1]));
+          body.appendChild(p);
+        });
+
+        if (order.items && order.items.length) {
+          var hr = document.createElement('hr');
+          hr.style.border = 'none';
+          hr.style.borderTop = '1px solid #ECECE8';
+          hr.style.margin = '14px 0';
+          body.appendChild(hr);
+
+          order.items.forEach(function (it) {
+            var row = document.createElement('div');
+            row.style.display = 'flex';
+            row.style.justifyContent = 'space-between';
+            row.style.gap = '12px';
+            row.style.padding = '6px 0';
+            row.style.fontSize = '0.83rem';
+            var left = document.createElement('span');
+            left.textContent = it.title + (it.color ? ' (' + it.color + ')' : '') + ' × ' + (it.qty || 1);
+            var right = document.createElement('strong');
+            right.textContent = window.verbAccount.formatBDT((Number(it.priceNum) || 0) * (Number(it.qty) || 1));
+            row.appendChild(left);
+            row.appendChild(right);
+            body.appendChild(row);
+          });
+        }
+
+        if (Number(order.discountNum) > 0) {
+          var discLine = document.createElement('div');
+          discLine.style.display = 'flex';
+          discLine.style.justifyContent = 'space-between';
+          discLine.style.fontSize = '0.82rem';
+          discLine.style.color = '#1B6B41';
+          discLine.style.marginTop = '6px';
+          var dl = document.createElement('span');
+          dl.textContent = 'Promo (' + (order.couponCode || 'APPLIED') + ')';
+          var dr = document.createElement('strong');
+          dr.textContent = '- ' + window.verbAccount.formatBDT(order.discountNum);
+          discLine.appendChild(dl);
+          discLine.appendChild(dr);
+          body.appendChild(discLine);
+        }
+
+        if (order.tranId || order.cardType) {
+          var gwLine = document.createElement('div');
+          gwLine.style.fontSize = '0.78rem';
+          gwLine.style.color = '#182B1F';
+          gwLine.style.marginTop = '8px';
+          gwLine.textContent = 'SSLCommerz Payment: ' + (order.cardType || 'Verified Online') + (order.tranId ? (' · Tran ID: ' + order.tranId) : '');
+          body.appendChild(gwLine);
+        }
+
+        var totRow = document.createElement('div');
+        totRow.style.marginTop = '14px';
+        totRow.style.paddingTop = '12px';
+        totRow.style.borderTop = '1px solid #DCDCD8';
+        totRow.style.display = 'flex';
+        totRow.style.justifyContent = 'space-between';
+        totRow.style.fontSize = '0.92rem';
+        var tlEl = document.createElement('strong');
+        tlEl.textContent = 'Total Amount';
+        var tr = document.createElement('strong');
+        tr.textContent = order.totalFormatted || window.verbAccount.formatBDT(order.totalNum);
+        totRow.appendChild(tlEl);
+        totRow.appendChild(tr);
+        body.appendChild(totRow);
+
+        var actBar = document.createElement('div');
+        actBar.className = 'acc-mini-actions';
+        actBar.style.marginTop = '16px';
+        var invLink = document.createElement('a');
+        invLink.className = 'acc-mini-btn primary';
+        invLink.href = '/api/account/orders/invoice?order_no=' + encodeURIComponent(order.orderNo) + '&format=html';
+        invLink.target = '_blank';
+        invLink.rel = 'noopener noreferrer';
+        invLink.textContent = 'Print / Download Invoice';
+        var supBtn = document.createElement('button');
+        supBtn.type = 'button';
+        supBtn.className = 'acc-mini-btn';
+        supBtn.textContent = 'Request Return / Support';
+        supBtn.onclick = function () {
+          modal.classList.remove('open');
+          switchTab('support');
+          var tSel = document.getElementById('acc-tkt-order');
+          if (tSel) tSel.value = order.orderNo;
+        };
+        actBar.appendChild(invLink);
+        actBar.appendChild(supBtn);
+        body.appendChild(actBar);
+
+        modal.classList.add('open');
+      }
+
+      function renderPurchaseHistory() {
+        var tbody = document.getElementById('acc-orders-tbody');
+        if (!tbody) return;
+        tbody.textContent = '';
+
+        var user = window.verbAccount && window.verbAccount.getCurrentUser();
+        if (!user) return;
+
+        var allOrders = window.verbAccount.getCombinedOrders(user);
+        var cutoff = Date.now() - (activeYears * 365.25 * 24 * 60 * 60 * 1000);
+
+        var filtered = allOrders.filter(function (o) {
+          if (Number(o.timestamp || 0) < cutoff) return false;
+          if (activeChannel === 'online' && o.channel !== 'online') return false;
+          if (activeChannel === 'store' && o.channel !== 'store') return false;
+          return true;
+        });
+
+        if (!filtered.length) {
+          var trEmpty = document.createElement('tr');
+          var tdEmpty = document.createElement('td');
+          tdEmpty.colSpan = 5;
+          tdEmpty.className = 'acc-empty-orders';
+          tdEmpty.textContent = 'No purchase records found for the selected filter (' +
+            (activeChannel === 'all' ? 'All Purchases' : activeChannel === 'online' ? 'Online Purchase' : 'Store Purchase') +
+            ' · Last ' + activeYears + (activeYears === 1 ? ' year' : ' years') + ').';
+          trEmpty.appendChild(tdEmpty);
+          tbody.appendChild(trEmpty);
+          return;
+        }
+
+        filtered.forEach(function (ord) {
+          var tr = document.createElement('tr');
+
+          var tdDate = document.createElement('td');
+          tdDate.textContent = ord.dateText || '';
+          var chSub = document.createElement('span');
+          chSub.className = 'acc-channel-sub';
+          chSub.textContent = ord.channel === 'store' ? 'Store Purchase' : 'Online Purchase';
+          tdDate.appendChild(chSub);
+
+          var tdNo = document.createElement('td');
+          var strongNo = document.createElement('strong');
+          strongNo.textContent = ord.orderNo;
+          tdNo.appendChild(strongNo);
+
+          var tdStatus = document.createElement('td');
+          var pill = document.createElement('span');
+          pill.className = 'acc-status-pill';
+          pill.textContent = ord.status || 'Confirmed';
+          tdStatus.appendChild(pill);
+
+          var tdTotal = document.createElement('td');
+          tdTotal.textContent = ord.totalFormatted || window.verbAccount.formatBDT(ord.totalNum);
+
+          var tdAct = document.createElement('td');
+          var actBtn = document.createElement('button');
+          actBtn.type = 'button';
+          actBtn.className = 'acc-view-order-btn';
+          actBtn.textContent = 'View Details';
+          actBtn.onclick = function () { openOrderModal(ord); };
+          tdAct.appendChild(actBtn);
+
+          tr.appendChild(tdDate);
+          tr.appendChild(tdNo);
+          tr.appendChild(tdStatus);
+          tr.appendChild(tdTotal);
+          tr.appendChild(tdAct);
+          tbody.appendChild(tr);
+        });
+      }
+
+      // Sidebar tab bindings
+      document.querySelectorAll('.acc-nav-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchTab(btn.getAttribute('data-acc-tab'));
+        });
+      });
+
+      // Top-left pencil edit shortcut -> Account Settings
+      var quickEdit = document.getElementById('acc-quick-edit-btn');
+      if (quickEdit) {
+        quickEdit.addEventListener('click', function () {
+          switchTab('settings');
+          document.getElementById('acc-in-name').focus();
+        });
+      }
+
+      // Channel filter buttons (All | Online Purchase | Store Purchase)
+      document.querySelectorAll('.acc-ch-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.querySelectorAll('.acc-ch-btn').forEach(function (x) { x.classList.remove('active'); });
+          b.classList.add('active');
+          activeChannel = b.getAttribute('data-channel') || 'all';
+          renderPurchaseHistory();
+        });
+      });
+
+      // Year filter select (Last 1, 2, 3 years)
+      var yrSel = document.getElementById('acc-history-years');
+      if (yrSel) {
+        yrSel.addEventListener('change', function () {
+          activeYears = parseInt(yrSel.value, 10) || 1;
+          renderPurchaseHistory();
+        });
+      }
+
+      // Profile Form Submit -> Immediate update of Name, Phone, Email, District, Area, Address
+      var profileForm = document.getElementById('acc-profile-form');
+      var feedbackEl = document.getElementById('acc-profile-feedback');
+      if (profileForm) {
+        profileForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var nm = document.getElementById('acc-in-name').value.trim();
+          var phRaw = document.getElementById('acc-in-phone').value.trim();
+          var ph10 = window.verbAccount.normalizeBDPhoneDigits(phRaw);
+          var em = document.getElementById('acc-in-email').value.trim();
+          var dist = document.getElementById('acc-in-district').value;
+          var areaColVisible = document.getElementById('acc-area-col').style.display !== 'none';
+          var area = document.getElementById('acc-in-area').value;
+          var addr = document.getElementById('acc-in-address').value.trim();
+          var curUser = window.verbAccount.getCurrentUser() || {};
+          var isPhonePrimary = !!(curUser.accountKey && curUser.accountKey.indexOf('phone:') === 0);
+
+          feedbackEl.className = 'acc-feedback-msg err';
+          if (nm.length < 2) {
+            feedbackEl.textContent = 'Please enter your full name.';
+            document.getElementById('acc-in-name').focus();
+            return;
+          }
+          if (!ph10) {
+            feedbackEl.textContent = 'Please enter a valid 10-digit mobile number after +880 (e.g. 1712345678).';
+            document.getElementById('acc-in-phone').focus();
+            return;
+          }
+          if ((!isPhonePrimary || em) && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) {
+            feedbackEl.textContent = 'Please enter a valid email address.';
+            document.getElementById('acc-in-email').focus();
+            return;
+          }
+          if (!dist) {
+            feedbackEl.textContent = 'Please select your District.';
+            document.getElementById('acc-in-district').focus();
+            return;
+          }
+          if (areaColVisible && !area) {
+            feedbackEl.textContent = 'Please select your Area.';
+            document.getElementById('acc-in-area').focus();
+            return;
+          }
+          if (addr.length < 3) {
+            feedbackEl.textContent = 'Please enter your street/house address.';
+            document.getElementById('acc-in-address').focus();
+            return;
+          }
+
+          window.verbAccount.updateProfile({
+            fullName: nm,
+            phone10: ph10,
+            email: em,
+            district: dist,
+            area: area,
+            address: addr
+          });
+
+          refreshUserUI();
+          feedbackEl.className = 'acc-feedback-msg';
+          feedbackEl.textContent = 'Profile updated successfully!';
+          setTimeout(function () {
+            if (feedbackEl.textContent === 'Profile updated successfully!') {
+              feedbackEl.textContent = '';
+            }
+          }, 3500);
+        });
+      }
+
+      // Logout button -> resets to default guest mode
+      var logoutBtn = document.getElementById('acc-logout-btn');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', function () {
+          window.verbAccount.logout();
+          window.location.href = 'verbandco.html';
+        });
+      }
+
+      // Delete Account button (safe 2-click inline confirmation, zero raw browser alerts)
+      var delBtn = document.getElementById('acc-delete-btn');
+      if (delBtn) {
+        delBtn.addEventListener('click', function () {
+          if (!deleteConfirmArmed) {
+            deleteConfirmArmed = true;
+            delBtn.textContent = 'Click Again to Confirm Delete';
+            setTimeout(function () {
+              deleteConfirmArmed = false;
+              delBtn.textContent = 'Delete Account';
+            }, 4000);
+            return;
+          }
+          window.verbAccount.deleteAccount();
+          window.location.href = 'verbandco.html';
+        });
+      }
+
+      // Close Order Modal
+      var modClose = document.getElementById('acc-modal-close');
+      var modWrap = document.getElementById('acc-order-modal');
+      if (modClose && modWrap) {
+        modClose.onclick = function () { modWrap.classList.remove('open'); };
+        modWrap.addEventListener('click', function (e) {
+          if (e.target === modWrap) modWrap.classList.remove('open');
+        });
+      }
+
+      // Saved Address Form
+      var addrForm = document.getElementById('acc-address-form');
+      var addrFb = document.getElementById('acc-addr-feedback');
+      if (addrForm) {
+        addrForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          addrFb.className = 'acc-feedback-msg';
+          addrFb.textContent = 'Saving...';
+          window.verbAccount.apiFetch('/api/account/addresses', {
+            method: 'POST',
+            body: JSON.stringify({
+              label: document.getElementById('addr-label').value,
+              recipientName: document.getElementById('addr-name').value.trim(),
+              phone: document.getElementById('addr-phone').value.trim(),
+              district: document.getElementById('addr-district').value,
+              area: document.getElementById('addr-area').value.trim(),
+              postalCode: document.getElementById('addr-postal').value.trim(),
+              streetAddress: document.getElementById('addr-street').value.trim(),
+              isDefault: !!document.getElementById('addr-default').checked
+            })
+          }).then(function (r) {
+            return r.json().then(function (d) { return { ok: r.ok, data: d }; });
+          }).then(function (res) {
+            if (!res.ok || !res.data || !res.data.ok) {
+              addrFb.className = 'acc-feedback-msg err';
+              addrFb.textContent = (res.data && res.data.error) || 'Could not save address.';
+              return;
+            }
+            addrForm.reset();
+            addrFb.textContent = 'Address saved!';
+            renderAddressesBook();
+          }).catch(function () {
+            addrFb.className = 'acc-feedback-msg err';
+            addrFb.textContent = 'Failed to save address.';
+          });
+        });
+      }
+
+      // Revoke All Other Devices Button
+      var revBtn = document.getElementById('acc-revoke-others-btn');
+      var sessFb = document.getElementById('acc-sessions-feedback');
+      if (revBtn) {
+        revBtn.addEventListener('click', function () {
+          window.verbAccount.apiFetch('/api/account/sessions/revoke-others', {
+            method: 'POST',
+            body: '{}'
+          }).then(function (r) { return r.json(); }).then(function (res) {
+            if (res && res.ok) {
+              sessFb.className = 'acc-feedback-msg';
+              sessFb.textContent = 'Signed out ' + (res.revokedCount || 0) + ' other active device(s).';
+              renderActiveSessions();
+            }
+          });
+        });
+      }
+
+      // Support & Returns Ticket Form
+      var tktForm = document.getElementById('acc-ticket-form');
+      var tktFb = document.getElementById('acc-ticket-feedback');
+      if (tktForm) {
+        tktForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          tktFb.className = 'acc-feedback-msg';
+          tktFb.textContent = 'Submitting...';
+          var hpEl = document.getElementById('acc-tkt-hp');
+          var tktPayload = {
+            orderNo: document.getElementById('acc-tkt-order').value,
+            category: document.getElementById('acc-tkt-category').value,
+            subject: document.getElementById('acc-tkt-subject').value.trim(),
+            message: document.getElementById('acc-tkt-message').value.trim(),
+            website_hp: hpEl ? hpEl.value : ''
+          };
+          window.verbAccount.getSecurityTokensAsync().then(function (sec) {
+            if (sec && sec.cfTurnstileToken) tktPayload.cfTurnstileToken = sec.cfTurnstileToken;
+            if (sec && sec.formToken) tktPayload.formToken = sec.formToken;
+            return window.verbAccount.apiFetch('/api/account/tickets', {
+              method: 'POST',
+              body: JSON.stringify(tktPayload)
+            });
+          }).then(function (r) {
+            return r.json().then(function (d) { return { ok: r.ok, data: d }; });
+          }).then(function (res) {
+            if (!res.ok || !res.data || !res.data.ok) {
+              tktFb.className = 'acc-feedback-msg err';
+              tktFb.textContent = (res.data && res.data.error) || 'Could not submit request.';
+              return;
+            }
+            tktForm.reset();
+            tktFb.textContent = 'Support ticket ' + res.data.ticket.ticketNo + ' created!';
+            renderSupportTickets();
+          }).catch(function () {
+            tktFb.className = 'acc-feedback-msg err';
+            tktFb.textContent = 'Could not submit support ticket.';
+          });
+        });
+      }
+
+      // Step-Up Phone / Email Linking Verification
+      var stepUpBox = document.getElementById('acc-stepup-box');
+      var stepUpPrompt = document.getElementById('acc-stepup-prompt');
+      var stepUpCodeIn = document.getElementById('acc-stepup-code');
+      var stepUpConfirmBtn = document.getElementById('acc-stepup-confirm-btn');
+      var stepUpFb = document.getElementById('acc-stepup-feedback');
+      var activeStepUpPurpose = '';
+
+      function triggerStepUpOtp(channel, rawVal, purpose) {
+        if (!stepUpBox) return;
+        stepUpFb.className = 'acc-feedback-msg';
+        stepUpFb.textContent = 'Sending code...';
+        window.verbAccount.requestAuthOTP(channel, rawVal, purpose, function (res) {
+          if (!res.ok) {
+            stepUpBox.style.display = 'block';
+            stepUpPrompt.textContent = channel === 'phone' ? 'Verify Phone Number' : 'Verify Email Address';
+            stepUpFb.className = 'acc-feedback-msg err';
+            stepUpFb.textContent = res.error || 'Could not send OTP.';
+            return;
+          }
+          activeStepUpPurpose = purpose;
+          stepUpBox.style.display = 'block';
+          stepUpPrompt.textContent = 'Enter ' + (res.digits || 6) + '-digit code sent to ' + (res.displayTarget || rawVal) + ':';
+          stepUpCodeIn.value = '';
+          stepUpCodeIn.maxLength = Number(res.digits || 6);
+          stepUpFb.className = 'acc-feedback-msg';
+          stepUpFb.textContent = 'Code sent!';
+          setTimeout(function () { stepUpCodeIn.focus(); }, 40);
+        });
+      }
+
+      var vPhoneBtn = document.getElementById('acc-verify-phone-btn');
+      if (vPhoneBtn) {
+        vPhoneBtn.addEventListener('click', function () {
+          var p = document.getElementById('acc-in-phone').value.trim();
+          triggerStepUpOtp('phone', p, 'link_phone');
+        });
+      }
+      var vEmailBtn = document.getElementById('acc-verify-email-btn');
+      if (vEmailBtn) {
+        vEmailBtn.addEventListener('click', function () {
+          var eVal = document.getElementById('acc-in-email').value.trim();
+          triggerStepUpOtp('email', eVal, 'link_email');
+        });
+      }
+      if (stepUpConfirmBtn) {
+        stepUpConfirmBtn.addEventListener('click', function () {
+          var codeVal = stepUpCodeIn.value.trim();
+          stepUpFb.className = 'acc-feedback-msg';
+          stepUpFb.textContent = 'Verifying...';
+          window.verbAccount.verifyAuthOTP(codeVal, activeStepUpPurpose, function (res) {
+            if (!res.ok) {
+              stepUpFb.className = 'acc-feedback-msg err';
+              stepUpFb.textContent = res.error || 'Invalid code.';
+              return;
+            }
+            stepUpBox.style.display = 'none';
+            feedbackEl.className = 'acc-feedback-msg';
+            feedbackEl.textContent = 'Contact verified and linked to your account!';
+            refreshUserUI();
+          });
+        });
+      }
+      window.addEventListener('verb:autofill-otp', function (ev) {
+        if (stepUpBox && stepUpBox.style.display !== 'none' && ev.detail && ev.detail.code) {
+          stepUpCodeIn.value = String(ev.detail.code);
+        }
+      });
+
+      window.addEventListener('verb:order-recorded', renderPurchaseHistory);
+      window.addEventListener('verb:account-updated', refreshUserUI);
+      window.addEventListener('verb:account-logged-out', refreshUserUI);
+      refreshUserUI();
+      try {
+        var tParam = new URLSearchParams(window.location.search).get('tab');
+        if (tParam && document.getElementById('acc-pane-' + tParam)) switchTab(tParam);
+      } catch (e) {}
+    })();
+  </script>
+  <script defer src="verb_csp_events.js?v=1"></script>
+</body>
+</html>
