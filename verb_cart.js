@@ -1,6 +1,6 @@
 /* ==========================================================================
-   VERB AND CO — Unified Persistent Shopping Bag, Express Checkout & Concierge Drawer
-   Works identically across all 11 VERB AND CO storefront pages via localStorage.
+   VERB & CO. — Unified Persistent Shopping Bag, Express Checkout & Concierge Drawer
+   Works identically across all 11 VERB & CO. storefront pages via localStorage.
    ========================================================================== */
 (function () {
   'use strict';
@@ -117,7 +117,7 @@
     var handle = normalizeHandle(payload && (payload.handle || payload.id));
     var regItem = handle ? reg[handle] : null;
 
-    var title = (regItem && regItem.title) || (payload && payload.title) || 'VERB AND CO Piece';
+    var title = (regItem && regItem.title) || (payload && payload.title) || 'VERB & CO. Piece';
     var priceNum = resolveCanonicalUnitPrice(handle, payload && (payload.priceNum || payload.price));
     var color = (payload && payload.color) || 'Signature';
     var rawImage = (payload && payload.image) || (regItem && regItem.images && regItem.images[0]) || '';
@@ -148,8 +148,10 @@
       });
     }
     saveBag(items);
-    showToast('Added "' + title + '" to your Shopping Bag');
-    openBagDrawer();
+    if (!payload || !payload.skipDrawer) {
+      showToast('Added "' + title + '" to your Shopping Bag');
+      openBagDrawer();
+    }
   }
 
   function updateItemQty(key, delta) {
@@ -262,16 +264,81 @@
       '.ub-item-price { font-size: 0.86rem; font-weight: 600; color: #182B1F; }',
 
       '.ub-footer {',
-      '  border-top: 1px solid #E8E8E8; padding: 16px 20px max(20px, calc(12px + env(safe-area-inset-bottom)));',
-      '  background: #FAFAFA; flex-shrink: 0;',
+      '  border-top: 1px solid #EFEFEF; padding: 14px 16px max(18px, calc(12px + env(safe-area-inset-bottom)));',
+      '  background: #FFFFFF; flex-shrink: 0;',
+      '}',
+      '.ub-rec-wrap { margin-bottom: 12px; }',
+      '.ub-rec-toggle {',
+      '  width: 100%; display: flex; align-items: center; justify-content: space-between;',
+      '  background: #F5F5F4; border: none; border-radius: 14px; padding: 10px 14px;',
+      '  cursor: pointer; font-family: inherit; color: #141414; margin-bottom: 10px;',
+      '  transition: background 0.16s ease;',
+      '}',
+      '.ub-rec-toggle:hover { background: #ECECE9; }',
+      '.ub-rec-heading {',
+      '  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em;',
+      '  text-transform: uppercase; color: #1A1A1A; display: inline-flex; align-items: flex-start; gap: 4px;',
+      '}',
+      '.ub-rec-count { font-size: 0.62rem; font-weight: 600; color: #555555; line-height: 1; }',
+      '.ub-rec-chevron {',
+      '  width: 28px; height: 28px; border-radius: 50%; background: #FFFFFF;',
+      '  color: #141414; display: inline-flex; align-items: center; justify-content: center;',
+      '  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07); transition: transform 0.24s ease;',
+      '  flex-shrink: 0;',
+      '}',
+      '.ub-rec-toggle.is-collapsed .ub-rec-chevron { transform: rotate(180deg); }',
+      '.ub-rec-toggle.is-collapsed { margin-bottom: 0; }',
+      '.ub-rec-panel {',
+      '  overflow: hidden; max-height: 220px; opacity: 1;',
+      '  transition: max-height 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;',
+      '}',
+      '.ub-rec-panel.is-collapsed { max-height: 0; opacity: 0; }',
+      '.ub-rec-track {',
+      '  display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity;',
+      '  scrollbar-width: none; padding: 2px 2px 4px; overscroll-behavior-x: contain;',
+      '}',
+      '.ub-rec-track::-webkit-scrollbar { display: none; }',
+      '.ub-rec-card {',
+      '  flex: 0 0 calc((100% - 24px) / 3.75); min-width: 92px; max-width: 112px;',
+      '  text-decoration: none; color: #141414; display: flex; flex-direction: column;',
+      '  scroll-snap-align: start;',
+      '}',
+      '.ub-rec-thumb {',
+      '  width: 100%; aspect-ratio: 4 / 5; background: #EFEFED; border-radius: 10px;',
+      '  overflow: hidden; margin-bottom: 6px; display: block;',
+      '}',
+      '.ub-rec-thumb img {',
+      '  width: 100%; height: 100%; object-fit: cover; display: block;',
+      '  transition: transform 0.28s ease;',
+      '}',
+      '.ub-rec-card:hover .ub-rec-thumb img { transform: scale(1.04); }',
+      '.ub-rec-title {',
+      '  font-size: 0.74rem; font-weight: 600; color: #141414; line-height: 1.25;',
+      '  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 2px;',
+      '}',
+      '.ub-rec-price {',
+      '  font-size: 0.72rem; font-weight: 500; color: #333333; font-variant-numeric: tabular-nums;',
+      '}',
+      '.ub-sub-card {',
+      '  background: #F5F5F4; border-radius: 16px; padding: 16px 18px; margin-bottom: 12px;',
       '}',
       '.ub-subtotal-row {',
-      '  display: flex; justify-content: space-between; align-items: center;',
-      '  margin-bottom: 6px; font-size: 0.92rem;',
+      '  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;',
+      '  margin-bottom: 10px;',
       '}',
-      '.ub-subtotal-label { font-weight: 500; color: #444; }',
-      '.ub-subtotal-val { font-weight: 700; color: #182B1F; font-size: 1rem; }',
-      '.ub-note { font-size: 0.75rem; color: #6B7280; margin: 0 0 12px; line-height: 1.45; }',
+      '.ub-subtotal-label {',
+      '  font-size: 1.55rem; font-weight: 500; color: #111111; letter-spacing: -0.02em;',
+      '  line-height: 1.1; display: block;',
+      '}',
+      '.ub-sub-items-count {',
+      '  font-size: 0.82rem; font-weight: 400; color: #555555; margin-top: 3px; display: block;',
+      '}',
+      '.ub-subtotal-val {',
+      '  background: #EFE75A; color: #111111; font-weight: 700; font-size: 1.05rem;',
+      '  padding: 4px 10px; border-radius: 4px; font-variant-numeric: tabular-nums;',
+      '  white-space: nowrap; line-height: 1.25;',
+      '}',
+      '.ub-note { font-size: 0.82rem; color: #333333; margin: 0; line-height: 1.4; }',
 
       '.ub-checkout-form { display: flex; flex-direction: column; gap: 9px; margin-bottom: 12px; }',
       '.ub-field {',
@@ -283,8 +350,8 @@
       '.ub-err { font-size: 0.76rem; color: #B91C1C; margin: 0; min-height: 16px; }',
 
       '.ub-primary-btn {',
-      '  width: 100%; padding: 13px 18px; border: none; border-radius: 3px;',
-      '  background: #182B1F; color: #FFFFFF; font-size: 0.8rem; font-weight: 700;',
+      '  width: 100%; height: 60px; padding: 0 24px; border: none; border-radius: 999px;',
+      '  background: #000000; color: #FFFFFF; font-size: 0.84rem; font-weight: 600;',
       '  letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer;',
       '  font-family: inherit; transition: opacity 0.2s;',
       '}',
@@ -376,7 +443,32 @@
       '  transition: opacity 0.25s ease, transform 0.25s ease;',
       '  font-family: "Plus Jakarta Sans", sans-serif; max-width: 90vw; text-align: center;',
       '}',
-      '.ub-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }'
+      '.ub-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }',
+      '.ub-policy-modal {',
+      '  position: fixed; inset: 0; z-index: 100030; background: rgba(12, 16, 14, 0.54);',
+      '  display: flex; align-items: center; justify-content: center; padding: 18px;',
+      '  opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.22s ease, visibility 0.22s;',
+      '}',
+      '.ub-policy-modal.open { opacity: 1; visibility: visible; pointer-events: auto; }',
+      '.ub-policy-card {',
+      '  width: 100%; max-width: 560px; max-height: 84dvh; overflow-y: auto; overscroll-behavior: contain;',
+      '  background: #FFFFFF; color: #111111; border-radius: 10px; padding: 24px 24px 26px;',
+      '  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.22); font-family: "Plus Jakarta Sans", -apple-system, sans-serif;',
+      '}',
+      '.ub-policy-head {',
+      '  display: flex; align-items: center; justify-content: space-between; gap: 12px;',
+      '  padding-bottom: 12px; border-bottom: 1px solid #EAEAEA; margin-bottom: 14px;',
+      '}',
+      '.ub-policy-title { margin: 0; font-size: 1rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #111111; }',
+      '.ub-policy-list { margin: 10px 0 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 0.88rem; line-height: 1.55; color: #333333; }',
+      '.ub-policy-para { margin: 0 0 10px 0; font-size: 0.88rem; line-height: 1.62; color: #333333; }',
+      '.ub-policy-actions { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; }',
+      '.ub-policy-link-btn {',
+      '  display: inline-flex; align-items: center; justify-content: center; height: 38px; padding: 0 14px;',
+      '  border-radius: 6px; font-size: 0.78rem; font-weight: 600; text-decoration: none; cursor: pointer;',
+      '  background: #111111; color: #FFFFFF; border: 1px solid #111111;',
+      '}',
+      '.ub-policy-link-btn.secondary { background: #F4F2EC; color: #182B1F; border-color: #DCD8CE; }'
     ].join('\n');
     document.head.appendChild(style);
   }
@@ -385,9 +477,105 @@
   var bagBody = null;
   var bagFooter = null;
   var conciergeBackdrop = null;
+  var policyBackdrop = null;
+  var policyTitleEl = null;
+  var policyBodyEl = null;
   var toastEl = null;
   var toastTimer = null;
   var checkoutStep = false;
+  var recsCollapsed = false;
+
+  var CURATED_REC_HANDLES = [
+    'backpack', 'nubuck-backpack', 'amara', 'velora',
+    'urban-exclusive', 'victoria', 'belle', 'ceo',
+    'executive', 'dopp-kit', 'fanny-pack', 'satchel',
+    'stash', 'horizon-clutch', 'crest-pouch'
+  ];
+
+  var FALLBACK_REC_ITEMS = [
+    { handle: 'backpack', title: 'Bagpack', price_num: 3490, images: ['extracted_assets/store/images/backpack/img_01.jpg'] },
+    { handle: 'nubuck-backpack', title: 'NUBUCK BAGPACK', price_num: 4490, images: ['extracted_assets/store/images/nubuck-backpack/img_01.jpg'] },
+    { handle: 'amara', title: 'Amara', price_num: 3390, images: ['extracted_assets/store/images/amara/img_01.jpg'] },
+    { handle: 'velora', title: 'Velora', price_num: 3390, images: ['extracted_assets/store/images/velora/img_01.jpg'] },
+    { handle: 'urban-exclusive', title: 'Urban Exclusive', price_num: 3590, images: ['extracted_assets/store/images/urban-exclusive/img_01.jpg'] },
+    { handle: 'victoria', title: 'Victoria', price_num: 2790, images: ['extracted_assets/store/images/victoria/img_01.jpg'] },
+    { handle: 'belle', title: 'Belle', price_num: 3490, images: ['extracted_assets/store/images/belle/img_01.jpg'] },
+    { handle: 'dopp-kit', title: 'Dopp Kit', price_num: 1590, images: ['extracted_assets/store/images/dopp-kit/img_01.jpg'] },
+    { handle: 'ceo', title: 'Ceo', price_num: 3690, images: ['extracted_assets/store/images/ceo/img_01.jpg'] }
+  ];
+
+  function formatDrawerBDT(amount) {
+    var num = Math.max(0, Math.round(Number(amount) || 0));
+    return num.toLocaleString('en-US') + '\u09F3';
+  }
+
+  function makeChevronUpIcon() {
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('width', '14');
+    svg.setAttribute('height', '14');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2.1');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    var poly = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+    poly.setAttribute('points', '18 15 12 9 6 15');
+    svg.appendChild(poly);
+    return svg;
+  }
+
+  function getCartRecProducts(bagItems, maxCount) {
+    var reg = getRegistry();
+    var inBag = {};
+    for (var i = 0; i < (bagItems || []).length; i++) {
+      var h = normalizeHandle(bagItems[i].handle) || String(bagItems[i].handle || '').toLowerCase();
+      if (h) inBag[h] = true;
+    }
+    var out = [];
+    var seen = {};
+    for (var j = 0; j < CURATED_REC_HANDLES.length; j++) {
+      var cand = CURATED_REC_HANDLES[j];
+      var item = reg[cand];
+      if (!item || inBag[cand] || seen[cand]) continue;
+      seen[cand] = true;
+      out.push({
+        handle: cand,
+        title: item.title || cand,
+        priceNum: parsePriceNum(item.price_num || item.price),
+        image: sanitizeAssetUrl((item.images && item.images[0]) || '')
+      });
+      if (out.length >= maxCount) return out;
+    }
+    var keys = Object.keys(reg);
+    for (var k = 0; k < keys.length; k++) {
+      var rk = keys[k];
+      if (inBag[rk] || seen[rk]) continue;
+      seen[rk] = true;
+      var ri = reg[rk];
+      if (!ri) continue;
+      out.push({
+        handle: rk,
+        title: ri.title || rk,
+        priceNum: parsePriceNum(ri.price_num || ri.price),
+        image: sanitizeAssetUrl((ri.images && ri.images[0]) || '')
+      });
+      if (out.length >= maxCount) return out;
+    }
+    for (var f = 0; f < FALLBACK_REC_ITEMS.length; f++) {
+      var fi = FALLBACK_REC_ITEMS[f];
+      if (inBag[fi.handle] || seen[fi.handle]) continue;
+      seen[fi.handle] = true;
+      out.push({
+        handle: fi.handle,
+        title: fi.title,
+        priceNum: fi.price_num,
+        image: sanitizeAssetUrl(fi.images[0])
+      });
+      if (out.length >= maxCount) return out;
+    }
+    return out;
+  }
 
   function showToast(msg) {
     injectStyles();
@@ -439,7 +627,7 @@
     drawer.className = 'ub-drawer';
     drawer.setAttribute('role', 'dialog');
     drawer.setAttribute('aria-modal', 'true');
-    drawer.setAttribute('aria-label', 'VERB AND CO Shopping Bag');
+    drawer.setAttribute('aria-label', 'VERB & CO. Shopping Bag');
 
     var header = document.createElement('div');
     header.className = 'ub-header';
@@ -580,29 +768,118 @@
     }
 
     var subtotal = getSubtotal(items);
+    var recs = getCartRecProducts(items, 7);
+
+    if (recs.length && !checkoutStep) {
+      var recWrap = document.createElement('div');
+      recWrap.className = 'ub-rec-wrap';
+
+      var recToggle = document.createElement('button');
+      recToggle.type = 'button';
+      recToggle.id = 'ub-rec-toggle';
+      recToggle.className = recsCollapsed ? 'ub-rec-toggle is-collapsed' : 'ub-rec-toggle';
+      recToggle.setAttribute('aria-expanded', recsCollapsed ? 'false' : 'true');
+      recToggle.setAttribute('aria-controls', 'ub-rec-panel');
+
+      var recHead = document.createElement('span');
+      recHead.className = 'ub-rec-heading';
+      recHead.appendChild(document.createTextNode('YOU MAY ALSO LIKE'));
+      var recCount = document.createElement('span');
+      recCount.className = 'ub-rec-count';
+      recCount.textContent = String(recs.length);
+      recHead.appendChild(recCount);
+
+      var recChev = document.createElement('span');
+      recChev.className = 'ub-rec-chevron';
+      recChev.setAttribute('aria-hidden', 'true');
+      recChev.appendChild(makeChevronUpIcon());
+
+      recToggle.appendChild(recHead);
+      recToggle.appendChild(recChev);
+
+      var recPanel = document.createElement('div');
+      recPanel.id = 'ub-rec-panel';
+      recPanel.className = recsCollapsed ? 'ub-rec-panel is-collapsed' : 'ub-rec-panel';
+
+      var recTrack = document.createElement('div');
+      recTrack.className = 'ub-rec-track';
+
+      for (var rIdx = 0; rIdx < recs.length; rIdx++) {
+        (function (rec) {
+          var card = document.createElement('a');
+          card.className = 'ub-rec-card';
+          card.href = 'product.html?item=' + encodeURIComponent(rec.handle);
+
+          var thumb = document.createElement('span');
+          thumb.className = 'ub-rec-thumb';
+          var rImg = document.createElement('img');
+          rImg.src = rec.image;
+          rImg.alt = rec.title;
+          rImg.loading = 'lazy';
+          rImg.decoding = 'async';
+          thumb.appendChild(rImg);
+
+          var rt = document.createElement('span');
+          rt.className = 'ub-rec-title';
+          rt.textContent = rec.title;
+
+          var rp = document.createElement('span');
+          rp.className = 'ub-rec-price';
+          rp.textContent = Math.max(0, Math.round(rec.priceNum)).toLocaleString('en-US');
+
+          card.appendChild(thumb);
+          card.appendChild(rt);
+          card.appendChild(rp);
+          recTrack.appendChild(card);
+        })(recs[rIdx]);
+      }
+
+      recPanel.appendChild(recTrack);
+      recToggle.addEventListener('click', function () {
+        recsCollapsed = !recsCollapsed;
+        recToggle.classList.toggle('is-collapsed', recsCollapsed);
+        recToggle.setAttribute('aria-expanded', recsCollapsed ? 'false' : 'true');
+        recPanel.classList.toggle('is-collapsed', recsCollapsed);
+      });
+
+      recWrap.appendChild(recToggle);
+      recWrap.appendChild(recPanel);
+      bagFooter.appendChild(recWrap);
+    }
+
+    var subCard = document.createElement('div');
+    subCard.className = 'ub-sub-card';
 
     var subRow = document.createElement('div');
     subRow.className = 'ub-subtotal-row';
+    var subLeft = document.createElement('div');
     var sl = document.createElement('span');
     sl.className = 'ub-subtotal-label';
-    sl.textContent = 'Estimated Subtotal';
+    sl.textContent = 'Subtotal';
+    var sc = document.createElement('span');
+    sc.className = 'ub-sub-items-count';
+    sc.textContent = count === 1 ? '1 item' : (count + ' items');
+    subLeft.appendChild(sl);
+    subLeft.appendChild(sc);
+
     var sv = document.createElement('span');
     sv.className = 'ub-subtotal-val';
-    sv.textContent = formatBDT(subtotal);
-    subRow.appendChild(sl);
+    sv.textContent = formatDrawerBDT(subtotal);
+    subRow.appendChild(subLeft);
     subRow.appendChild(sv);
-    bagFooter.appendChild(subRow);
+    subCard.appendChild(subRow);
 
     var note = document.createElement('p');
     note.className = 'ub-note';
-    note.textContent = 'Dhaka delivery, nationwide courier, or Banani Flagship Studio pickup confirmed via Concierge.';
-    bagFooter.appendChild(note);
+    note.textContent = 'Shipping and taxes calculated at checkout';
+    subCard.appendChild(note);
+    bagFooter.appendChild(subCard);
 
     if (!checkoutStep) {
       var proceedBtn = document.createElement('button');
       proceedBtn.type = 'button';
       proceedBtn.className = 'ub-primary-btn';
-      proceedBtn.textContent = 'Proceed to Order Checkout';
+      proceedBtn.textContent = 'CHECK OUT';
       proceedBtn.addEventListener('click', function () {
         closeBagDrawer();
         window.location.href = 'checkout.html';
@@ -748,7 +1025,7 @@
         }
 
         var lines = [
-          '*VERB AND CO OFFICIAL ORDER REQUEST*' + (recordedOrd ? ' (' + recordedOrd.orderNo + ')' : ''),
+          '*VERB & CO. OFFICIAL ORDER REQUEST*' + (recordedOrd ? ' (' + recordedOrd.orderNo + ')' : ''),
           '━━━━━━━━━━━━━━━━━━━━'
         ];
         for (var k = 0; k < items.length; k++) {
@@ -804,8 +1081,8 @@
     '/accessories.html': 1, '/women-accessories.html': 1, '/jackets.html': 1, '/professionals.html': 1
   };
   var _SAFE_ABS_CHAT_HOSTS = {
-    'verbanco.com.bd': 1, 'www.verbanco.com.bd': 1,
-    'verbanco-bd.com': 1, 'www.verbanco-bd.com': 1
+    'verbanco.com.bd': 1, 'verbanco.com.bd': 1,
+    'verbanco.com.bd': 1, 'www.verbanco.com.bd': 1
   };
 
   function isSafeVerbChatUrl(rawHref) {
@@ -848,7 +1125,7 @@
     drawer.className = 'ub-drawer';
     drawer.setAttribute('role', 'dialog');
     drawer.setAttribute('aria-modal', 'true');
-    drawer.setAttribute('aria-label', 'VERB AND CO Client Concierge');
+    drawer.setAttribute('aria-label', 'VERB & CO. Client Concierge');
 
     var header = document.createElement('div');
     header.className = 'ub-header';
@@ -870,7 +1147,7 @@
     var shield = document.createElement('div');
     shield.id = 'ub-chat-shield-banner';
     shield.className = 'ub-chat-shield';
-    shield.textContent = 'Verified VERB AND CO AI Shield · We never ask for OTP codes, bKash/Nagad PINs, or third-party payment links.';
+    shield.textContent = 'Verified VERB & CO. AI Shield · We never ask for OTP codes, bKash/Nagad PINs, or third-party payment links.';
     body.appendChild(shield);
 
     var chatLog = document.createElement('div');
@@ -909,7 +1186,7 @@
 
     appendChatBubble(
       'bot',
-      'Welcome to VERB AND CO Client Concierge. Ask about handcrafted leather pieces, shipping fees, Banani Studio, or your signed-in order status.',
+      'Welcome to VERB & CO. Client Concierge. Ask about handcrafted leather pieces, shipping fees, Banani Studio, or your signed-in order status.',
       [{ label: 'Explore Best Sellers', href: '/bestsellers.html' }]
     );
 
@@ -955,7 +1232,7 @@
     chatIn.type = 'text';
     chatIn.id = 'ub-chat-input';
     chatIn.className = 'ub-chat-input';
-    chatIn.placeholder = 'Ask VERB AND CO Concierge...';
+    chatIn.placeholder = 'Ask VERB & CO. Concierge...';
     chatIn.maxLength = 500;
     chatIn.autocomplete = 'off';
 
@@ -1027,7 +1304,7 @@
         sendBtn.textContent = 'Send';
         appendChatBubble(
           'bot',
-          'VERB AND CO Banani Studio is open daily (01774-041984 · House 142, Road 12, Banani, Dhaka).',
+          'VERB & CO. Banani Studio is open daily (01774-041984 · House 142, Road 12, Banani, Dhaka).',
           [{ label: 'Official WhatsApp Concierge', href: 'https://wa.me/8801774041984' }]
         );
       });
@@ -1106,18 +1383,27 @@
       if (e && e.persisted) syncAllBadges();
     });
 
-    // Escape key closes either drawer
+    // Escape key closes drawer or policy modal
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
         closeBagDrawer();
         closeConciergeDrawer();
+        closePolicyModal();
       }
     });
 
-    // Delegated capture click handler for Shopping Bag & Account/Concierge icons across ALL 11 pages
+    // Delegated capture click handler for Shopping Bag, Account/Concierge & Footer Policies across ALL VERB & CO. pages
     document.addEventListener('click', function (e) {
       var target = e.target;
       if (!target || !target.closest) return;
+
+      var polBtn = target.closest('a[data-u-policy], button[data-u-policy]');
+      if (polBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        openPolicyModal(polBtn.getAttribute('data-u-policy'));
+        return;
+      }
 
       var bagBtn = target.closest(
         'a[href="#bag"], .util-icon-btn[title="Shopping Bag"], .header-icon-btn[title="Shopping Bag"], [aria-label="Shopping Bag"]'
@@ -1130,7 +1416,7 @@
       }
 
       var acctBtn = target.closest(
-        'a[href="#account"], .util-icon-btn[title*="Account"], .header-icon-btn[title*="Account"], .header-icon-btn[title*="Concierge"]'
+        'a[href="#account"], .util-signin-btn, .util-icon-btn[title*="Account"], .util-icon-btn[title*="Sign In"], .header-icon-btn[title*="Account"], .header-icon-btn[title*="Concierge"]'
       );
       if (acctBtn) {
         e.preventDefault();
@@ -1173,32 +1459,190 @@
       var colorName = (activeColor && (activeColor.getAttribute('title') || activeColor.getAttribute('data-color'))) || 'Signature';
       addItemToBag({
         handle: handle,
-        title: (p && p.title) || (document.querySelector('h1') && document.querySelector('h1').textContent.trim()) || 'VERB AND CO Piece',
+        title: (p && p.title) || (document.querySelector('h1') && document.querySelector('h1').textContent.trim()) || 'VERB & CO. Piece',
         priceNum: p ? p.price_num : 0,
         image: (p && p.images && p.images[0]) || '',
         color: colorName,
         qty: qtyVal
       });
     };
-    // Mount floating Concierge AI button cleanly on storefront pages
-    var pagePath = String(window.location.pathname || '').toLowerCase();
-    if (pagePath.indexOf('checkout.html') === -1 && pagePath.indexOf('admin.html') === -1 && !document.getElementById('verb-concierge-fab')) {
-      injectStyles();
-      var fab = document.createElement('button');
-      fab.type = 'button';
-      fab.id = 'verb-concierge-fab';
-      fab.className = 'ub-concierge-fab';
-      fab.setAttribute('aria-label', 'Open VERB AND CO Client Concierge Chat');
-      fab.textContent = 'Concierge AI';
-      fab.addEventListener('click', openConciergeDrawer);
-      document.body.appendChild(fab);
+  }
+
+  var FOOTER_POLICY_DOCS = {
+    'shipping': {
+      title: 'Shipping Policy',
+      paragraphs: ['VERB & CO. dispatches handcrafted orders daily from our Banani Flagship Atelier in Dhaka with protective dust bags and tamper-evident packaging.'],
+      bullets: [
+        'Inside Dhaka Metro: ৳100 · Express doorstep delivery within 24–48 hours.',
+        'Outside Dhaka (Nationwide Bangladesh): ৳130 · Insured courier delivery within 2–4 business days.',
+        'Banani Studio Pickup (Complimentary): Collect in person at Stitches BD, House 142, Road 12, Banani, Dhaka.',
+        'Same-day priority coordination available through our concierge (+8801774-041984).'
+      ]
+    },
+    'returns': {
+      title: 'Exchanges and Returns',
+      paragraphs: ['Your confidence in our leathercraft matters above all else.'],
+      bullets: [
+        '7-Day Exchange Guarantee: Unused pieces in original condition with tags and dust bag may be exchanged within 7 days of delivery.',
+        'Inspection Support: If an item arrives with transit damage or a hardware issue, contact our concierge immediately for complimentary repair or replacement.',
+        'Custom blind-embossed monogram pieces are tailored specifically to your initials and cannot be exchanged unless faulty.'
+      ]
+    },
+    'terms': {
+      title: 'Terms of Service',
+      paragraphs: ['By placing an order on VERB & CO. (a division of RAW Corporation), you agree to our transparent verification and fulfillment standards.'],
+      bullets: [
+        'All prices are listed in Bangladeshi Taka (BDT) and verified authoritatively on the server at checkout.',
+        'Phone (+880) or Email OTP sign-in verification protects every order against impersonation or accidental placement.',
+        'We reserve the right to contact customers for address confirmation before dispatching high-value Cash on Delivery parcels.'
+      ]
+    },
+    'privacy': {
+      title: 'Privacy Policy',
+      paragraphs: ['VERB & CO. collects only the details needed to authenticate your account securely and deliver your leather goods.'],
+      bullets: [
+        'Account sign-in uses short-lived single-use hashed OTPs or verified Google OAuth with HttpOnly Secure session cookies.',
+        'Delivery addresses, order invoices, and concierge messages remain strictly isolated to your authenticated session.',
+        'You can export orders, manage saved addresses, revoke active devices, or delete your account anytime in /account.html.'
+      ]
+    },
+    'size-guide': {
+      title: 'Size Guide & Dimensions',
+      paragraphs: ['All dimensions below follow our architectural full-grain leather cuts and laptop-sleeve capacities:'],
+      bullets: [
+        'Bagpack & Nubuck Bagpack: 11″ W × 17″ H × 5.5″ D · Dedicated padded sleeve fits up to 15.6″ Laptop.',
+        'Professionals Briefcases (Urban Exclusive, Executive, Metro, The CEO): 16″–17″ W × 11″–11.6″ H × 2.6″–3.5″ D · Fits up to 16″ MacBook Pro.',
+        'Muse Silhouettes: Belle (15″ × 10.5″ · 13″–14″ Laptop), Velora (10″ × 14″ · 13″ Laptop), Amara (10″ × 12″), Victoria (10″ × 8″).',
+        'Small Leather Goods: Horizon Clutch (12″ × 8″ · 11″ iPad), Crest Pouch (10″ × 6.5″), Fanny Pack (9.5″ × 5.2″), Satchel & Dopp Kit (8″ × 4.5″), Sunglass Holder (6.8″ × 3″).'
+      ]
+    },
+    'care-guide': {
+      title: 'Leather Care Guide',
+      paragraphs: ['Full-grain cowhide and buffed top-grain Nubuck leather naturally develop a richer patina with everyday carry when cared for thoughtfully:'],
+      bullets: [
+        'Weekly Care: Gently brush dust away with a soft dry cotton cloth; for Nubuck, use a soft suede brush in one direction.',
+        'Conditioning: Apply a pea-sized drop of neutral, wax-free leather balm every 4–6 months on smooth or tumbled cowhide (never apply wet polish to velvet Nubuck).',
+        'Moisture & Storage: Avoid prolonged heavy rain or direct sunlight; let wet leather air-dry naturally at room temperature and store stuffed upright in the VERB & CO. cotton dust bag.'
+      ]
+    },
+    'contact': {
+      title: 'Contact & Flagship Atelier',
+      paragraphs: ['Visit our Banani Flagship Atelier in person to inspect leathers, arrange corporate gifting, or collect an order:'],
+      bullets: [
+        'Address: Stitches BD, House 142, Road 12, Banani, Dhaka',
+        'Phone & WhatsApp Concierge: +880 1774-041984',
+        'Email: concierge@verbanco.com.bd',
+        'Atelier Division: A Haute Couture Diffusion Trademark of RAW Corporation'
+      ],
+      actions: [
+        { label: 'WhatsApp Concierge', href: 'https://wa.me/8801774041984', external: true },
+        { label: 'Visit RAW Atelier', href: 'https://ilhanshakilce-afk.github.io/raw-corporation/', external: true, secondary: true }
+      ]
+    },
+    'about': {
+      title: 'About VERB & CO.',
+      paragraphs: [
+        'VERB & CO. blends architectural restraint with artisanal Dhaka leathercraft. Founded under RAW Corporation, our atelier sculpts structured briefcases, everyday commuter backpacks, Muse silhouettes, and small leather goods exclusively from full-grain drum-dyed and top-grain Nubuck hides.',
+        'Every seam, turned edge, solid brass zipper, and complimentary blind-embossed monogram is finished to endure decades of boardroom commutes and international travel.'
+      ],
+      bullets: [
+        '19 Signature Silhouettes across Gent, Muse, Professionals, Bagpack, and Accessories.',
+        'Small-batch quality control at Stitches BD, Banani, Dhaka.'
+      ]
     }
+  };
+
+  function closePolicyModal() {
+    if (!policyBackdrop) return;
+    policyBackdrop.classList.remove('open');
+    policyBackdrop.setAttribute('aria-hidden', 'true');
+  }
+
+  function openPolicyModal(key) {
+    injectStyles();
+    var doc = FOOTER_POLICY_DOCS[key] || FOOTER_POLICY_DOCS['contact'];
+    if (!policyBackdrop) {
+      policyBackdrop = document.createElement('div');
+      policyBackdrop.id = 'verb-policy-modal';
+      policyBackdrop.className = 'ub-policy-modal';
+      policyBackdrop.setAttribute('role', 'dialog');
+      policyBackdrop.setAttribute('aria-modal', 'true');
+      policyBackdrop.setAttribute('aria-hidden', 'true');
+      policyBackdrop.addEventListener('click', function (e) {
+        if (e.target === policyBackdrop) closePolicyModal();
+      });
+
+      var card = document.createElement('div');
+      card.className = 'ub-policy-card';
+
+      var head = document.createElement('div');
+      head.className = 'ub-policy-head';
+      policyTitleEl = document.createElement('h3');
+      policyTitleEl.className = 'ub-policy-title';
+      var closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'ub-close-btn';
+      closeBtn.setAttribute('aria-label', 'Close dialog');
+      closeBtn.appendChild(makeCloseIcon());
+      closeBtn.addEventListener('click', closePolicyModal);
+
+      head.appendChild(policyTitleEl);
+      head.appendChild(closeBtn);
+      policyBodyEl = document.createElement('div');
+
+      card.appendChild(head);
+      card.appendChild(policyBodyEl);
+      policyBackdrop.appendChild(card);
+      document.body.appendChild(policyBackdrop);
+    }
+
+    policyTitleEl.textContent = doc.title;
+    policyBodyEl.textContent = '';
+
+    (doc.paragraphs || []).forEach(function (txt) {
+      var p = document.createElement('p');
+      p.className = 'ub-policy-para';
+      p.textContent = txt;
+      policyBodyEl.appendChild(p);
+    });
+
+    if (doc.bullets && doc.bullets.length) {
+      var ul = document.createElement('ul');
+      ul.className = 'ub-policy-list';
+      doc.bullets.forEach(function (line) {
+        var li = document.createElement('li');
+        li.textContent = line;
+        ul.appendChild(li);
+      });
+      policyBodyEl.appendChild(ul);
+    }
+
+    if (doc.actions && doc.actions.length) {
+      var actWrap = document.createElement('div');
+      actWrap.className = 'ub-policy-actions';
+      doc.actions.forEach(function (a) {
+        var link = document.createElement('a');
+        link.className = a.secondary ? 'ub-policy-link-btn secondary' : 'ub-policy-link-btn';
+        link.href = a.href;
+        if (a.external) {
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+        }
+        link.textContent = a.label;
+        actWrap.appendChild(link);
+      });
+      policyBodyEl.appendChild(actWrap);
+    }
+
+    policyBackdrop.classList.add('open');
+    policyBackdrop.setAttribute('aria-hidden', 'false');
   }
 
   window.verbCart = {
     open: openBagDrawer,
     close: closeBagDrawer,
     openConcierge: openConciergeDrawer,
+    openPolicy: openPolicyModal,
     isSafeUrl: isSafeVerbChatUrl,
     add: addItemToBag,
     getItems: loadBag,

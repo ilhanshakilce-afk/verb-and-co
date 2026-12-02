@@ -1,5 +1,5 @@
 /* ==========================================================================
-   VERB AND CO — Bespoke Product Page Controller (verb_product_page.js)
+   VERB & CO. — Bespoke Product Page Controller (verb_product_page.js)
    Drives:
      1. Flush 2-Column Editorial Folder Photo Grid + Fullscreen Lightbox
      2. Sticky Right Atelier Panel (Large Title/Price, Exact Color Swatches,
@@ -82,13 +82,13 @@
     ]
   };
 
-  // Curated luxury editorial copy & architectural specs for all 19 VERB AND CO pieces
+  // Curated luxury editorial copy & architectural specs for all 19 VERB & CO. pieces
   var EDITORIAL_SPECS = {
     'backpack': {
       badge: 'BESTSELLER · GENT BAGPACK',
       categoryGroup: 'bagpack',
       pills: ['Fits 15.6″ Laptop', 'Cow-Milled Leather', 'Breathable Padded Back'],
-      lead: 'Designed for days that move seamlessly between the boardroom, university, and weekend travel, the VERB AND CO Bagpack delivers generous capacity inside a clean, composed architectural silhouette.',
+      lead: 'Designed for days that move seamlessly between the boardroom, university, and weekend travel, the VERB & CO. Bagpack delivers generous capacity inside a clean, composed architectural silhouette.',
       sublead: 'Crafted from substantial cow-milled full-grain leather, its naturally tumbled grain develops a deeper character over years of daily carry while keeping laptops, documents, and daily essentials effortlessly organized.',
       headline: 'Built for Daily Commutes & Short Journeys',
       specs: [
@@ -128,7 +128,7 @@
       badge: 'PREMIUM EDITION · NUBUCK SERIES',
       categoryGroup: 'bagpack',
       pills: ['Fits 15.6″ Laptop', 'Premium Nubuck Leather', 'Dual Finish Options'],
-      lead: 'Your most-loved VERB AND CO silhouette, elevated in rich, velvety Nubuck top-grain leather. The NUBUCK BAGPACK brings tactile warmth and unmistakable presence to everyday carry.',
+      lead: 'Your most-loved VERB & CO. silhouette, elevated in rich, velvety Nubuck top-grain leather. The NUBUCK BAGPACK brings tactile warmth and unmistakable presence to everyday carry.',
       sublead: 'Built with a spacious laptop-ready interior, quick-access front zip pocket, and side bottle/umbrella holsters for workdays, creative studios, and weekend getaways.',
       headline: 'Our Iconic Commuter Form in Rich Nubuck',
       specs: [
@@ -221,14 +221,14 @@
       bullets: [
         ['Structured Poise', 'Reinforced gussets allow the briefcase to maintain its crisp silhouette year after year.'],
         ['16″ Workstation Ready', 'Ample interior room for laptop, charger brick, leather planner, and documents.'],
-        ['Bespoke Detailing', 'Subtle embossed VERB AND CO emblem and hand-finished leather edges.']
+        ['Bespoke Detailing', 'Subtle embossed VERB & CO. emblem and hand-finished leather edges.']
       ]
     },
     'urban-exclusive': {
       badge: 'BESTSELLER · SIGNATURE BRIEFCASE',
       categoryGroup: 'professionals',
       pills: ['Fits 16″ MacBook Pro', '16.3″ × 11.6″ × 2.6″', 'Saffiano-Grained Leather'],
-      lead: 'Our signature metropolitan briefcase. The Urban Exclusive pairs structured, scratch-resistant grained leather with VERB AND CO’s iconic contrasting horizon accent between the handles.',
+      lead: 'Our signature metropolitan briefcase. The Urban Exclusive pairs structured, scratch-resistant grained leather with VERB & CO.’s iconic contrasting horizon accent between the handles.',
       sublead: 'Tailored around a padded 16″ MacBook Pro compartment, it delivers sharp boardroom precision in a slim, agile silhouette.',
       headline: 'Distinctive Metropolitan Tailoring',
       specs: [
@@ -308,7 +308,7 @@
       badge: 'BESTSELLER · TRAVEL ACCESSORY',
       categoryGroup: 'accessories',
       pills: ['8″ L × 4.5″ H', 'Milled Cowhide Leather', 'Side Grab Handle'],
-      lead: 'Elevate every overnight trip and gym session with the VERB AND CO Dopp Kit. Handcrafted from supple pebbled cowhide leather, this structured wash bag keeps grooming, fragrance, and travel essentials impeccably organized.',
+      lead: 'Elevate every overnight trip and gym session with the VERB & CO. Dopp Kit. Handcrafted from supple pebbled cowhide leather, this structured wash bag keeps grooming, fragrance, and travel essentials impeccably organized.',
       sublead: 'Designed with a wide-opening brass zipper, protective wipe-clean interior lining, and a sturdy leather side grab handle.',
       headline: 'First-Class Grooming & Travel Organization',
       specs: [
@@ -328,7 +328,7 @@
       badge: 'EVERYDAY LUXURY · EYEWEAR CASE',
       categoryGroup: 'accessories',
       pills: ['6.8″ × 3″ Universal Fit', 'Saddle Leather', 'Soft Velvet Interior'],
-      lead: 'A refined sanctuary for the frames you never leave behind. Sculpted from smooth saddle leather with precision contrast stitching, the VERB AND CO Sunglass Holder protects opticals and sunglasses from scratches and crush impact.',
+      lead: 'A refined sanctuary for the frames you never leave behind. Sculpted from smooth saddle leather with precision contrast stitching, the VERB & CO. Sunglass Holder protects opticals and sunglasses from scratches and crush impact.',
       sublead: 'Equipped with a solid brass trigger clasp to clip effortlessly onto briefcases, totes, belt loops, or bagpacks.',
       headline: 'Sculpted Saddle Leather Eyewear Protection',
       specs: [
@@ -340,15 +340,15 @@
       ],
       bullets: [
         ['Crush-Resistant Shell', 'Molded leather bridge prevents frame bending inside packed bags or pockets.'],
-        ['Clip-Anywhere Brass Hook', 'Attach directly to your VERB AND CO Bagpack, Victoria Tote, or Executive Briefcase.'],
-        ['Gift-Ready Craftsmanship', 'Finished with our solid brass VERB AND CO crest emblem on the front flap.']
+        ['Clip-Anywhere Brass Hook', 'Attach directly to your VERB & CO. Bagpack, Victoria Tote, or Executive Briefcase.'],
+        ['Gift-Ready Craftsmanship', 'Finished with our solid brass VERB & CO. crest emblem on the front flap.']
       ]
     },
     'fanny-pack': {
       badge: 'BESTSELLER · CROSS-BODY & WAIST',
       categoryGroup: 'accessories',
       pills: ['9.5″ × 5.2″ Contour', 'Supple Full-Grain Leather', '2 Classic Finishes'],
-      lead: 'Carry less, move freer. The VERB AND CO Fanny Pack transforms the everyday utility sling into a sleek, minimalist full-grain leather statement—equally at home slung across the chest or worn at the waist.',
+      lead: 'Carry less, move freer. The VERB & CO. Fanny Pack transforms the everyday utility sling into a sleek, minimalist full-grain leather statement—equally at home slung across the chest or worn at the waist.',
       sublead: 'Contoured to hug the body comfortably while holding phones, wallets, passports, sunglasses, and keys with zero pocket bulk.',
       headline: 'Hands-Free Minimalist City & Travel Carry',
       specs: [
@@ -421,7 +421,7 @@
       bullets: [
         ['Workday-Ready Interior', 'Generous wide-zip opening accommodates laptop, notebook, charger, and makeup pouch.'],
         ['Composed Structure', 'Never slouches—maintains its poised dome silhouette even when lightly packed.'],
-        ['Polished Brass Accents', 'Subtle gold rings and VERB AND CO crest complement both formal blazers and dresses.']
+        ['Polished Brass Accents', 'Subtle gold rings and VERB & CO. crest complement both formal blazers and dresses.']
       ]
     },
     'amara': {
@@ -464,54 +464,6 @@
         ['Balanced Proportions', '14″ vertical frame offers laptop capacity without looking bulky on the back.']
       ]
     }
-  };
-
-  // Product-matched video reels ("In Motion — Atelier Film")
-  var PRODUCT_REELS = {
-    'amara': [
-      { src: 'extracted_assets/instagram/ig_reel_amara_velora.mp4', poster: 'extracted_assets/instagram/ig_reel_poster_amara.jpg', title: 'Amara in Motion', caption: 'Sculpted pebbled leather & signature gold turn-lock in natural light.' },
-      { src: 'extracted_assets/instagram/ig_reel_victoria_belle.mp4', poster: 'extracted_assets/instagram/ig_reel_poster_victoria.jpg', title: 'Muse Collection Film', caption: 'Everyday sophistication across the VERB AND CO Muse collection.' }
-    ],
-    'velora': [
-      { src: 'extracted_assets/instagram/ig_reel_amara_velora.mp4', poster: 'extracted_assets/instagram/ig_reel_poster_amara.jpg', title: 'Muse Bagpack Showcase', caption: 'Clean silhouettes crafted for effortless city movement.' },
-      { src: 'extracted_assets/instagram/ig_reel_victoria_belle.mp4', poster: 'extracted_assets/instagram/ig_reel_poster_victoria.jpg', title: 'Muse Workday Carry', caption: 'Designed to carry your 13″ laptop and daily essentials in style.' }
-    ],
-    'victoria': [
-      { src: 'extracted_assets/instagram/ig_reel_victoria_belle.mp4', poster: 'extracted_assets/instagram/ig_reel_poster_victoria.jpg', title: 'Victoria & Belle Atelier Film', caption: 'Structured elegance crafted for modern executive wardrobes.' },
-      { src: 'extracted_assets/video/handbag_video.mp4', poster: 'extracted_assets/video/handbag_video_poster.jpg', title: 'The Foundation of a Classic Wardrobe', caption: 'Timeless proportion and enduring Saffiano leather.' }
-    ],
-    'belle': [
-      { src: 'extracted_assets/instagram/ig_reel_victoria_belle.mp4', poster: 'extracted_assets/instagram/ig_reel_poster_victoria.jpg', title: 'Belle Executive Tote in Motion', caption: 'Fits your 13″ laptop, documents, and workday essentials effortlessly.' },
-      { src: 'extracted_assets/video/handbag_video.mp4', poster: 'extracted_assets/video/handbag_video_poster.jpg', title: 'Instant Classics Film', caption: 'Tailored structure built for longevity.' }
-    ],
-    'backpack': [
-      { src: 'extracted_assets/instagram/ig_reel_6_backpack.mp4', poster: 'extracted_assets/instagram/ig_photo_3_backpack.jpg', title: 'Signature Bagpack in Motion', caption: 'Cow-milled full-grain leather built for work, study, and travel.' },
-      { src: 'extracted_assets/instagram/ig_reel_2_nubuck_backpack.mp4', poster: 'extracted_assets/instagram/ig_reel_poster_2.jpg', title: 'VERB AND CO Bagpack Craftsmanship', caption: 'Substantial grain and ergonomic all-day comfort.' }
-    ],
-    'nubuck-backpack': [
-      { src: 'extracted_assets/instagram/ig_reel_2_nubuck_backpack.mp4', poster: 'extracted_assets/instagram/ig_reel_poster_2.jpg', title: 'Nubuck Bagpack Close-Up', caption: 'Velvet-buffed top-grain Nubuck leather up close.' },
-      { src: 'extracted_assets/instagram/ig_reel_6_backpack.mp4', poster: 'extracted_assets/instagram/ig_photo_3_backpack.jpg', title: 'Everyday Carry Silhouette', caption: 'Spacious 17″ commuter architecture.' }
-    ],
-    'fanny-pack': [
-      { src: 'extracted_assets/instagram/ig_reel_1_fannypack.mp4', poster: 'extracted_assets/instagram/ig_photo_6_fannypack.jpg', title: 'Fanny Pack Street Styling', caption: 'Hands-free supple full-grain leather carry.' },
-      { src: 'extracted_assets/instagram/ig_reel_3_accessories.mp4', poster: 'extracted_assets/instagram/ig_reel_poster_3.jpg', title: 'VERB AND CO Small Leather Goods', caption: 'Minimalist accessories crafted for daily movement.' }
-    ],
-    'horizon-clutch': [
-      { src: 'extracted_assets/instagram/ig_reel_4_horizon_clutch.mp4', poster: 'extracted_assets/instagram/ig_photo_4_horizon_clutch.jpg', title: 'HORIZON Clutch in Motion', caption: 'Sleek outside, spacious enough for your iPad & essentials.' },
-      { src: 'extracted_assets/instagram/ig_reel_5_crest_pouch.mp4', poster: 'extracted_assets/instagram/ig_photo_5_crest_pouch.jpg', title: 'Nubuck Hand-Carry Series', caption: 'Top-grain Nubuck texture and solid brass hardware.' }
-    ],
-    'crest-pouch': [
-      { src: 'extracted_assets/instagram/ig_reel_5_crest_pouch.mp4', poster: 'extracted_assets/instagram/ig_photo_5_crest_pouch.jpg', title: 'Crest Pouch Close-Up', caption: 'Top-grain Nubuck hand-carry essential.' },
-      { src: 'extracted_assets/instagram/ig_reel_4_horizon_clutch.mp4', poster: 'extracted_assets/instagram/ig_photo_4_horizon_clutch.jpg', title: 'Artisan Nubuck Collection', caption: 'Precision stitching and antiqued brass hardware.' }
-    ],
-    'default_accessories': [
-      { src: 'extracted_assets/instagram/ig_reel_3_accessories.mp4', poster: 'extracted_assets/instagram/ig_photo_1_sunglass.jpg', title: 'Artisan Accessories in Motion', caption: 'Small leather goods crafted from full-grain hides.' },
-      { src: 'extracted_assets/instagram/ig_reel_5_crest_pouch.mp4', poster: 'extracted_assets/instagram/ig_photo_5_crest_pouch.jpg', title: 'Everyday Carry Craftsmanship', caption: 'Designed for longevity and tactile refinement.' }
-    ],
-    'default_professionals': [
-      { src: 'extracted_assets/video/editorial_feature_17s.mp4', poster: 'extracted_assets/video/editorial_feature_poster.jpg', title: 'Executive Briefcase Film', caption: 'Architectural full-grain leather briefcases engineered for modern leadership.' },
-      { src: 'extracted_assets/video/hero_video_left.mp4', poster: 'extracted_assets/instagram/ig_photo_2_briefcase.jpg', title: 'The CEO & Professionals Series', caption: 'Handcrafted at our Dhaka atelier for boardroom & travel.' }
-    ]
   };
 
   // Canonical category groupings across Gent, Muse, Professionals, Bagpack, Accessories
@@ -557,12 +509,74 @@
     'velora': ['black', 'brown', 'black', 'brown', 'brown', 'brown', 'black', 'brown', 'brown']
   };
 
+  var WISHLIST_KEY = 'verb_wishlist_v1';
+
   // State for current product page
   var activeHandle = 'satchel';
   var activeProduct = null;
   var activeVariant = null;
+  var activeQty = 1;
+  var activeThumbIdx = 0;
   var activeOrderedImages = [];
-  var lightboxIdx = 0;
+  var scrollLockUntil = 0;
+  var scrollSyncBound = false;
+
+  function formatPdpPrice(priceNum, fallbackStr) {
+    var num = Number(priceNum || 0);
+    if (!isNaN(num) && num > 0) {
+      return Math.round(num).toLocaleString('en-US') + '৳';
+    }
+    return fallbackStr || '0৳';
+  }
+
+  function loadWishlist() {
+    try {
+      var raw = window.localStorage ? window.localStorage.getItem(WISHLIST_KEY) : null;
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (_err) {
+      return [];
+    }
+  }
+
+  function isWishlisted(handle) {
+    return loadWishlist().indexOf(handle) !== -1;
+  }
+
+  function toggleWishlist(handle) {
+    var list = loadWishlist();
+    var idx = list.indexOf(handle);
+    var saved = false;
+    if (idx === -1) {
+      list.unshift(handle);
+      saved = true;
+    } else {
+      list.splice(idx, 1);
+      saved = false;
+    }
+    try {
+      if (window.localStorage) window.localStorage.setItem(WISHLIST_KEY, JSON.stringify(list.slice(0, 40)));
+    } catch (_err) {}
+    return saved;
+  }
+
+  function createBookmarkSvg() {
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('width', '15');
+    svg.setAttribute('height', '15');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '1.7');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    var path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', 'M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z');
+    svg.appendChild(path);
+    return svg;
+  }
 
   function getOrderedImagesForColor(handle, allImages, colorKey) {
     if (!Array.isArray(allImages) || !allImages.length) return [];
@@ -577,19 +591,47 @@
     return primary.length ? primary.concat(secondary) : allImages.slice();
   }
 
+  function applyResponsiveWebp(img, src, sizesAttr) {
+    img.src = src;
+    if (/\.(jpe?g|png)$/i.test(src) && src.indexOf('extracted_assets/') === 0) {
+      var baseW = src.replace(/\.(jpe?g|png)$/i, '');
+      img.srcset = baseW + '-640w.webp 640w, ' + baseW + '.webp 1200w';
+      img.sizes = sizesAttr;
+    }
+  }
+
   function openLightbox(idx) {
     var imgs = activeOrderedImages.length ? activeOrderedImages : (activeProduct && activeProduct.images ? activeProduct.images : []);
     if (!imgs.length) return;
-    lightboxIdx = (idx + imgs.length) % imgs.length;
+    var targetIdx = Math.max(0, Math.min(imgs.length - 1, Number(idx) || 0));
     var lb = document.getElementById('pdp-lightbox');
-    var lbImg = document.getElementById('pdp-lightbox-img');
-    var lbCount = document.getElementById('pdp-lightbox-count');
-    if (!lb || !lbImg) return;
-    lbImg.src = imgs[lightboxIdx];
-    lbImg.alt = (activeProduct ? activeProduct.title : 'VERB AND CO') + ' — View ' + (lightboxIdx + 1);
-    if (lbCount) lbCount.textContent = (lightboxIdx + 1) + ' / ' + imgs.length;
+    var stack = document.getElementById('pdp-lb-stack');
+    if (!lb || !stack) return;
+
+    stack.textContent = '';
+    var itemEls = [];
+    for (var i = 0; i < imgs.length; i++) {
+      var item = document.createElement('div');
+      item.className = 'pdp-lb-stack-item';
+
+      var im = document.createElement('img');
+      im.className = 'pdp-lb-stack-img';
+      applyResponsiveWebp(im, imgs[i], '(max-width: 768px) 100vw, 920px');
+      im.alt = (activeProduct ? activeProduct.title : 'VERB & CO.') + ' — View ' + (i + 1);
+      im.decoding = 'async';
+      item.appendChild(im);
+      stack.appendChild(item);
+      itemEls.push(item);
+    }
+
     lb.classList.add('open');
     document.documentElement.style.overflow = 'hidden';
+
+    if (itemEls[targetIdx]) {
+      window.requestAnimationFrame(function () {
+        lb.scrollTop = Math.max(0, itemEls[targetIdx].offsetTop - 24);
+      });
+    }
   }
 
   function closeLightbox() {
@@ -598,28 +640,96 @@
     document.documentElement.style.overflow = '';
   }
 
-  function stepLightbox(dir) {
-    openLightbox(lightboxIdx + dir);
+  function setActiveThumb(idx) {
+    activeThumbIdx = idx;
+    var rail = document.getElementById('pdp-thumb-rail');
+    if (!rail) return;
+    var thumbs = rail.querySelectorAll('.pdp-thumb-btn');
+    for (var i = 0; i < thumbs.length; i++) {
+      var isAct = i === idx;
+      thumbs[i].classList.toggle('active', isAct);
+      thumbs[i].setAttribute('aria-current', isAct ? 'true' : 'false');
+      if (isAct && rail.scrollHeight > rail.clientHeight) {
+        var tTop = thumbs[i].offsetTop;
+        var tBot = tTop + thumbs[i].offsetHeight;
+        if (tTop < rail.scrollTop) {
+          rail.scrollTop = Math.max(0, tTop - 4);
+        } else if (tBot > rail.scrollTop + rail.clientHeight) {
+          rail.scrollTop = tBot - rail.clientHeight + 4;
+        }
+      }
+    }
+  }
+
+  function bindGalleryScrollSync() {
+    if (scrollSyncBound) return;
+    scrollSyncBound = true;
+    var ticking = false;
+
+    window.addEventListener('scroll', function () {
+      if (window.innerWidth <= 999) return;
+      if (Date.now() < scrollLockUntil) return;
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        ticking = false;
+        if (window.innerWidth <= 999 || Date.now() < scrollLockUntil) return;
+        var grid = document.getElementById('pdp-photo-grid');
+        if (!grid) return;
+        var cells = grid.querySelectorAll('.pdp-photo-cell');
+        if (!cells.length) return;
+        if (window.scrollY < 110) {
+          if (activeThumbIdx !== 0) setActiveThumb(0);
+          return;
+        }
+        var anchorY = window.innerHeight * 0.36;
+        var bestIdx = -1;
+        var bestDist = Infinity;
+        for (var i = 0; i < cells.length; i++) {
+          var rect = cells[i].getBoundingClientRect();
+          if (rect.bottom < 80 || rect.top > window.innerHeight) continue;
+          var center = (rect.top + rect.bottom) * 0.5;
+          var dist = Math.abs(center - anchorY);
+          if (dist < bestDist - 4) {
+            bestDist = dist;
+            bestIdx = i;
+          }
+        }
+        if (bestIdx >= 0 && bestIdx !== activeThumbIdx) {
+          setActiveThumb(bestIdx);
+        }
+      });
+    }, { passive: true });
   }
 
   var mobScrollBound = false;
   function renderGalleryGrid(images, title) {
     var grid = document.getElementById('pdp-photo-grid');
+    var rail = document.getElementById('pdp-thumb-rail');
     var mobCounter = document.getElementById('pdp-mob-counter');
     if (!grid) return;
+
     activeOrderedImages = images.slice();
+    activeThumbIdx = 0;
     grid.textContent = '';
+    if (rail) rail.textContent = '';
 
     for (var i = 0; i < images.length; i++) {
       (function (src, idx) {
         var cell = document.createElement('div');
-        cell.className = 'pdp-photo-cell';
+        var isRepeatHero = (idx % 5 === 0);
+        var isTrailingSolo = (!isRepeatHero && idx === images.length - 1 && (idx % 5 === 1 || idx % 5 === 3));
+        cell.className = isRepeatHero
+          ? 'pdp-photo-cell pdp-photo-cell--hero'
+          : (isTrailingSolo ? 'pdp-photo-cell pdp-photo-cell--wide' : 'pdp-photo-cell');
         cell.id = 'pdp-photo-cell-' + idx;
 
         var img = document.createElement('img');
-        img.src = src;
+        applyResponsiveWebp(img, src, '(max-width: 999px) 100vw, 58vw');
         img.alt = title + ' — Photo ' + (idx + 1);
-        img.loading = idx < 4 ? 'eager' : 'lazy';
+        img.loading = idx < 3 ? 'eager' : 'lazy';
+        img.decoding = 'async';
+        if (idx === 0) img.setAttribute('fetchpriority', 'high');
         img.className = 'pdp-photo-img';
         img.setAttribute('draggable', 'false');
 
@@ -629,19 +739,57 @@
 
         cell.appendChild(img);
         grid.appendChild(cell);
+
+        if (rail) {
+          var tb = document.createElement('button');
+          tb.type = 'button';
+          tb.className = idx === 0 ? 'pdp-thumb-btn active' : 'pdp-thumb-btn';
+          tb.setAttribute('aria-label', 'View photo ' + (idx + 1));
+          tb.setAttribute('aria-current', idx === 0 ? 'true' : 'false');
+
+          var tImg = document.createElement('img');
+          applyResponsiveWebp(tImg, src, '80px');
+          tImg.alt = title + ' thumbnail ' + (idx + 1);
+          tImg.loading = 'eager';
+          tImg.decoding = 'async';
+          tb.appendChild(tImg);
+
+          tb.addEventListener('click', function () {
+            scrollLockUntil = Date.now() + 850;
+            setActiveThumb(idx);
+
+            if (window.innerWidth <= 999) {
+              var slideW = grid.clientWidth || window.innerWidth || 1;
+              grid.scrollTo({ left: idx * slideW, behavior: 'smooth' });
+              if (mobCounter) mobCounter.textContent = (idx + 1) + ' / ' + images.length;
+            } else {
+              var rect = cell.getBoundingClientRect();
+              var targetY = Math.max(0, rect.top + window.scrollY - 84);
+              window.scrollTo({ top: targetY, behavior: 'smooth' });
+              cell.classList.remove('pdp-highlight-pulse');
+              void cell.offsetWidth;
+              cell.classList.add('pdp-highlight-pulse');
+            }
+          });
+
+          rail.appendChild(tb);
+        }
       })(images[i], i);
     }
+
+    bindGalleryScrollSync();
 
     if (mobCounter) {
       mobCounter.textContent = '1 / ' + images.length;
       if (!mobScrollBound) {
         mobScrollBound = true;
         grid.addEventListener('scroll', function () {
-          if (window.innerWidth > 768) return;
+          if (window.innerWidth > 999) return;
           var total = activeOrderedImages.length || 1;
           var w = grid.clientWidth || 1;
-          var cur = Math.min(total, Math.max(1, Math.round(grid.scrollLeft / w) + 1));
-          mobCounter.textContent = cur + ' / ' + total;
+          var curIdx = Math.min(total - 1, Math.max(0, Math.round(grid.scrollLeft / w)));
+          mobCounter.textContent = (curIdx + 1) + ' / ' + total;
+          if (curIdx !== activeThumbIdx) setActiveThumb(curIdx);
         }, { passive: true });
       }
     }
@@ -663,57 +811,47 @@
       renderGalleryGrid(ordered, activeProduct.title);
       var grid = document.getElementById('pdp-photo-grid');
       if (userClicked && grid) {
-        if (window.innerWidth <= 768) {
+        if (window.innerWidth <= 999) {
           grid.scrollTo({ left: 0, behavior: 'smooth' });
-        } else if (window.scrollY > 260) {
+        } else if (window.scrollY > 180) {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
       }
     }
   }
 
+  function openAccordionItem(accItem) {
+    if (!accItem) return;
+    accItem.classList.add('open');
+    var trig = accItem.querySelector('.pdp-acc-trigger');
+    var icon = accItem.querySelector('.pdp-acc-icon');
+    if (trig) trig.setAttribute('aria-expanded', 'true');
+    if (icon) icon.textContent = '\u2212';
+  }
+
   function renderDetailsPanel(handle, product, meta, variants, initialColorParam) {
-    document.title = product.title + ' — Official VERB AND CO Maison';
-
-    // Breadcrumb
-    var bcCat = document.getElementById('pdp-bc-cat');
-    var bcCur = document.getElementById('pdp-bc-current');
-    if (bcCat) {
-      if (meta.categoryGroup === 'accessories') {
-        bcCat.textContent = 'ACCESSORIES';
-        bcCat.href = 'accessories.html';
-      } else if (meta.categoryGroup === 'bagpack') {
-        bcCat.textContent = 'BAGPACK';
-        bcCat.href = 'backpacks.html';
-      } else {
-        bcCat.textContent = 'PROFESSIONALS';
-        bcCat.href = 'professionals.html';
-      }
-    }
-    if (bcCur) bcCur.textContent = product.title;
-
-    var badgeEl = document.getElementById('pdp-eyebrow-badge');
-    if (badgeEl) badgeEl.textContent = meta.badge || 'VERB AND CO ATELIER';
+    document.title = product.title + ' — Official VERB & CO. Maison';
 
     var titleEl = document.getElementById('pdp-title');
     if (titleEl) titleEl.textContent = product.title;
 
     var priceEl = document.getElementById('pdp-price');
-    if (priceEl) priceEl.textContent = product.price;
+    if (priceEl) priceEl.textContent = formatPdpPrice(product.price_num, product.price);
 
-    // Pills
-    var pillsWrap = document.getElementById('pdp-pills-row');
-    if (pillsWrap) {
-      pillsWrap.textContent = '';
-      (meta.pills || []).forEach(function (pText) {
-        var sp = document.createElement('span');
-        sp.className = 'pdp-feature-pill';
-        sp.textContent = pText;
-        pillsWrap.appendChild(sp);
-      });
+    // Bookmark button state
+    var bmBtn = document.getElementById('pdp-bookmark-btn');
+    if (bmBtn) {
+      var syncBm = function (saved) {
+        bmBtn.classList.toggle('saved', saved);
+        bmBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      };
+      syncBm(isWishlisted(handle));
+      bmBtn.onclick = function () {
+        syncBm(toggleWishlist(handle));
+      };
     }
 
-    // Color swatches (exact number of real variants: 1 if single color, 2 if dual color)
+    // Pure Circular Luxury Color Swatches (clean leather swatch circles, zero overlapping boxes)
     var swWrap = document.getElementById('pdp-color-swatches');
     if (swWrap) {
       swWrap.textContent = '';
@@ -744,16 +882,47 @@
     }
     selectVariant(startVariant, false);
 
-    // Structured Product Details
+    // Quantity stepper
+    activeQty = 1;
+    var qtyDec = document.getElementById('pdp-qty-dec');
+    var qtyInc = document.getElementById('pdp-qty-inc');
+    var qtyVal = document.getElementById('pdp-qty-val');
+    function syncQty() {
+      if (qtyVal) qtyVal.textContent = String(activeQty);
+    }
+    syncQty();
+    if (qtyDec) {
+      qtyDec.onclick = function () {
+        activeQty = Math.max(1, activeQty - 1);
+        syncQty();
+      };
+    }
+    if (qtyInc) {
+      qtyInc.onclick = function () {
+        activeQty = Math.min(20, activeQty + 1);
+        syncQty();
+      };
+    }
+
+    // Structured Product Details inside PRODUCT DETAILS accordion
+    var pillsWrap = document.getElementById('pdp-pills-row');
+    if (pillsWrap) {
+      pillsWrap.textContent = '';
+      (meta.pills || []).forEach(function (pText) {
+        var sp = document.createElement('span');
+        sp.className = 'pdp-feature-pill';
+        sp.textContent = pText;
+        pillsWrap.appendChild(sp);
+      });
+    }
+
     var leadEl = document.getElementById('pdp-story-lead');
     var subleadEl = document.getElementById('pdp-story-sublead');
-    var subheadEl = document.getElementById('pdp-spec-headline');
     var specBody = document.getElementById('pdp-spec-tbody');
     var bulletList = document.getElementById('pdp-craft-bullets');
 
     if (leadEl) leadEl.textContent = meta.lead || '';
     if (subleadEl) subleadEl.textContent = meta.sublead || '';
-    if (subheadEl) subheadEl.textContent = meta.headline || 'Craftsmanship & Specifications';
 
     if (specBody) {
       specBody.textContent = '';
@@ -797,134 +966,112 @@
       };
     }
 
-    // Add to Cart CTA -> connects directly to persistent verb_cart.js!
+    // Micro shortcut links -> open matching accordion smoothly
+    var openMonoLink = document.getElementById('pdp-open-monogram-btn');
+    if (openMonoLink) {
+      openMonoLink.onclick = function () {
+        var accMono = document.getElementById('pdp-acc-monogram');
+        openAccordionItem(accMono);
+        if (accMono) accMono.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        if (monoIn) setTimeout(function () { monoIn.focus(); }, 220);
+      };
+    }
+
+    var jumpShipLink = document.getElementById('pdp-jump-shipping');
+    if (jumpShipLink) {
+      jumpShipLink.onclick = function () {
+        var accShip = document.getElementById('pdp-acc-shipping');
+        openAccordionItem(accShip);
+        if (accShip) accShip.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      };
+    }
+
+    function buildCartPayload(skipDrawer) {
+      var chosenColor = activeVariant ? activeVariant.label : 'Signature';
+      var monoVal = monoIn && monoIn.value.trim() ? (' · Monogram: ' + monoIn.value.trim()) : '';
+      var imgIdx = (activeVariant && typeof activeVariant.firstIdx === 'number') ? activeVariant.firstIdx : 0;
+      var chosenImg = (product.images && product.images[imgIdx]) || (product.images && product.images[0]) || '';
+      return {
+        handle: handle,
+        title: product.title,
+        priceNum: product.price_num,
+        price: product.price,
+        image: chosenImg,
+        color: chosenColor + monoVal,
+        qty: activeQty,
+        skipDrawer: Boolean(skipDrawer)
+      };
+    }
+
+    // Add to Cart CTA
     var addBtn = document.getElementById('pdp-add-to-cart-btn');
     if (addBtn) {
       addBtn.onclick = function () {
-        var chosenColor = activeVariant ? activeVariant.label : 'Signature';
-        var monoVal = monoIn && monoIn.value.trim() ? (' · Monogram: ' + monoIn.value.trim()) : '';
-        var imgIdx = (activeVariant && typeof activeVariant.firstIdx === 'number') ? activeVariant.firstIdx : 0;
-        var chosenImg = (product.images && product.images[imgIdx]) || (product.images && product.images[0]) || '';
         if (window.verbCart && typeof window.verbCart.add === 'function') {
-          window.verbCart.add({
-            handle: handle,
-            title: product.title,
-            priceNum: product.price_num,
-            price: product.price,
-            image: chosenImg,
-            color: chosenColor + monoVal,
-            qty: 1
-          });
+          window.verbCart.add(buildCartPayload(false));
         }
       };
     }
 
-    // Direct WhatsApp Concierge link (also records to Purchase History if logged in!)
-    var waBtn = document.getElementById('pdp-wa-direct-btn');
-    if (waBtn) {
-      waBtn.onclick = function (e) {
-        e.preventDefault();
-        var chosenColor = activeVariant ? activeVariant.label : 'Signature';
-        var monoVal = monoIn && monoIn.value.trim() ? (' | Monogram: ' + monoIn.value.trim()) : '';
-        var ordTag = '';
-        if (window.verbAccount && window.verbAccount.isLoggedIn && window.verbAccount.isLoggedIn()) {
-          var curU = window.verbAccount.getCurrentUser ? window.verbAccount.getCurrentUser() : null;
-          var recOrd = window.verbAccount.recordOrder({
-            totalNum: product.price_num,
-            status: 'Confirmed',
-            paymentMethod: 'WhatsApp Direct Order',
-            phone: (curU && curU.phone10) ? ('0' + curU.phone10) : '',
-            city: (curU && curU.district) || '',
-            deliveryAddress: (curU && curU.address) || 'WhatsApp Direct Inquiry',
-            items: [{
-              handle: handle,
-              title: product.title,
-              color: chosenColor + monoVal,
-              priceNum: product.price_num,
-              qty: 1
-            }]
-          });
-          if (recOrd) ordTag = ' (' + recOrd.orderNo + ')';
+    // Buy It Now CTA -> add exact item/qty and go straight to checkout.html
+    var buyBtn = document.getElementById('pdp-buy-now-btn');
+    if (buyBtn) {
+      buyBtn.onclick = function () {
+        if (window.verbCart && typeof window.verbCart.add === 'function') {
+          window.verbCart.add(buildCartPayload(true));
         }
-        var msg = 'Hello VERB AND CO Concierge' + ordTag + ', I would like to order:\n• Product: ' + product.title + '\n• Finish: ' + chosenColor + monoVal + '\n• Price: ' + product.price;
-        window.open('https://wa.me/8801774041984?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+        window.location.href = 'checkout.html';
+      };
+    }
+
+    // Share button
+    var shareBtn = document.getElementById('pdp-share-btn');
+    var shareStatus = document.getElementById('pdp-share-status');
+    if (shareBtn) {
+      shareBtn.onclick = function () {
+        var url = window.location.href;
+        if (navigator.share) {
+          navigator.share({ title: product.title + ' — VERB & CO.', url: url }).catch(function () {});
+          return;
+        }
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(url).then(function () {
+            if (shareStatus) {
+              shareStatus.textContent = 'Link copied';
+              setTimeout(function () { shareStatus.textContent = ''; }, 2400);
+            }
+          }).catch(function () {});
+        }
       };
     }
   }
 
-  function renderReelsSection(handle, meta) {
-    var sec = document.getElementById('pdp-reels-section');
-    var grid = document.getElementById('pdp-reels-grid');
-    if (!sec || !grid) return;
+  var RECENTLY_VIEWED_KEY = 'verb_recently_viewed_handles_v1';
 
-    var reels = PRODUCT_REELS[handle];
-    if (!reels) {
-      reels = meta.categoryGroup === 'accessories'
-        ? PRODUCT_REELS['default_accessories']
-        : PRODUCT_REELS['default_professionals'];
-    }
-    if (!reels || !reels.length) {
-      sec.style.display = 'none';
-      return;
-    }
-
-    sec.style.display = '';
-    grid.textContent = '';
-
-    reels.forEach(function (r) {
-      var card = document.createElement('div');
-      card.className = 'pdp-reel-card';
-
-      var videoWrap = document.createElement('div');
-      videoWrap.className = 'pdp-reel-video-wrap';
-
-      var vid = document.createElement('video');
-      vid.className = 'pdp-reel-video';
-      vid.src = r.src;
-      if (r.poster) vid.poster = r.poster;
-      vid.autoplay = true;
-      vid.loop = true;
-      vid.muted = true;
-      vid.playsInline = true;
-      vid.setAttribute('playsinline', '');
-      vid.preload = 'metadata';
-
-      var soundBtn = document.createElement('button');
-      soundBtn.type = 'button';
-      soundBtn.className = 'pdp-reel-sound-btn';
-      soundBtn.textContent = 'Muted · Tap for Sound';
-      soundBtn.addEventListener('click', function () {
-        vid.muted = !vid.muted;
-        soundBtn.textContent = vid.muted ? 'Muted · Tap for Sound' : 'Sound On';
+  function getRecentlyViewedHandles(excludeHandle) {
+    var reg = getRegistry();
+    try {
+      var raw = window.localStorage ? window.localStorage.getItem(RECENTLY_VIEWED_KEY) : null;
+      var parsed = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(parsed)) return [];
+      return parsed.filter(function (h) {
+        return typeof h === 'string' && h !== excludeHandle && Boolean(reg[h]);
       });
+    } catch (_err) {
+      return [];
+    }
+  }
 
-      vid.addEventListener('click', function () {
-        if (vid.paused) vid.play();
-        else vid.pause();
-      });
-
-      videoWrap.appendChild(vid);
-      videoWrap.appendChild(soundBtn);
-
-      var capBox = document.createElement('div');
-      capBox.className = 'pdp-reel-caption-box';
-      var rt = document.createElement('h3');
-      rt.className = 'pdp-reel-title';
-      rt.textContent = r.title;
-      var rc = document.createElement('p');
-      rc.className = 'pdp-reel-caption';
-      rc.textContent = r.caption;
-      capBox.appendChild(rt);
-      capBox.appendChild(rc);
-
-      card.appendChild(videoWrap);
-      card.appendChild(capBox);
-      grid.appendChild(card);
-
-      // Ensure autoplay starts smoothly
-      var p = vid.play();
-      if (p && typeof p.catch === 'function') p.catch(function () {});
-    });
+  function recordRecentlyViewed(handle) {
+    if (!handle) return;
+    var reg = getRegistry();
+    if (!reg[handle]) return;
+    try {
+      if (!window.localStorage) return;
+      var existing = getRecentlyViewedHandles(handle);
+      var updated = [handle].concat(existing).slice(0, 12);
+      window.localStorage.setItem(RECENTLY_VIEWED_KEY, JSON.stringify(updated));
+    } catch (_err) {}
   }
 
   function buildRelatedHandles(currentHandle, mode, meta) {
@@ -942,14 +1089,16 @@
       });
     }
 
-    if (mode === 'all_bags') {
+    if (mode === 'recently_viewed') {
+      pushList(getRecentlyViewedHandles(currentHandle));
+      if (!out.length) {
+        pushList(['victoria', 'urban-exclusive', 'nubuck-backpack', 'amara']);
+      }
+    } else if (mode === 'all_bags') {
       pushList(GROUP_LISTS['all_bags']);
     } else if (mode === 'accessories') {
       pushList(GROUP_LISTS['accessories']);
     } else {
-      // Smart 'related' mode:
-      // 1) All other items in the exact same category first (Accessories -> Accessories, Bagpack -> Bagpacks, Professionals -> Professionals)
-      // 2) If viewing ANY bag (Gent or Muse), follow seamlessly with all remaining Gent & Muse bags so shopper can reach every bag!
       if (meta.categoryGroup === 'accessories') {
         pushList(GROUP_LISTS['accessories']);
       } else if (meta.categoryGroup === 'bagpack') {
@@ -976,9 +1125,14 @@
       var prod = reg[h];
       if (!prod) return;
       var variants = COLOR_MAP[h] || [{ key: 'black', label: 'Signature', hex: '#1C1D1F', firstIdx: 0 }];
+      var activeCardVariant = variants[0];
 
       var card = document.createElement('article');
       card.className = 'pdp-rel-card';
+      card.setAttribute('data-handle', h);
+
+      var mediaBox = document.createElement('div');
+      mediaBox.className = 'pdp-rel-card-media';
 
       var linkWrap = document.createElement('a');
       linkWrap.className = 'pdp-rel-img-wrap';
@@ -987,11 +1141,49 @@
 
       var img = document.createElement('img');
       img.className = 'pdp-rel-img';
-      img.src = (prod.images && prod.images[0]) || '';
+      applyResponsiveWebp(img, (prod.images && prod.images[0]) || '', '(max-width: 768px) 50vw, 280px');
       img.alt = prod.title;
       img.loading = 'lazy';
       img.setAttribute('draggable', 'false');
       linkWrap.appendChild(img);
+
+      var bmBtn = document.createElement('button');
+      bmBtn.type = 'button';
+      bmBtn.className = isWishlisted(h) ? 'pdp-rel-card-bookmark saved' : 'pdp-rel-card-bookmark';
+      bmBtn.setAttribute('aria-label', 'Save ' + prod.title);
+      bmBtn.appendChild(createBookmarkSvg());
+      bmBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var saved = toggleWishlist(h);
+        bmBtn.classList.toggle('saved', saved);
+      });
+
+      var qBtn = document.createElement('button');
+      qBtn.type = 'button';
+      qBtn.className = 'pdp-rel-card-quickadd';
+      qBtn.setAttribute('aria-label', 'Quick add ' + prod.title);
+      qBtn.textContent = '+';
+      qBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (window.verbCart && typeof window.verbCart.add === 'function') {
+          var vIdx = Math.min(prod.images.length - 1, Math.max(0, activeCardVariant.firstIdx || 0));
+          window.verbCart.add({
+            handle: h,
+            title: prod.title,
+            priceNum: prod.price_num,
+            price: prod.price,
+            image: (prod.images && prod.images[vIdx]) || '',
+            color: activeCardVariant.label,
+            qty: 1
+          });
+        }
+      });
+
+      mediaBox.appendChild(linkWrap);
+      mediaBox.appendChild(bmBtn);
+      mediaBox.appendChild(qBtn);
 
       var info = document.createElement('div');
       info.className = 'pdp-rel-info';
@@ -1003,40 +1195,48 @@
 
       var priceDiv = document.createElement('div');
       priceDiv.className = 'pdp-rel-price';
-      priceDiv.textContent = prod.price;
-
-      var swRow = document.createElement('div');
-      swRow.className = 'pdp-rel-swatches';
-      var swBtns = [];
-      variants.forEach(function (v, vIdx) {
-        var sb = document.createElement('button');
-        sb.type = 'button';
-        sb.className = vIdx === 0 ? 'ugs-swatch-btn active' : 'ugs-swatch-btn';
-        sb.style.backgroundColor = v.hex;
-        sb.title = v.label;
-        sb.setAttribute('aria-label', v.label);
-        sb.addEventListener('click', function (e) {
-          e.preventDefault();
-          e.stopPropagation();
-          var idx = Math.min(prod.images.length - 1, Math.max(0, v.firstIdx || 0));
-          img.src = prod.images[idx];
-          linkWrap.href = 'product.html?item=' + encodeURIComponent(h) + '&color=' + encodeURIComponent(v.key);
-          titleLink.href = linkWrap.href;
-          swBtns.forEach(function (x) { x.classList.remove('active'); });
-          sb.classList.add('active');
-        });
-        swRow.appendChild(sb);
-        swBtns.push(sb);
-      });
+      priceDiv.textContent = formatPdpPrice(prod.price_num, prod.price);
 
       info.appendChild(titleLink);
       info.appendChild(priceDiv);
-      info.appendChild(swRow);
 
-      card.appendChild(linkWrap);
+      if (variants.length > 1) {
+        var swRow = document.createElement('div');
+        swRow.className = 'pdp-rel-swatches';
+        var swBtns = [];
+        variants.forEach(function (v, vIdx) {
+          var sb = document.createElement('button');
+          sb.type = 'button';
+          sb.className = vIdx === 0 ? 'ugs-swatch-btn active' : 'ugs-swatch-btn';
+          sb.style.backgroundColor = v.hex;
+          sb.title = v.label;
+          sb.setAttribute('aria-label', v.label);
+          sb.setAttribute('data-color-key', v.key);
+          sb.setAttribute('data-first-idx', String(Math.min((prod.images && prod.images.length ? prod.images.length - 1 : 0), Math.max(0, v.firstIdx || 0))));
+          sb.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            activeCardVariant = v;
+            var idx = Math.min(prod.images.length - 1, Math.max(0, v.firstIdx || 0));
+            applyResponsiveWebp(img, prod.images[idx], '(max-width: 768px) 50vw, 280px');
+            linkWrap.href = 'product.html?item=' + encodeURIComponent(h) + '&color=' + encodeURIComponent(v.key);
+            titleLink.href = linkWrap.href;
+            swBtns.forEach(function (x) { x.classList.remove('active'); });
+            sb.classList.add('active');
+          });
+          swRow.appendChild(sb);
+          swBtns.push(sb);
+        });
+        info.appendChild(swRow);
+      }
+
+      card.appendChild(mediaBox);
       card.appendChild(info);
       track.appendChild(card);
     });
+    if (typeof window.verbEnhanceGalleryCards === 'function') {
+      window.verbEnhanceGalleryCards();
+    }
   }
 
   function initDragTrack(track) {
@@ -1088,6 +1288,8 @@
         if (!item) return;
         var open = item.classList.toggle('open');
         this.setAttribute('aria-expanded', open ? 'true' : 'false');
+        var icon = item.querySelector('.pdp-acc-icon');
+        if (icon) icon.textContent = open ? '\u2212' : '+';
       });
     }
   }
@@ -1105,14 +1307,13 @@
     var meta = EDITORIAL_SPECS[activeHandle] || EDITORIAL_SPECS['satchel'];
     var variants = COLOR_MAP[activeHandle] || [{ key: 'black', label: 'Signature', hex: '#1C1D1F', firstIdx: 0 }];
 
+    recordRecentlyViewed(activeHandle);
     renderGalleryGrid(activeProduct.images || [], activeProduct.title);
     renderDetailsPanel(activeHandle, activeProduct, meta, variants, colorParam);
-    renderReelsSection(activeHandle, meta);
     renderRelatedTrack(activeHandle, 'related', meta);
     initDragTrack(document.getElementById('pdp-related-track'));
     initAccordions();
 
-    // Related filter tabs (Related | All Bags | Accessories)
     var tabBtns = document.querySelectorAll('.pdp-rel-tab-btn');
     for (var i = 0; i < tabBtns.length; i++) {
       tabBtns[i].addEventListener('click', function () {
@@ -1122,7 +1323,6 @@
       });
     }
 
-    // Related arrow buttons
     var prevRel = document.getElementById('pdp-rel-prev');
     var nextRel = document.getElementById('pdp-rel-next');
     var relTrack = document.getElementById('pdp-related-track');
@@ -1133,14 +1333,10 @@
       nextRel.onclick = function () { relTrack.scrollBy({ left: relTrack.clientWidth * 0.75, behavior: 'smooth' }); };
     }
 
-    // Lightbox controls
+    // Fullscreen stacked gallery modal close controls
     var lbClose = document.getElementById('pdp-lb-close');
-    var lbPrev = document.getElementById('pdp-lb-prev');
-    var lbNext = document.getElementById('pdp-lb-next');
     var lbWrap = document.getElementById('pdp-lightbox');
     if (lbClose) lbClose.onclick = closeLightbox;
-    if (lbPrev) lbPrev.onclick = function () { stepLightbox(-1); };
-    if (lbNext) lbNext.onclick = function () { stepLightbox(1); };
     if (lbWrap) {
       lbWrap.addEventListener('click', function (e) {
         if (e.target === lbWrap) closeLightbox();
@@ -1149,8 +1345,6 @@
     document.addEventListener('keydown', function (e) {
       if (!lbWrap || !lbWrap.classList.contains('open')) return;
       if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') stepLightbox(-1);
-      if (e.key === 'ArrowRight') stepLightbox(1);
     });
   }
 

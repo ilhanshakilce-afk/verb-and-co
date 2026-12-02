@@ -16,8 +16,15 @@ tests/__pycache__/
 .env.*
 !.env.example
 verb_server.py
+verb_wsgi.py
+gunicorn.conf.py
+Dockerfile
+Procfile
 admin.html
 CODEBASE_INTEGRITY_AND_SECURITY_RULES.md
 
 # Local Legacy Archives
 _archive/
+
+# Daily encrypted/checksummed DB & source backups
+.backups/

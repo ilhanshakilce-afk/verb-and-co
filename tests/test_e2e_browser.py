@@ -710,9 +710,9 @@ def test_e2e_ai_chatbot_concierge_xss_safety_and_auth_order_lookup(e2e_server, c
     page.goto(f"{base_url}/verbandco.html", wait_until="domcontentloaded")
     page.wait_for_load_state("load")
 
-    # 1. Floating Concierge AI launcher visible & opens Client Concierge drawer cleanly
-    page.wait_for_selector("#verb-concierge-fab", state="visible", timeout=5000)
-    page.click("#verb-concierge-fab")
+    # 1. Floating Concierge AI pill is removed; Client Concierge drawer still works cleanly when invoked
+    assert page.evaluate("() => document.getElementById('verb-concierge-fab')") is None
+    page.evaluate("() => window.verbCart.openConcierge()")
     page.wait_for_selector("#verb-concierge-drawer", state="visible", timeout=5000)
     assert "never ask for OTP" in page.locator("#ub-chat-shield-banner").text_content()
 

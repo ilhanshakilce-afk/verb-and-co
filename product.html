@@ -6,40 +6,41 @@
   <meta name="color-scheme" content="light">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
-  <title>VERB AND CO — Official Maison Product Atelier</title>
-  <meta name="description" content="VERB AND CO blends cutting-edge fashion with artisanal craftsmanship. Elevate your look with our meticulously crafted leather goods.">
-  <link rel="icon" type="image/svg+xml" href="verb_favicon.svg?v=3">
-  <link rel="icon" type="image/png" sizes="32x32" href="verb_favicon_32.png?v=3">
-  <link rel="icon" type="image/png" sizes="48x48" href="verb_favicon_48.png?v=3">
-  <link rel="icon" type="image/png" sizes="192x192" href="verb_favicon_192.png?v=3">
-  <link rel="apple-touch-icon" sizes="180x180" href="verb_favicon_180.png?v=3">
-  <link rel="shortcut icon" href="favicon.ico?v=3">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+  <title>VERB &amp; CO. — Official Maison Product Atelier</title>
+  <meta name="description" content="VERB &amp; CO. blends cutting-edge fashion with artisanal craftsmanship. Elevate your look with our meticulously crafted leather goods.">
+  <link rel="icon" type="image/svg+xml" href="verb_favicon.svg?v=3?v=4">
+  <link rel="icon" type="image/png" sizes="32x32" href="verb_favicon_32.png?v=3?v=4">
+  <link rel="icon" type="image/png" sizes="48x48" href="verb_favicon_48.png?v=3?v=4">
+  <link rel="icon" type="image/png" sizes="192x192" href="verb_favicon_192.png?v=3?v=4">
+  <link rel="apple-touch-icon" sizes="180x180" href="verb_favicon_180.png?v=3?v=4">
+  <link rel="shortcut icon" href="favicon.ico?v=4">
   <meta property="og:type" content="product">
-  <meta property="og:site_name" content="VERB AND CO">
-  <meta property="og:title" content="VERB AND CO — Handcrafted Leather Goods">
-  <meta property="og:description" content="VERB AND CO blends cutting-edge fashion with artisanal craftsmanship. Elevate your look with our meticulously crafted leather goods.">
+  <meta property="og:site_name" content="VERB &amp; CO.">
+  <meta property="og:title" content="VERB &amp; CO. — Handcrafted Leather Goods">
+  <meta property="og:description" content="VERB &amp; CO. blends cutting-edge fashion with artisanal craftsmanship. Elevate your look with our meticulously crafted leather goods.">
   <meta property="og:image" content="extracted_assets/store/images/backpack/img_01.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+  <!-- Canonical Storefront Header, Mega-Dropdowns & Drawer Styles (Synced with verb_responsive.css) -->
   <style>
     :root {
       --forest: #182B1F;
       --forest-deep: #122118;
       --gold: #CABB9F;
       --gold-muted: #8B7355;
-      --ink: #161718;
-      --muted: #5E6165;
-      --line: #E8E8E6;
-      --surface: #F6F5F2;
+      --ink: #111111;
+      --muted: #666666;
+      --line: #E5E5E5;
+      --surface: #F3F3F3;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; overflow-y: scroll; height: 100%; }
+    html { scroll-behavior: auto; }
     body {
       margin: 0;
       min-height: 100vh;
@@ -48,15 +49,12 @@
       flex-direction: column;
       background: #FFFFFF;
       color: var(--ink);
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
     body > main { flex: 1 0 auto; width: 100%; padding-top: 64px; }
     a { color: inherit; text-decoration: none; }
 
-    /* =========================================================================
-       1. PIXEL-LOCKED CANONICAL VERB AND CO HEADER & MEGA-DROPDOWNS
-       ========================================================================= */
     #posh-header {
       position: fixed !important;
       top: 0; left: 0; right: 0; width: 100%;
@@ -133,9 +131,9 @@
     }
     #posh-header .verb-wordmark-text {
       font-family: "Plus Jakarta Sans", sans-serif !important;
-      font-size: 1.24rem !important;
+      font-size: 1.55rem !important;
       font-weight: 800 !important;
-      letter-spacing: 0.16em !important;
+      letter-spacing: 0.22em !important;
       color: #122118 !important;
       text-transform: uppercase !important;
       white-space: nowrap !important;
@@ -213,479 +211,535 @@
     .drawer-close-x { border: none; background: none; font-size: 1.6rem; cursor: pointer; color: #333; line-height: 1; }
     .mobile-nav-links { display: flex; flex-direction: column; gap: 14px; }
     .mobile-nav-links a { font-size: 0.92rem; font-weight: 600; color: #1C1D1F; padding: 6px 0; border-bottom: 1px solid #F3F3F3; }
+  </style>
 
+  <link rel="stylesheet" href="verb_responsive.css?v=10">
+
+  <!-- PDP Editorial Architecture (Exact Match to Reference Leather Goods Layout & Interactions) -->
+  <style>
     /* =========================================================================
-       2. EDITORIAL 2-COLUMN SPLIT PRODUCT SHOWCASE (LEFT 2-COL PHOTOS | RIGHT STICKY PANEL)
+       1. DESKTOP 3-COLUMN SPLIT PDP (Sticky Left Thumbs | Scrolling 1+2 Grid | Sticky Info)
        ========================================================================= */
     .pdp-split-section {
-      display: grid;
-      grid-template-columns: minmax(0, 1.56fr) minmax(380px, 1fr);
-      align-items: start;
       width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 14px clamp(18px, 2.2vw, 36px) 56px clamp(26px, 2.8vw, 52px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(360px, 1fr);
+      gap: clamp(16px, 2vw, 32px);
+      align-items: start;
+      background: #FFFFFF;
     }
 
-    /* Left Flush 2-Column Photo Grid */
+    /* Left Media Shell = Larger Sticky Vertical Thumb Rail + Comfortable Gaps + Full-Height Hero & 1-Col Stack */
+    .pdp-left-media {
+      justify-self: start;
+      width: 100%;
+      max-width: none;
+      display: grid;
+      grid-template-columns: clamp(68px, 5vw, 82px) minmax(0, 1fr);
+      gap: clamp(12px, 1.2vw, 20px);
+      align-items: start;
+      min-width: 0;
+    }
+
+    .pdp-thumb-rail {
+      position: sticky;
+      top: 82px;
+      max-height: calc(100dvh - 102px);
+      overflow-y: auto;
+      overscroll-behavior-y: auto;
+      scrollbar-width: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 2px;
+    }
+    .pdp-thumb-rail::-webkit-scrollbar { display: none; }
+
+    .pdp-thumb-btn {
+      width: clamp(66px, 4.8vw, 80px);
+      height: clamp(66px, 4.8vw, 80px);
+      padding: 0;
+      border-radius: 6px;
+      border: 1.5px solid transparent;
+      background: #F3F3F3;
+      overflow: hidden;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.16s ease, opacity 0.16s ease;
+      opacity: 0.86;
+    }
+    .pdp-thumb-btn:hover { opacity: 1; }
+    .pdp-thumb-btn.active {
+      border-color: #111111;
+      opacity: 1;
+    }
+    .pdp-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      display: block;
+    }
+
     .pdp-gallery-wrap {
       position: relative;
       width: 100%;
-      background: #F4F3F0;
+      min-width: 0;
     }
+
+    /* Repeating Editorial Gallery Rhythm: Full-Width Hero (0, 5, 10...) + Paired 2-Up Rows Matching Hero Width */
     .pdp-photo-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 3px;
+      gap: 12px;
       background: #FFFFFF;
     }
     .pdp-photo-cell {
       position: relative;
       width: 100%;
       aspect-ratio: 4 / 5;
-      background: #F4F3F0;
+      background: #F3F3F3;
+      border-radius: 6px;
       overflow: hidden;
       cursor: zoom-in;
+    }
+    .pdp-photo-cell--hero {
+      grid-column: 1 / -1;
+      aspect-ratio: auto;
+      height: calc(100dvh - 92px);
+      min-height: 580px;
+      max-height: 980px;
+    }
+    .pdp-photo-cell--wide {
+      grid-column: 1 / -1;
+      aspect-ratio: 4 / 5;
+      max-height: 860px;
     }
     .pdp-photo-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 45%;
       display: block;
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .pdp-photo-cell:hover .pdp-photo-img {
-      transform: scale(1.03);
+      transform: scale(1.018);
     }
-    @keyframes pdpGoldPulse {
-      0% { box-shadow: inset 0 0 0 0 rgba(202, 187, 159, 0.9); }
-      40% { box-shadow: inset 0 0 0 5px rgba(24, 43, 31, 0.85); }
-      100% { box-shadow: inset 0 0 0 0 rgba(202, 187, 159, 0); }
+    @keyframes pdpFlashRing {
+      0% { box-shadow: inset 0 0 0 0 rgba(17, 17, 17, 0.7); }
+      35% { box-shadow: inset 0 0 0 2px rgba(17, 17, 17, 0.55); }
+      100% { box-shadow: inset 0 0 0 0 rgba(17, 17, 17, 0); }
     }
     .pdp-highlight-pulse {
-      animation: pdpGoldPulse 1.1s ease-out;
+      animation: pdpFlashRing 0.9s ease-out;
     }
-    .pdp-mob-counter {
-      display: none;
-    }
+    .pdp-mob-counter { display: none; }
 
-    /* Right Sticky Atelier Details Panel */
+    /* =========================================================================
+       2. RIGHT STICKY INFO PANEL (Centered Horizontally With Luxury White Space)
+       ========================================================================= */
     .pdp-info-panel {
       position: sticky;
-      top: 64px;
-      padding: clamp(28px, 3.6vw, 52px) clamp(24px, 3.8vw, 56px) 56px;
+      top: 84px;
+      align-self: start;
+      width: 100%;
+      max-height: none;
+      overflow-y: visible;
       background: #FFFFFF;
-    }
-
-    .pdp-breadcrumb {
       display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #7A7E82;
-      margin-bottom: 14px;
+      justify-content: center;
+      padding: 16px clamp(20px, 3.8vw, 64px) 40px;
     }
-    .pdp-breadcrumb a:hover { color: var(--forest); text-decoration: underline; }
-
-    .pdp-eyebrow-badge {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--forest);
-      background: rgba(24, 43, 31, 0.07);
-      border: 1px solid rgba(24, 43, 31, 0.14);
-      padding: 5px 11px;
-      border-radius: 2px;
-      margin-bottom: 14px;
+    .pdp-info-inner {
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto;
     }
 
-    /* Larger Product Title & Price as Requested */
+    .pdp-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
     .pdp-title {
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: clamp(2rem, 2.75vw, 2.65rem);
+      font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "Segoe UI", Roboto, sans-serif;
+      font-size: clamp(1.22rem, 1.45vw, 1.38rem);
       font-weight: 600;
       letter-spacing: -0.015em;
-      line-height: 1.15;
-      color: #122118;
-      margin: 0 0 12px 0;
+      line-height: 1.28;
+      color: #111111;
+      margin: 0;
     }
-
-    .pdp-price-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .pdp-price {
-      font-size: clamp(1.28rem, 1.55vw, 1.5rem);
-      font-weight: 600;
-      color: #1C1D1F;
-      letter-spacing: 0.01em;
-    }
-    .pdp-stock-tag {
+    .pdp-bookmark-btn {
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      color: #666666;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: #1B5E3A;
-      background: #EDF7F1;
-      padding: 4px 10px;
-      border-radius: 999px;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+      border-radius: 6px;
+      transition: color 0.16s ease, background 0.16s ease;
     }
-    .pdp-stock-dot {
-      width: 7px; height: 7px; border-radius: 50%; background: #1B8A4E;
-    }
+    .pdp-bookmark-btn:hover { background: #F5F5F5; color: #111111; }
+    .pdp-bookmark-btn.saved { color: #111111; }
+    .pdp-bookmark-btn.saved svg { fill: #111111; }
 
-    .pdp-pills-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 24px;
+    .pdp-price {
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: #111111;
+      letter-spacing: 0.01em;
+      margin: 0 0 8px 0;
     }
-    .pdp-feature-pill {
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: #3A3D40;
-      background: #F6F5F2;
-      border: 1px solid #E6E4DE;
-      padding: 5px 11px;
-      border-radius: 3px;
+    .pdp-shipping-note {
+      font-size: 0.78rem;
+      color: #4D4D4D;
+      margin: 0 0 18px 0;
+      line-height: 1.4;
     }
+    .pdp-inline-link {
+      border: none;
+      background: none;
+      padding: 0;
+      font: inherit;
+      color: #111111;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .pdp-inline-link:hover { opacity: 0.72; }
 
-    /* Color Selector */
+    /* Variant Pill Selector */
     .pdp-color-block {
-      margin-bottom: 24px;
+      margin-bottom: 18px;
     }
-    .pdp-color-label {
-      font-size: 0.85rem;
-      color: #555;
-      margin: 0 0 11px 0;
+    .pdp-micro-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #111111;
+      margin: 0 0 8px 0;
+      display: block;
     }
-    .pdp-color-label strong {
-      color: #141414;
-      font-weight: 600;
+    .pdp-micro-label span {
+      font-weight: 500;
+      color: #666666;
+      text-transform: none;
+      letter-spacing: 0;
+      margin-left: 4px;
     }
-    .pdp-color-swatches {
+    #pdp-color-swatches.pdp-color-swatches {
       display: flex;
       align-items: center;
-      gap: 13px;
+      flex-wrap: wrap;
+      gap: 12px;
+      min-height: 36px;
+      padding-left: 3px;
     }
     .pdp-swatch-btn {
       width: 28px;
       height: 28px;
-      border-radius: 50%;
-      border: 1px solid rgba(0, 0, 0, 0.25);
       padding: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.22);
+      background: transparent;
       cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-      outline: none;
+      display: inline-block;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
-    .pdp-swatch-btn:hover { transform: scale(1.08); }
+    .pdp-swatch-btn:hover {
+      transform: scale(1.08);
+    }
     .pdp-swatch-btn.active {
       border-color: #FFFFFF;
-      box-shadow: inset 0 0 0 3px #FFFFFF, 0 0 0 2px #122118;
-      transform: scale(1.06);
+      box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 3.5px #111111;
+      transform: scale(1.04);
     }
 
-    /* Primary Add to Cart & Secondary Concierge CTA */
+    .pdp-custom-link {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 0;
+      border: none;
+      background: none;
+      font-family: inherit;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      color: #111111;
+      cursor: pointer;
+    }
+    .pdp-custom-link:hover { opacity: 0.72; }
+
+    /* Quantity Stepper */
+    .pdp-qty-block {
+      margin-bottom: 18px;
+    }
+    .pdp-qty-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 112px;
+      height: 40px;
+      border: 1px solid #CCCCCC;
+      border-radius: 8px;
+      background: #FFFFFF;
+      padding: 0 4px;
+    }
+    .pdp-qty-btn {
+      width: 32px;
+      height: 36px;
+      border: none;
+      background: transparent;
+      color: #111111;
+      font-size: 1rem;
+      font-weight: 400;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+    }
+    .pdp-qty-btn:hover { background: #F4F4F4; }
+    .pdp-qty-val {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #111111;
+      min-width: 24px;
+      text-align: center;
+      user-select: none;
+    }
+
+    /* Dual Stacked Minimalist CTA Buttons */
     .pdp-cta-stack {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-bottom: 28px;
+      margin-bottom: 22px;
     }
     .pdp-add-btn {
-      width: 100%;
-      height: 54px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: #14241B;
-      color: #FFFFFF;
-      border: none;
-      border-radius: 2px;
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background 0.22s ease, transform 0.15s ease;
-    }
-    .pdp-add-btn:hover {
-      background: #0B150F;
-      transform: translateY(-1px);
-    }
-    .pdp-wa-link {
       width: 100%;
       height: 46px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      background: transparent;
-      color: #182B1F;
-      border: 1px solid rgba(24, 43, 31, 0.32);
-      border-radius: 2px;
-      font-size: 0.78rem;
+      background: #EFEFEF;
+      color: #111111;
+      border: 1px solid #EFEFEF;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.76rem;
       font-weight: 600;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
+      transition: background 0.16s ease, border-color 0.16s ease;
     }
-    .pdp-wa-link:hover {
-      border-color: #182B1F;
-      background: #F6F8F6;
+    .pdp-add-btn:hover {
+      background: #E4E4E4;
+      border-color: #DCDCDC;
+    }
+    .pdp-buy-btn {
+      width: 100%;
+      height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #000000;
+      color: #FFFFFF;
+      border: 1px solid #000000;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+    .pdp-buy-btn:hover {
+      background: #222222;
     }
 
-    /* Structured Luxury Accordions & Spec Sheet */
+    /* Hairline Details & Shipping Accordions */
     .pdp-accordions {
-      border-top: 1px solid var(--line);
+      border-top: 1px solid #E5E5E5;
     }
     .pdp-acc-item {
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid #E5E5E5;
     }
     .pdp-acc-trigger {
       width: 100%;
-      padding: 17px 0;
+      padding: 16px 0;
       border: none;
       background: transparent;
       display: flex;
       align-items: center;
       justify-content: space-between;
       font-family: inherit;
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.15em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #182B1F;
+      color: #111111;
       cursor: pointer;
       text-align: left;
     }
     .pdp-acc-icon {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 400;
-      color: #555;
-      transition: transform 0.22s ease;
-    }
-    .pdp-acc-item.open .pdp-acc-icon {
-      transform: rotate(45deg);
+      color: #222222;
+      line-height: 1;
+      transition: transform 0.2s ease;
     }
     .pdp-acc-body {
       display: none;
-      padding: 0 0 22px 0;
-      font-size: 0.9rem;
-      line-height: 1.68;
-      color: #3D4043;
+      padding: 2px 0 20px 0;
+      font-size: 0.85rem;
+      line-height: 1.62;
+      color: #333333;
     }
     .pdp-acc-item.open .pdp-acc-body {
       display: block;
     }
 
-    .pdp-story-p { margin: 0 0 12px 0; }
-    .pdp-spec-headline {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 1.35rem;
+    /* 4 Value-Prop Feature Cards Inside PRODUCT DETAILS (Matches Reference Accordion Cards) */
+    .pdp-promise-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 4px 0 18px 0;
+    }
+    .pdp-promise-card {
+      border: 1px solid #E5E5E5;
+      border-radius: 8px;
+      background: #FFFFFF;
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .pdp-promise-ico {
+      width: 24px;
+      height: 24px;
+      color: #111111;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .pdp-promise-title {
+      font-size: 0.84rem;
       font-weight: 600;
-      color: #122118;
-      margin: 18px 0 12px 0;
-      letter-spacing: 0.01em;
+      color: #111111;
+      margin: 0 0 2px 0;
+    }
+    .pdp-promise-desc {
+      font-size: 0.76rem;
+      color: #666666;
+      margin: 0;
+      line-height: 1.4;
     }
 
+    .pdp-story-p { margin: 0 0 10px 0; color: #333333; font-size: 0.84rem; line-height: 1.6; }
+    .pdp-pills-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+    .pdp-feature-pill {
+      font-size: 0.72rem; font-weight: 500; color: #222222;
+      background: #F4F4F4; border: 1px solid #E5E5E5; padding: 4px 10px; border-radius: 4px;
+    }
     .pdp-spec-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 16px;
-      font-size: 0.84rem;
-      border: 1px solid #EAE8E3;
+      width: 100%; border-collapse: collapse; margin: 12px 0 14px; font-size: 0.8rem; border: 1px solid #E8E8E8;
     }
     .pdp-spec-table thead th {
-      background: #F6F5F1;
-      color: #182B1F;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-      text-align: left;
-      padding: 9px 12px;
-      border-bottom: 1px solid #EAE8E3;
+      background: #F5F5F5; color: #111111; font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; text-align: left; padding: 8px 10px; border-bottom: 1px solid #E5E5E5;
     }
-    .pdp-spec-table td {
-      padding: 9px 12px;
-      border-bottom: 1px solid #EFECE6;
-      vertical-align: top;
-    }
-    .pdp-spec-key {
-      width: 36%;
-      font-weight: 600;
-      color: #1C1D1F;
-      background: #FCFBFA;
-    }
-    .pdp-spec-val {
-      color: #45484B;
-    }
-
+    .pdp-spec-table td { padding: 8px 10px; border-bottom: 1px solid #EFEFEF; vertical-align: top; }
+    .pdp-spec-key { width: 38%; font-weight: 600; color: #111111; background: #FAFAFA; }
+    .pdp-spec-val { color: #444444; }
     .pdp-craft-bullets {
-      margin: 12px 0 0 0;
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 0.85rem;
+      margin: 8px 0 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; color: #333333;
     }
-    .pdp-craft-bullets strong { color: #141414; }
+    .pdp-craft-bullets strong { color: #111111; }
 
-    /* Complimentary Monogramming Box */
+    /* Monogramming Box */
     .pdp-monogram-box {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      background: #F8F7F4;
-      border: 1px solid #E6E2D8;
-      padding: 14px;
-      border-radius: 4px;
+      display: flex; align-items: center; gap: 12px;
+      background: #F7F7F7; border: 1px solid #E5E5E5; padding: 12px; border-radius: 6px;
     }
     .pdp-monogram-input {
-      flex: 1;
-      padding: 10px 12px;
-      border: 1px solid #D5D0C5;
-      border-radius: 3px;
-      font-family: inherit;
-      font-size: 0.86rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      background: #FFFFFF;
+      flex: 1; padding: 9px 12px; border: 1px solid #D4D4D4; border-radius: 6px;
+      font-family: inherit; font-size: 16px; text-transform: uppercase; letter-spacing: 0.14em; background: #FFFFFF;
     }
     .pdp-monogram-tag {
-      min-width: 78px;
-      height: 42px;
-      background: #182B1F;
-      color: var(--gold);
-      font-family: "Cormorant Garamond", serif;
-      font-size: 1.05rem;
-      font-weight: 600;
-      letter-spacing: 0.2em;
+      min-width: 72px; height: 40px; background: #182B1F; color: var(--gold);
+      font-family: "Cormorant Garamond", serif; font-size: 1rem; font-weight: 600; letter-spacing: 0.2em;
+      display: inline-flex; align-items: center; justify-content: center; border-radius: 6px;
+    }
+
+    /* Share Row */
+    .pdp-share-row {
+      padding-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .pdp-share-btn {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      border-radius: 3px;
-      border: 1px solid rgba(202, 187, 159, 0.4);
-    }
-
-    /* =========================================================================
-       3. IN MOTION — PRODUCT ATELIER REELS SHOWCASE
-       ========================================================================= */
-    .pdp-reels-section {
-      background: #FAF9F6;
-      border-top: 1px solid #ECEAE4;
-      border-bottom: 1px solid #ECEAE4;
-      padding: 56px clamp(16px, 3.5vw, 48px);
-    }
-    .pdp-reels-inner {
-      max-width: 1320px;
-      margin: 0 auto;
-    }
-    .pdp-section-eyebrow {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #8B7355;
-      margin: 0 0 6px 0;
-    }
-    .pdp-section-heading {
-      font-size: clamp(1.35rem, 2vw, 1.75rem);
-      font-weight: 600;
-      color: #122118;
-      margin: 0 0 28px 0;
-    }
-    .pdp-reels-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-    }
-    .pdp-reel-card {
-      background: #FFFFFF;
-      border: 1px solid #E8E5DD;
-      border-radius: 4px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .pdp-reel-video-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 4.6;
-      background: #0F1712;
-      overflow: hidden;
-    }
-    .pdp-reel-video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      cursor: pointer;
-    }
-    .pdp-reel-sound-btn {
-      position: absolute;
-      bottom: 14px;
-      right: 14px;
-      background: rgba(18, 33, 24, 0.78);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 999px;
-      padding: 6px 13px;
+      gap: 8px;
+      border: none;
+      background: transparent;
+      padding: 4px 0;
       font-family: inherit;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #111111;
       cursor: pointer;
-      -webkit-backdrop-filter: blur(6px);
-      backdrop-filter: blur(6px);
     }
-    .pdp-reel-caption-box {
-      padding: 16px 20px;
-    }
-    .pdp-reel-title {
-      font-size: 0.96rem;
-      font-weight: 600;
-      color: #122118;
-      margin: 0 0 4px 0;
-    }
-    .pdp-reel-caption {
-      font-size: 0.84rem;
-      color: #5E6165;
-      margin: 0;
+    .pdp-share-btn:hover { opacity: 0.72; }
+    .pdp-share-status {
+      font-size: 0.75rem;
+      color: #0F6E38;
+      font-weight: 500;
     }
 
     /* =========================================================================
-       4. SMART CATEGORY-AWARE RELATED ITEMS CAROUSEL (MATCHING SCREENSHOT 3)
+       3. YOU MAY ALSO LIKE GRID / CAROUSEL (Matches Reference Leather Cards)
        ========================================================================= */
     .pdp-related-section {
-      padding: 52px 0 44px;
+      max-width: none;
+      width: 100%;
+      box-sizing: border-box;
+      margin: 0;
+      padding: 36px clamp(10px, 1.1vw, 18px) 68px;
       background: #FFFFFF;
     }
     .pdp-related-header {
-      padding: 0 clamp(16px, 3vw, 40px);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
     }
     .pdp-related-title {
-      font-size: 1.05rem;
+      font-size: clamp(1.15rem, 1.5vw, 1.38rem);
       font-weight: 500;
-      color: #1C1D1F;
+      color: #111111;
       margin: 0;
     }
     .pdp-rel-controls {
@@ -695,203 +749,266 @@
       flex-wrap: wrap;
     }
     .pdp-rel-tab-btn {
-      border: 1px solid #DFDFDD;
+      border: 1px solid #DFDFDF;
       background: #FFFFFF;
-      color: #444;
-      padding: 6px 13px;
-      border-radius: 999px;
+      color: #333333;
+      padding: 6px 12px;
+      border-radius: 6px;
       font-family: inherit;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 600;
-      letter-spacing: 0.04em;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.16s ease;
     }
     .pdp-rel-tab-btn.active,
     .pdp-rel-tab-btn:hover {
-      background: #182B1F;
-      border-color: #182B1F;
+      background: #000000;
+      border-color: #000000;
       color: #FFFFFF;
     }
     .pdp-rel-arrow {
       width: 32px; height: 32px; border-radius: 50%;
-      border: 1px solid #DCDCDC; background: #FFFFFF; color: #182B1F;
+      border: 1px solid #DFDFDF; background: #FFFFFF; color: #111111;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
     }
-    .pdp-rel-arrow:hover { background: #F4F4F2; }
+    .pdp-rel-arrow:hover { background: #000000; color: #FFFFFF; border-color: #000000; }
 
-    .pdp-related-track {
+    #pdp-related-track.pdp-related-track {
       display: flex;
+      gap: clamp(8px, 0.7vw, 12px);
       overflow-x: auto;
+      touch-action: pan-y;
+      overscroll-behavior-x: contain;
+      overscroll-behavior-y: auto;
       scroll-snap-type: x mandatory;
       scrollbar-width: none;
       cursor: grab;
       user-select: none;
+      min-height: 260px;
     }
     .pdp-related-track::-webkit-scrollbar { display: none; }
     .pdp-related-track.is-dragging { cursor: grabbing; scroll-snap-type: none; }
 
     .pdp-rel-card {
-      flex: 0 0 25%;
-      width: 25%;
-      min-width: 25%;
+      flex: 0 0 calc((100% - 3 * clamp(8px, 0.7vw, 12px)) / 4);
+      width: calc((100% - 3 * clamp(8px, 0.7vw, 12px)) / 4);
+      min-width: calc((100% - 3 * clamp(8px, 0.7vw, 12px)) / 4);
       scroll-snap-align: start;
-      border-right: 1px solid rgba(0, 0, 0, 0.06);
-      background: #FFFFFF;
       display: flex;
       flex-direction: column;
+    }
+    .pdp-rel-card-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: #F3F3F3;
+      border-radius: 6px;
+      overflow: hidden;
     }
     .pdp-rel-img-wrap {
       display: block;
       width: 100%;
-      aspect-ratio: 4 / 5;
-      background: #F4F3F0;
-      overflow: hidden;
+      height: 100%;
     }
     .pdp-rel-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 45%;
       display: block;
-      transition: transform 0.4s ease;
+      transition: transform 0.35s ease;
     }
-    .pdp-rel-card:hover .pdp-rel-img { transform: scale(1.03); }
+    .pdp-rel-card-media:hover .pdp-rel-img { transform: scale(1.03); }
+
+    .pdp-rel-card-bookmark {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 3;
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 6px;
+      color: #444444;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .pdp-rel-card-bookmark:hover,
+    .pdp-rel-card-bookmark.saved { color: #111111; }
+    .pdp-rel-card-bookmark.saved svg { fill: #111111; }
+
+    .pdp-rel-card-quickadd {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      z-index: 3;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: rgba(255, 255, 255, 0.92);
+      color: #111111;
+      font-size: 16px;
+      font-weight: 400;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      line-height: 1;
+    }
+    .pdp-rel-card-quickadd:hover {
+      background: #000000;
+      color: #FFFFFF;
+    }
+
     .pdp-rel-info {
-      padding: 12px 16px 18px;
+      padding: 10px 2px 4px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
     .pdp-rel-title {
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: #1C1D1F;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #111111;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .pdp-rel-title:hover { text-decoration: underline; }
     .pdp-rel-price {
-      font-size: 0.82rem;
-      color: #555;
+      font-size: 0.78rem;
+      color: #444444;
     }
     .pdp-rel-swatches {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-top: 6px;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .ugs-swatch-btn {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+      padding: 0;
+      cursor: pointer;
+    }
+    .ugs-swatch-btn.active {
+      box-shadow: 0 0 0 1.5px #FFFFFF, 0 0 0 2.5px #111111;
     }
 
     /* =========================================================================
-       5. BOTTOM 4-TILE CATEGORY DISCOVERY STRIP (GENT · MUSE · ACCESSORIES · PROFESSIONALS)
-       ========================================================================= */
-    .pdp-category-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      width: 100%;
-      border-top: 1px solid #EAEAEA;
-    }
-    .pdp-cat-tile {
-      position: relative;
-      aspect-ratio: 4 / 4.4;
-      overflow: hidden;
-      display: block;
-      background: #ECEBE8;
-    }
-    .pdp-cat-tile img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .pdp-cat-tile:hover img {
-      transform: scale(1.045);
-    }
-    .pdp-cat-tile::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.46) 0%, rgba(0, 0, 0, 0.08) 32%, rgba(0, 0, 0, 0) 60%);
-      pointer-events: none;
-    }
-    .pdp-cat-label {
-      position: absolute;
-      left: 18px;
-      bottom: 16px;
-      z-index: 2;
-      color: #FFFFFF;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
-    }
-
-    /* =========================================================================
-       6. FULL-SCREEN PHOTO LIGHTBOX
+       4. FULLSCREEN WHITE VERTICAL SCROLL MEDIA MODAL (Reference Media Gallery Modal)
        ========================================================================= */
     .pdp-lightbox {
       position: fixed;
       inset: 0;
       z-index: 100050;
-      background: rgba(10, 14, 12, 0.92);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: #FFFFFF;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.25s ease, visibility 0.25s;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
     }
     .pdp-lightbox.open {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
     }
-    .pdp-lb-img {
-      max-width: 88vw;
+    .pdp-lb-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      z-index: 10;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid #DFDFDF;
+      background: #FFFFFF;
+      color: #111111;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+    .pdp-lb-close:hover {
+      background: #111111;
+      color: #FFFFFF;
+      border-color: #111111;
+    }
+    .pdp-lb-stack {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .pdp-lb-stack-item {
+      width: 100%;
+      background: #F4F4F4;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pdp-lb-stack-img {
+      width: 100%;
       max-height: 88vh;
       object-fit: contain;
-      border-radius: 3px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-    }
-    .pdp-lb-btn {
-      position: absolute;
-      background: rgba(255,255,255,0.14);
-      color: #FFFFFF;
-      border: 1px solid rgba(255,255,255,0.25);
-      width: 44px; height: 44px; border-radius: 50%;
-      font-size: 1.3rem; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center;
-    }
-    .pdp-lb-btn:hover { background: rgba(255,255,255,0.28); }
-    .pdp-lb-close { top: 20px; right: 24px; }
-    .pdp-lb-prev { left: 24px; top: 50%; transform: translateY(-50%); }
-    .pdp-lb-next { right: 24px; top: 50%; transform: translateY(-50%); }
-    .pdp-lb-count {
-      position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
-      color: #FFFFFF; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.1em;
+      display: block;
     }
 
     /* =========================================================================
-       7. TABLET & MOBILE RESPONSIVE BREAKPOINTS
+       6. TABLET & MOBILE RESPONSIVE BREAKPOINTS
        ========================================================================= */
-    @media (max-width: 1080px) {
+    @media (max-width: 1200px) and (min-width: 1000px) {
+      .pdp-split-section {
+        grid-template-columns: minmax(0, 1.38fr) minmax(340px, 1fr);
+        gap: 18px;
+        padding: 14px 20px 48px 24px;
+      }
+      .pdp-left-media {
+        grid-template-columns: 64px minmax(0, 1fr);
+        gap: 12px;
+      }
+      .pdp-thumb-btn { width: 64px; height: 64px; }
+      .pdp-photo-cell--hero {
+        height: calc(100dvh - 90px);
+        min-height: 520px;
+      }
+      .pdp-info-panel { padding: 12px 24px 36px; }
+    }
+
+    @media (max-width: 999px) {
       body > main { padding-top: 60px; }
       .pdp-split-section {
         grid-template-columns: 1fr;
+        gap: 0;
+        padding: 0 0 36px;
       }
-      .pdp-info-panel {
-        position: static;
-        padding: 28px 20px 40px;
+      .pdp-left-media {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        width: 100%;
       }
-      .pdp-rel-card {
-        flex: 0 0 33.333%;
-        width: 33.333%;
-        min-width: 33.333%;
+      .pdp-gallery-wrap {
+        order: 1;
+        width: 100%;
       }
-    }
-
-    @media (max-width: 768px) {
-      /* On mobile, turn the multi-photo folder into a sleek horizontal swipe gallery! */
       .pdp-photo-grid {
         display: flex;
         overflow-x: auto;
@@ -904,47 +1021,87 @@
         flex: 0 0 100%;
         width: 100%;
         min-width: 100%;
+        aspect-ratio: 1 / 1;
+        border-radius: 0;
         scroll-snap-align: start;
+      }
+      .pdp-photo-cell--hero,
+      .pdp-photo-cell--wide {
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        aspect-ratio: 1 / 1;
       }
       .pdp-mob-counter {
         display: inline-block;
         position: absolute;
-        bottom: 14px;
-        right: 14px;
+        bottom: 12px;
+        right: 12px;
         z-index: 5;
-        background: rgba(18, 33, 24, 0.76);
+        background: rgba(17, 17, 17, 0.72);
         color: #FFFFFF;
-        font-size: 0.74rem;
+        font-size: 0.72rem;
         font-weight: 600;
-        padding: 4px 11px;
+        padding: 4px 10px;
         border-radius: 999px;
-        -webkit-backdrop-filter: blur(4px);
-        backdrop-filter: blur(4px);
       }
-      .pdp-reels-grid {
-        grid-template-columns: 1fr;
+
+      /* Horizontal Scrollable Thumbnail Row Below Mobile Hero */
+      .pdp-thumb-rail {
+        order: 2;
+        position: static;
+        max-height: none;
+        flex-direction: row;
+        overflow-x: auto;
+        scrollbar-width: none;
+        gap: 8px;
+        padding: 10px 14px;
+        background: #FFFFFF;
+        width: 100%;
       }
+      .pdp-thumb-btn {
+        width: 78px;
+        height: 78px;
+      }
+
+      /* Rounded-Top Overlapping Sheet Card Matching Reference Mobile Sheet */
+      .pdp-info-panel {
+        position: static;
+        max-height: none;
+        overflow: visible;
+        background: #FFFFFF;
+        border-radius: 20px 20px 0 0;
+        border-top: 1px solid #EBEBEB;
+        box-shadow: 0 -6px 22px rgba(0, 0, 0, 0.06);
+        padding: 22px 18px 24px;
+        margin-top: 4px;
+      }
+
       .pdp-rel-card {
-        flex: 0 0 50%;
-        width: 50%;
-        min-width: 50%;
+        flex: 0 0 calc((100% - 8px) / 2);
+        width: calc((100% - 8px) / 2);
+        min-width: calc((100% - 8px) / 2);
       }
-      .pdp-category-strip {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+      .pdp-monogram-input {
+        font-size: max(16px, 16px) !important;
       }
     }
+
+    @media (max-width: 340px) {
+      .pdp-thumb-btn { width: 64px; height: 64px; }
+      .pdp-info-panel { padding: 18px 12px 20px; }
+      .pdp-related-section { padding: 24px 12px 36px; }
+    }
   </style>
-  <link rel="stylesheet" href="verb_responsive.css?v=10">
 </head>
 <body>
 
   <!-- =========================================================================
-       1. PIXEL-LOCKED VERB AND CO HEADER (100% IDENTICAL ACROSS ALL 11 PAGES)
+       1. PIXEL-LOCKED VERB &amp; CO. HEADER (IDENTICAL ACROSS ALL STOREFRONT PAGES)
        ========================================================================= -->
   <header id="posh-header">
     <div class="header-container-trio">
       <nav class="header-left-nav">
-        <!-- Dropdown 1: GENT -->
         <div class="nav-dropdown-wrap" data-menu="men">
           <button class="nav-trigger-btn" type="button" data-href="bags.html?gender=men" aria-expanded="false" aria-haspopup="true">
             <span>GENT</span>
@@ -958,11 +1115,11 @@
               </div>
               <div class="mega-visuals-col">
                 <a href="bags.html?gender=men" class="mega-card-item">
-                  <img src="extracted_assets/store/images/backpack/img_01.jpg" alt="Gent Collection" loading="lazy" decoding="async">
+                  <img src="extracted_assets/store/images/backpack/img_01.jpg" alt="Gent Collection" loading="lazy" decoding="async" width="960" height="1200" srcset="extracted_assets/store/images/backpack/img_01-640w.webp 640w, extracted_assets/store/images/backpack/img_01.webp 960w" sizes="(max-width: 768px) 100vw, 50vw">
                   <span class="mega-card-pill pill-light">GENT</span>
                 </a>
                 <a href="accessories.html" class="mega-card-item">
-                  <img src="extracted_assets/store/images/sunglass-holder/img_03.jpg" alt="Accessories" loading="lazy" decoding="async">
+                  <img src="extracted_assets/store/images/sunglass-holder/img_03.jpg" alt="Accessories" loading="lazy" decoding="async" width="960" height="1200" srcset="extracted_assets/store/images/sunglass-holder/img_03-640w.webp 640w, extracted_assets/store/images/sunglass-holder/img_03.webp 960w" sizes="(max-width: 768px) 100vw, 50vw">
                   <span class="mega-card-pill pill-light">ACCESSORIES</span>
                 </a>
               </div>
@@ -970,7 +1127,6 @@
           </div>
         </div>
 
-        <!-- Dropdown 2: MUSE -->
         <div class="nav-dropdown-wrap" data-menu="women">
           <button class="nav-trigger-btn" type="button" data-href="women.html" aria-expanded="false" aria-haspopup="true">
             <span>MUSE</span>
@@ -984,11 +1140,11 @@
               </div>
               <div class="mega-visuals-col">
                 <a href="women.html" class="mega-card-item">
-                  <img src="extracted_assets/store/images/victoria/img_02.jpg" alt="Muse Collection" loading="lazy" decoding="async">
+                  <img src="extracted_assets/store/images/victoria/img_02.jpg" alt="Muse Collection" loading="lazy" decoding="async" width="959" height="1200" srcset="extracted_assets/store/images/victoria/img_02-640w.webp 640w, extracted_assets/store/images/victoria/img_02.webp 959w" sizes="(max-width: 768px) 100vw, 50vw">
                   <span class="mega-card-pill pill-light">MUSE</span>
                 </a>
                 <a href="accessories.html" class="mega-card-item">
-                  <img src="extracted_assets/store/images/sunglass-holder/img_03.jpg" alt="Accessories" loading="lazy" decoding="async">
+                  <img src="extracted_assets/store/images/sunglass-holder/img_03.jpg" alt="Accessories" loading="lazy" decoding="async" width="960" height="1200" srcset="extracted_assets/store/images/sunglass-holder/img_03-640w.webp 640w, extracted_assets/store/images/sunglass-holder/img_03.webp 960w" sizes="(max-width: 768px) 100vw, 50vw">
                   <span class="mega-card-pill pill-light">ACCESSORIES</span>
                 </a>
               </div>
@@ -996,7 +1152,6 @@
           </div>
         </div>
 
-        <!-- Dropdown 3: PROFESSIONALS -->
         <div class="nav-dropdown-wrap" data-menu="professionals">
           <button class="nav-trigger-btn" type="button" data-href="professionals.html" aria-expanded="false" aria-haspopup="true">
             <span>PROFESSIONALS</span>
@@ -1010,11 +1165,11 @@
               </div>
               <div class="mega-visuals-col">
                 <a href="professionals.html?gender=men" class="mega-card-item">
-                  <img src="extracted_assets/store/images/urban-exclusive/img_01.jpg" alt="Gent Professionals" loading="lazy" decoding="async">
+                  <img src="extracted_assets/store/images/urban-exclusive/img_01.jpg" alt="Gent Professionals" loading="lazy" decoding="async" width="960" height="1200" srcset="extracted_assets/store/images/urban-exclusive/img_01-640w.webp 640w, extracted_assets/store/images/urban-exclusive/img_01.webp 960w" sizes="(max-width: 768px) 100vw, 50vw">
                   <span class="mega-card-pill pill-light">FOR GENT</span>
                 </a>
                 <a href="professionals.html?gender=women" class="mega-card-item">
-                  <img src="extracted_assets/store/images/victoria/img_01.jpg" alt="Muse Professionals" loading="lazy" decoding="async">
+                  <img src="extracted_assets/store/images/victoria/img_01.jpg" alt="Muse Professionals" loading="lazy" decoding="async" width="960" height="1200" srcset="extracted_assets/store/images/victoria/img_01-640w.webp 640w, extracted_assets/store/images/victoria/img_01.webp 960w" sizes="(max-width: 768px) 100vw, 50vw">
                   <span class="mega-card-pill pill-light">FOR MUSE</span>
                 </a>
               </div>
@@ -1022,10 +1177,8 @@
           </div>
         </div>
 
-        <!-- Item 4: ACCESSORIES -->
         <a href="accessories.html" class="nav-static-link">ACCESSORIES</a>
 
-        <!-- Dropdown 5: BAGPACK -->
         <div class="nav-dropdown-wrap" data-menu="bagpack">
           <button class="nav-trigger-btn" type="button" data-href="backpacks.html" aria-expanded="false" aria-haspopup="true">
             <span>BAGPACK</span>
@@ -1039,11 +1192,11 @@
               </div>
               <div class="mega-visuals-col">
                 <a href="backpacks.html?gender=men" class="mega-card-item">
-                  <img src="extracted_assets/products_hd/backpack_black.jpg" alt="Gent Bagpacks" loading="lazy" decoding="async">
+                  <img src="extracted_assets/products_hd/backpack_black.jpg" alt="Gent Bagpacks" loading="lazy" decoding="async" width="1440" height="1800" srcset="extracted_assets/products_hd/backpack_black-640w.webp 640w, extracted_assets/products_hd/backpack_black.webp 1440w" sizes="(max-width: 768px) 100vw, 50vw">
                   <span class="mega-card-pill pill-light">FOR GENT</span>
                 </a>
                 <a href="backpacks.html?gender=women" class="mega-card-item">
-                  <img src="extracted_assets/products_hd/amara_cognac.jpg" alt="Muse Bagpacks" loading="lazy" decoding="async">
+                  <img src="extracted_assets/products_hd/amara_cognac.jpg" alt="Muse Bagpacks" loading="lazy" decoding="async" width="1440" height="1800" srcset="extracted_assets/products_hd/amara_cognac-640w.webp 640w, extracted_assets/products_hd/amara_cognac.webp 1440w" sizes="(max-width: 768px) 100vw, 50vw">
                   <span class="mega-card-pill pill-light">FOR MUSE</span>
                 </a>
               </div>
@@ -1051,28 +1204,26 @@
           </div>
         </div>
 
-        <!-- Item 6: BESTSELLERS -->
         <a href="bestsellers.html" class="nav-static-link">BESTSELLERS</a>
         <a href="#track-order" class="nav-static-link">ORDER</a>
       </nav>
 
-      <!-- Center Brand Lockup -->
       <div class="header-center-lockup" id="header-center-brand">
-        <a href="verbandco.html" class="verb-morph-brand" aria-label="VERB AND CO Home">
+        <a href="verbandco.html" class="verb-morph-brand" aria-label="VERB &amp; CO. Home">
           <div class="verb-wordmark-box">
-            <span class="verb-wordmark-text">VERB AND CO</span>
+            <img src="logos/verb_and_co_horizontal.svg?v=3" alt="VERB &amp; CO." class="verb-header-logo-img" width="220" height="44" decoding="async">
           </div>
         </a>
       </div>
 
-      <!-- Right Utility Icons -->
       <nav class="header-right-nav">
         <div class="header-utility-icons">
           <a href="#search" class="util-icon-btn" title="Search" data-u-click="toggleSearchModal" data-u-arg="true" data-u-prevent="1" aria-label="Search">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           </a>
-          <a href="#account" class="util-icon-btn" title="Account Concierge" data-u-click="toggleConciergeDrawer" data-u-arg="true" data-u-prevent="1" aria-label="Account Concierge">
+          <a href="#account" class="util-icon-btn util-signin-btn" title="Sign In / My Account" data-u-click="openAccountModal" data-u-prevent="1" aria-label="Sign In">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span class="util-signin-label">Sign In</span>
           </a>
           <a href="#cart" class="util-icon-btn util-cart-badge" title="Shopping Bag" data-u-click="toggleCartDrawer" data-u-arg="true" data-u-prevent="1" aria-label="Shopping Bag">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
@@ -1088,230 +1239,273 @@
 
   <main>
     <!-- =====================================================================
-         SECTION 1: FLUSH 2-COLUMN FOLDER GALLERY + STICKY RIGHT ATELIER PANEL
+         SECTION 1: 3-COLUMN LEATHER GOODS PDP (STICKY THUMBS | 1+2 GALLERY | STICKY PANEL)
          ===================================================================== -->
     <section class="pdp-split-section">
-      <!-- Left: All Photos from the Product Folder -->
-      <div class="pdp-gallery-wrap">
-        <div class="pdp-photo-grid" id="pdp-photo-grid"></div>
-        <span class="pdp-mob-counter" id="pdp-mob-counter">1 / 1</span>
+      <!-- Left + Center Media Column -->
+      <div class="pdp-left-media">
+        <div class="pdp-thumb-rail" id="pdp-thumb-rail" aria-label="Product thumbnails"></div>
+        <div class="pdp-gallery-wrap">
+          <div class="pdp-photo-grid" id="pdp-photo-grid"></div>
+          <span class="pdp-mob-counter" id="pdp-mob-counter">1 / 1</span>
+        </div>
       </div>
 
-      <!-- Right: Sticky Atelier Information & Add to Cart -->
+      <!-- Right Sticky Product Info & Actions -->
       <div class="pdp-info-panel">
-        <nav class="pdp-breadcrumb" aria-label="Breadcrumb">
-          <a href="verbandco.html">VERB AND CO</a>
-          <span>/</span>
-          <a href="bags.html" id="pdp-bc-cat">COLLECTION</a>
-          <span>/</span>
-          <span id="pdp-bc-current">Product</span>
-        </nav>
-
-        <div class="pdp-eyebrow-badge" id="pdp-eyebrow-badge">VERB AND CO ATELIER</div>
-        <h1 class="pdp-title" id="pdp-title">Loading...</h1>
-
-        <div class="pdp-price-row">
-          <div class="pdp-price" id="pdp-price">Tk 0.00 BDT</div>
-          <span class="pdp-stock-tag"><span class="pdp-stock-dot"></span>In Stock · Banani Flagship</span>
-        </div>
-
-        <div class="pdp-pills-row" id="pdp-pills-row"></div>
-
-        <div class="pdp-color-block">
-          <p class="pdp-color-label">Color: <strong id="pdp-color-name">Signature</strong></p>
-          <div class="pdp-color-swatches" id="pdp-color-swatches"></div>
-        </div>
-
-        <div class="pdp-cta-stack">
-          <button type="button" class="pdp-add-btn" id="pdp-add-to-cart-btn">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
-            <span>Add to cart</span>
-          </button>
-          <button type="button" class="pdp-wa-link" id="pdp-wa-direct-btn">
-            <span>Direct WhatsApp Concierge Order</span>
-          </button>
-        </div>
-
-        <!-- Restructured Maison Product Details & Accordions -->
-        <div class="pdp-accordions">
-          <!-- Accordion 1: Product Details (Open by Default) -->
-          <div class="pdp-acc-item open">
-            <button type="button" class="pdp-acc-trigger" aria-expanded="true">
-              <span>Product Details &amp; Specifications</span>
-              <span class="pdp-acc-icon">+</span>
+        <div class="pdp-info-inner">
+          <div class="pdp-title-row">
+            <h1 class="pdp-title" id="pdp-title">Loading...</h1>
+            <button type="button" class="pdp-bookmark-btn" id="pdp-bookmark-btn" aria-label="Save item" aria-pressed="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+              </svg>
             </button>
-            <div class="pdp-acc-body">
-              <p class="pdp-story-p" id="pdp-story-lead"></p>
-              <p class="pdp-story-p" id="pdp-story-sublead"></p>
+          </div>
 
-              <h3 class="pdp-spec-headline" id="pdp-spec-headline">Perfectly Proportioned &amp; Smartly Designed</h3>
-              <table class="pdp-spec-table">
-                <thead>
-                  <tr>
-                    <th>Attribute</th>
-                    <th>Detail</th>
-                  </tr>
-                </thead>
-                <tbody id="pdp-spec-tbody"></tbody>
-              </table>
+          <div class="pdp-price" id="pdp-price">0৳</div>
+          <p class="pdp-shipping-note">
+            <button type="button" class="pdp-inline-link" id="pdp-jump-shipping">Shipping</button> calculated at checkout.
+          </p>
 
-              <ul class="pdp-craft-bullets" id="pdp-craft-bullets"></ul>
+          <!-- Color Variant Pills -->
+          <div class="pdp-color-block">
+            <p class="pdp-micro-label">Color · <span id="pdp-color-name">Signature</span></p>
+            <div class="pdp-color-swatches" id="pdp-color-swatches"></div>
+            <button type="button" class="pdp-custom-link" id="pdp-open-monogram-btn">Personalize Monogram / Bespoke Order</button>
+          </div>
+
+          <!-- Quantity Stepper -->
+          <div class="pdp-qty-block">
+            <span class="pdp-micro-label">Quantity</span>
+            <div class="pdp-qty-box">
+              <button type="button" class="pdp-qty-btn" id="pdp-qty-dec" aria-label="Decrease quantity">&minus;</button>
+              <span class="pdp-qty-val" id="pdp-qty-val" aria-live="polite">1</span>
+              <button type="button" class="pdp-qty-btn" id="pdp-qty-inc" aria-label="Increase quantity">+</button>
             </div>
           </div>
 
-          <!-- Accordion 2: Complimentary Monogramming (Innovation) -->
-          <div class="pdp-acc-item">
-            <button type="button" class="pdp-acc-trigger" aria-expanded="false">
-              <span>Complimentary Blind-Emboss Monogram (Optional)</span>
-              <span class="pdp-acc-icon">+</span>
-            </button>
-            <div class="pdp-acc-body">
-              <p class="pdp-story-p">Personalize your leather piece or corporate gift with complimentary blind-embossed initials at our Banani studio before dispatch:</p>
-              <div class="pdp-monogram-box">
-                <input type="text" id="pdp-monogram-input" class="pdp-monogram-input" placeholder="Enter initials (e.g. S.I)" maxlength="5">
-                <span class="pdp-monogram-tag" id="pdp-monogram-preview">U.M</span>
+          <!-- Primary Add to Cart + Buy It Now -->
+          <div class="pdp-cta-stack">
+            <button type="button" class="pdp-add-btn" id="pdp-add-to-cart-btn">ADD TO CART</button>
+            <button type="button" class="pdp-buy-btn" id="pdp-buy-now-btn">BUY IT NOW</button>
+          </div>
+
+          <!-- Collapsible Accordions -->
+          <div class="pdp-accordions">
+            <div class="pdp-acc-item" id="pdp-acc-details">
+              <button type="button" class="pdp-acc-trigger" aria-expanded="false">
+                <span>Product Details</span>
+                <span class="pdp-acc-icon">+</span>
+              </button>
+              <div class="pdp-acc-body">
+                <div class="pdp-promise-stack">
+                  <div class="pdp-promise-card">
+                    <svg class="pdp-promise-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                      <path d="M9 12l2 2 4-4"></path>
+                    </svg>
+                    <div>
+                      <p class="pdp-promise-title">Defined by Craftsmanship</p>
+                      <p class="pdp-promise-desc">100% full-grain and top-grain Nubuck leather sculpted by hand</p>
+                    </div>
+                  </div>
+                  <div class="pdp-promise-card">
+                    <svg class="pdp-promise-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9"></circle>
+                      <path d="M12 7v5l3 2"></path>
+                    </svg>
+                    <div>
+                      <p class="pdp-promise-title">Lifetime Atelier Support</p>
+                      <p class="pdp-promise-desc">Complimentary dust bag, stitching care &amp; conditioning service</p>
+                    </div>
+                  </div>
+                  <div class="pdp-promise-card">
+                    <svg class="pdp-promise-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                      <rect x="1" y="4" width="15" height="13" rx="1"></rect>
+                      <path d="M16 8h4l3 3v6h-7V8z"></path>
+                      <circle cx="5.5" cy="18.5" r="2"></circle>
+                      <circle cx="18.5" cy="18.5" r="2"></circle>
+                    </svg>
+                    <div>
+                      <p class="pdp-promise-title">Express Nationwide Shipping</p>
+                      <p class="pdp-promise-desc">Quick 24–48h doorstep delivery in Dhaka &amp; across Bangladesh</p>
+                    </div>
+                  </div>
+                  <div class="pdp-promise-card">
+                    <svg class="pdp-promise-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                      <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                      <line x1="2" y1="10" x2="22" y2="10"></line>
+                    </svg>
+                    <div>
+                      <p class="pdp-promise-title">Secure Payment</p>
+                      <p class="pdp-promise-desc">bKash, Nagad, VISA, Mastercard, AMEX &amp; Cash on Delivery</p>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="pdp-story-p" id="pdp-story-lead"></p>
+                <p class="pdp-story-p" id="pdp-story-sublead"></p>
+                <div class="pdp-pills-row" id="pdp-pills-row"></div>
+                <table class="pdp-spec-table">
+                  <thead>
+                    <tr>
+                      <th>Attribute</th>
+                      <th>Detail</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pdp-spec-tbody"></tbody>
+                </table>
+                <ul class="pdp-craft-bullets" id="pdp-craft-bullets"></ul>
+              </div>
+            </div>
+
+            <div class="pdp-acc-item" id="pdp-acc-monogram">
+              <button type="button" class="pdp-acc-trigger" aria-expanded="false">
+                <span>Monogramming (Complimentary)</span>
+                <span class="pdp-acc-icon">+</span>
+              </button>
+              <div class="pdp-acc-body">
+                <p class="pdp-story-p">Add complimentary blind-embossed initials at our Banani atelier before dispatch (optional):</p>
+                <div class="pdp-monogram-box">
+                  <input type="text" id="pdp-monogram-input" class="pdp-monogram-input" placeholder="Initials (e.g. S.I)" maxlength="5">
+                  <span class="pdp-monogram-tag" id="pdp-monogram-preview">U.M</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pdp-acc-item" id="pdp-acc-shipping">
+              <button type="button" class="pdp-acc-trigger" aria-expanded="false">
+                <span>Shipping</span>
+                <span class="pdp-acc-icon">+</span>
+              </button>
+              <div class="pdp-acc-body">
+                <ul class="pdp-craft-bullets" style="margin-top:0;">
+                  <li><strong>Inside Dhaka (৳100):</strong> 24–48 hours express doorstep delivery.</li>
+                  <li><strong>Outside Dhaka (৳130):</strong> 2–4 business days insured nationwide courier across Bangladesh.</li>
+                  <li><strong>Banani Studio Pickup (Free):</strong> Stitches BD, House 142, Road 12, Banani, Dhaka.</li>
+                  <li><strong>Leather Care:</strong> Store in the included VERB &amp; CO. dust bag and wipe with a soft dry cloth.</li>
+                </ul>
               </div>
             </div>
           </div>
 
-          <!-- Accordion 3: Delivery, Studio Pickup & Leather Care -->
-          <div class="pdp-acc-item">
-            <button type="button" class="pdp-acc-trigger" aria-expanded="false">
-              <span>Delivery, Studio Pickup &amp; Leather Care</span>
-              <span class="pdp-acc-icon">+</span>
+          <!-- Share -->
+          <div class="pdp-share-row">
+            <button type="button" class="pdp-share-btn" id="pdp-share-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                <polyline points="16 6 12 2 8 6"></polyline>
+                <line x1="12" y1="2" x2="12" y2="15"></line>
+              </svg>
+              <span>Share</span>
             </button>
-            <div class="pdp-acc-body">
-              <ul class="pdp-craft-bullets" style="margin-top:0;">
-                <li><strong>Dhaka Express Delivery:</strong> 24–48 hours doorstep delivery with Cash on Delivery or bKash/Nagad.</li>
-                <li><strong>Nationwide Courier:</strong> Insured packaging across Bangladesh within 2–4 business days.</li>
-                <li><strong>Banani Flagship Pickup:</strong> Inspect and collect in person at Stitches BD, House 142, Road 12, Banani, Dhaka.</li>
-                <li><strong>Leather Care:</strong> Wipe gently with a soft dry cloth and condition periodically with neutral leather balm; store in the included VERB AND CO dust bag away from direct moisture.</li>
-              </ul>
-            </div>
+            <span class="pdp-share-status" id="pdp-share-status" aria-live="polite"></span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         SECTION 2: IN MOTION — PRODUCT-RELATED REELS SHOWCASE
+         SECTION 2: YOU MAY ALSO LIKE (Matches Reference Recommended Cards)
          ===================================================================== -->
-    <section class="pdp-reels-section" id="pdp-reels-section">
-      <div class="pdp-reels-inner">
-        <p class="pdp-section-eyebrow">IN MOTION · ATELIER FILM</p>
-        <h2 class="pdp-section-heading">See the Craftsmanship Up Close</h2>
-        <div class="pdp-reels-grid" id="pdp-reels-grid"></div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         SECTION 3: SMART CATEGORY-AWARE RELATED ITEMS CAROUSEL
-         ===================================================================== -->
-    <section class="pdp-related-section">
+    <section class="pdp-related-section" id="pdp-related-section">
       <div class="pdp-related-header">
-        <h2 class="pdp-related-title">Related items</h2>
+        <h2 class="pdp-related-title">You may also like</h2>
         <div class="pdp-rel-controls">
           <button type="button" class="pdp-rel-tab-btn active" data-rel-mode="related">Related</button>
-          <button type="button" class="pdp-rel-tab-btn" data-rel-mode="all_bags">All Bags (Gent &amp; Muse)</button>
+          <button type="button" class="pdp-rel-tab-btn" data-rel-mode="recently_viewed">Recently Viewed</button>
+          <button type="button" class="pdp-rel-tab-btn" data-rel-mode="all_bags">All Bags</button>
           <button type="button" class="pdp-rel-tab-btn" data-rel-mode="accessories">Accessories</button>
-          <button type="button" class="pdp-rel-arrow" id="pdp-rel-prev" aria-label="Scroll left">‹</button>
-          <button type="button" class="pdp-rel-arrow" id="pdp-rel-next" aria-label="Scroll right">›</button>
+          <button type="button" class="pdp-rel-arrow" id="pdp-rel-prev" aria-label="Scroll left">&lsaquo;</button>
+          <button type="button" class="pdp-rel-arrow" id="pdp-rel-next" aria-label="Scroll right">&rsaquo;</button>
         </div>
       </div>
       <div class="pdp-related-track" id="pdp-related-track"></div>
     </section>
 
-    <!-- =====================================================================
-         SECTION 4: BOTTOM CATEGORY DISCOVERY STRIP (GENT · MUSE · ACCESSORIES · PROFESSIONALS)
-         ===================================================================== -->
-    <section class="pdp-category-strip" aria-label="Explore Collections">
-      <a href="bags.html?gender=men" class="pdp-cat-tile">
-        <img src="extracted_assets/store/images/backpack/img_01.jpg" alt="Gent Collection" loading="lazy" decoding="async">
-        <span class="pdp-cat-label">Gent</span>
-      </a>
-      <a href="women.html" class="pdp-cat-tile">
-        <img src="extracted_assets/store/images/victoria/img_02.jpg" alt="Muse Collection" loading="lazy" decoding="async">
-        <span class="pdp-cat-label">Muse</span>
-      </a>
-      <a href="accessories.html" class="pdp-cat-tile">
-        <img src="extracted_assets/store/images/sunglass-holder/img_03.jpg" alt="Accessories" loading="lazy" decoding="async">
-        <span class="pdp-cat-label">Accessories</span>
-      </a>
-      <a href="professionals.html" class="pdp-cat-tile">
-        <img src="extracted_assets/store/images/executive/img_01.jpg" alt="Professionals Collection" loading="lazy" decoding="async">
-        <span class="pdp-cat-label">Professionals</span>
-      </a>
-    </section>
+    <!-- Patron Appreciation Spotlight (Design 06 below You may also like) -->
+    <section class="patron-spotlight-section" id="patron-reviews-spotlight" aria-label="Patron Appreciation Customer Reviews"></section>
   </main>
 
   <!-- =========================================================================
-       5. UNIFIED PIXEL-LOCKED VERB AND CO FOOTER
+       UNIFIED PIXEL-LOCKED VERB &amp; CO. FOOTER
        ========================================================================= -->
   <footer id="site-footer" class="verb-footer">
     <div class="container footer-grid-balanced">
       <div class="footer-brand-column">
         <div class="footer-brand-box">
-          <img src="verb_crest_forest.svg?v=2" alt="VERB AND CO Crest Logo" style="height: 105px; width: auto; object-fit: contain;" decoding="async">
+          <img src="logos/verb_and_co_stacked.svg?v=3" alt="VERB &amp; CO. Crest Logo" style="height: 105px; width: auto; object-fit: contain;" decoding="async">
         </div>
         <p style="color: rgba(24, 43, 31, 0.84); font-size: 0.96rem; line-height: 1.68; margin-bottom: 1.35rem; max-width: 44ch;">
-          VERB AND CO blends cutting-edge fashion with artisanal craftsmanship. Elevate your look with our meticulously crafted leather goods.
+          VERB &amp; CO. blends cutting-edge fashion with artisanal craftsmanship. Elevate your look with our meticulously crafted leather goods.
         </p>
         <div class="footer-social-icons">
           <a href="https://instagram.com/verbandco_bd" target="_blank" rel="noopener noreferrer" title="Instagram" class="footer-icon-link" aria-label="Instagram">
-            <img src="social_logos/instagram.svg" alt="Instagram" decoding="async">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
           </a>
           <a href="https://wa.me/8801774041984" target="_blank" rel="noopener noreferrer" title="WhatsApp Concierge" class="footer-icon-link" aria-label="WhatsApp Concierge">
-            <img src="social_logos/whatsapp.svg" alt="WhatsApp" decoding="async">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
           </a>
-          <a href="https://facebook.com/verbandco.bd/" target="_blank" rel="noopener noreferrer" title="Facebook" class="footer-icon-link" aria-label="Facebook">
-            <img src="social_logos/facebook.svg" alt="Facebook" decoding="async">
+          <a href="https://www.facebook.com/verbandco" target="_blank" rel="noopener noreferrer" title="Facebook" class="footer-icon-link" aria-label="Facebook">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"></path>
+            </svg>
           </a>
           <a href="mailto:concierge@verbanco.com.bd" title="Email" class="footer-icon-link" aria-label="Email">
-            <img src="social_logos/email.svg" alt="Email" decoding="async">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="M22 6l-10 7L2 6"></path>
+            </svg>
           </a>
         </div>
       </div>
 
       <div class="footer-links-columns">
         <div>
-          <p class="footer-heading" style="color: #182B1F; font-size: 0.84rem; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 1.15rem; font-weight: 700;">Collections &amp; Boutiques</p>
-          <ul class="footer-links" style="list-style: none; display: flex; flex-direction: column; gap: 0.72rem;">
-            <li><a href="professionals.html" style="color: rgba(24, 43, 31, 0.84); text-decoration: none; font-size: 0.88rem;">Professionals</a></li>
-            <li><a href="accessories.html" style="color: rgba(24, 43, 31, 0.84); text-decoration: none; font-size: 0.88rem;">Accessories</a></li>
-            <li><a href="backpacks.html" style="color: rgba(24, 43, 31, 0.84); text-decoration: none; font-size: 0.88rem;">Bagpack</a></li>
-            <li><a href="#track-order" style="color: rgba(24, 43, 31, 0.84); text-decoration: none; font-size: 0.88rem;">Track My Order</a></li>
-            <li><a href="https://ilhanshakilce-afk.github.io/raw-corporation/" target="_blank" rel="noopener noreferrer" style="color: #7A5C38; text-decoration: none; font-size: 0.88rem;">← Return to RAW Atelier</a></li>
+          <p class="footer-heading">Policies</p>
+          <ul class="footer-links">
+            <li><a href="#shipping" data-u-policy="shipping">Shipping</a></li>
+            <li><a href="#exchanges-returns" data-u-policy="returns">Exchanges and Returns</a></li>
+            <li><a href="#terms" data-u-policy="terms">Terms of Service</a></li>
+            <li><a href="#privacy" data-u-policy="privacy">Privacy Policy</a></li>
           </ul>
         </div>
 
         <div>
-          <p class="footer-heading" style="color: #182B1F; font-size: 0.84rem; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 1.15rem; font-weight: 700;">Flagship Salon &amp; Concierge</p>
-          <ul class="footer-links" style="list-style: none; display: flex; flex-direction: column; gap: 0.72rem;">
-            <li><span style="color: #182B1F; font-size: 0.88rem; font-weight: 600;">Banani Flagship Studio</span></li>
-            <li><span class="footer-address-nowrap" style="color: rgba(24, 43, 31, 0.84); font-size: 0.85rem;">Stitches BD, House 142, Road 12, Banani, Dhaka</span></li>
-            <li><a href="tel:01774041984" style="color: #7A5C38; text-decoration: none; font-size: 0.88rem;">Concierge: 01774-041984</a></li>
-            <li><a href="mailto:concierge@verbanco.com.bd" style="color: rgba(24, 43, 31, 0.84); text-decoration: none; font-size: 0.88rem;">concierge@verbanco.com.bd</a></li>
+          <p class="footer-heading">General</p>
+          <ul class="footer-links">
+            <li><a href="#size-guide" data-u-policy="size-guide">Size Guide</a></li>
+            <li><a href="#care-guide" data-u-policy="care-guide">Care Guide</a></li>
+            <li><a href="#contact" data-u-policy="contact">Contact</a></li>
+            <li><a href="#about" data-u-policy="about">About Us</a></li>
           </ul>
         </div>
       </div>
     </div>
 
-    <div class="container" style="max-width: 1400px; margin: 0 auto; border-top: 1px solid rgba(24, 43, 31, 0.14); padding-top: 1.25rem; display: flex; justify-content: flex-start; align-items: center; font-size: 0.78rem; color: rgba(24, 43, 31, 0.72);">
-      <div>
-        <p style="margin: 0;">© 2026 VERB AND CO. All Rights Reserved. A Haute Couture Diffusion Trademark of RAW Corporation.</p>
-      </div>
+    <div class="footer-copyright-bar">
+      <p>2026 &copy; VERB &amp; CO. All Rights Reserved. A Haute Couture Diffusion Trademark of RAW Corporation.</p>
     </div>
+
+    <div class="footer-giant-watermark" aria-hidden="true">VERB &amp; CO.</div>
   </footer>
 
   <!-- Mobile Navigation Drawer -->
   <div id="mobile-drawer-overlay" class="overlay-backdrop left-drawer" data-u-backdrop="toggleMobileDrawer">
     <div class="side-drawer-panel">
       <div class="drawer-header-bar">
-        <span class="drawer-title">VERB AND CO Menu</span>
+        <span class="drawer-title">VERB &amp; CO. Menu</span>
         <button type="button" class="drawer-close-x" data-u-click="toggleMobileDrawer" data-u-arg="false" aria-label="Close menu">&times;</button>
       </div>
       <nav class="mobile-nav-links">
-        <a href="verbandco.html">VERB AND CO Home</a>
+        <a href="verbandco.html">VERB &amp; CO. Home</a>
         <a href="bags.html?gender=men">GENT Collection</a>
         <a href="women.html">MUSE Collection</a>
         <a href="professionals.html?gender=men">PROFESSIONALS - For Gent</a>
@@ -1321,69 +1515,25 @@
         <a href="backpacks.html?gender=women">BAGPACK - For Muse</a>
         <a href="backpacks.html">ALL BAGPACKS</a>
         <a href="bestsellers.html">BESTSELLERS</a>
-        <a href="#track-order" data-u-click="toggleMobileDrawer" data-u-arg="false">ORDER — Track My Order</a>
+        <a href="#track-order" data-u-click="toggleMobileDrawer" data-u-arg="false">ORDER &mdash; Track My Order</a>
       </nav>
     </div>
   </div>
 
-  <!-- Fullscreen Photo Lightbox -->
-  <div class="pdp-lightbox" id="pdp-lightbox" role="dialog" aria-modal="true" aria-label="Product photo zoom">
-    <button type="button" class="pdp-lb-btn pdp-lb-close" id="pdp-lb-close" aria-label="Close zoom">&times;</button>
-    <button type="button" class="pdp-lb-btn pdp-lb-prev" id="pdp-lb-prev" aria-label="Previous photo">‹</button>
-    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" class="pdp-lb-img" id="pdp-lightbox-img" decoding="async">
-    <button type="button" class="pdp-lb-btn pdp-lb-next" id="pdp-lb-next" aria-label="Next photo">›</button>
-    <div class="pdp-lb-count" id="pdp-lightbox-count">1 / 1</div>
+  <!-- Fullscreen White Vertical Scroll Media Gallery Modal (Matches Reference Photo Click Modal) -->
+  <div class="pdp-lightbox" id="pdp-lightbox" role="dialog" aria-modal="true" aria-label="Product media gallery">
+    <button type="button" class="pdp-lb-close" id="pdp-lb-close" aria-label="Close media gallery">&times;</button>
+    <div class="pdp-lb-stack" id="pdp-lb-stack"></div>
   </div>
 
   <script defer src="products_data.js"></script>
-  <script>
-    function toggleMobileDrawer(open) {
-      var el = document.getElementById('mobile-drawer-overlay');
-      if (el) el.classList.toggle('open', !!open);
-    }
-    window.toggleDrawer = toggleMobileDrawer;
-
-    (function initHeaderDropdowns() {
-      var dropdowns = document.querySelectorAll('.nav-dropdown-wrap');
-      dropdowns.forEach(function (wrap) {
-        var btn = wrap.querySelector('.nav-trigger-btn');
-        var closeTimer = null;
-        wrap.addEventListener('mouseenter', function () {
-          if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
-          dropdowns.forEach(function (w) { if (w !== wrap) w.classList.remove('is-open'); });
-          wrap.classList.add('is-open');
-        });
-        wrap.addEventListener('mouseleave', function () {
-          closeTimer = setTimeout(function () { wrap.classList.remove('is-open'); }, 200);
-        });
-        if (btn) {
-          btn.addEventListener('click', function (e) {
-            var targetHref = btn.getAttribute('data-href');
-            var isHoverDevice = window.matchMedia && window.matchMedia('(hover: hover)').matches;
-            if (targetHref && (isHoverDevice || wrap.classList.contains('is-open'))) {
-              window.location.href = targetHref;
-              return;
-            }
-            e.preventDefault();
-            e.stopPropagation();
-            var wasOpen = wrap.classList.contains('is-open');
-            dropdowns.forEach(function (w) { w.classList.remove('is-open'); });
-            if (!wasOpen) wrap.classList.add('is-open');
-          });
-        }
-      });
-      document.addEventListener('click', function (e) {
-        if (!e.target.closest('.nav-dropdown-wrap')) {
-          dropdowns.forEach(function (w) { w.classList.remove('is-open'); });
-        }
-      });
-    })();
-  </script>
+  <script src="scripts/product_1.js"></script>
   <script defer src="verb_search.js?v=5"></script>
   <script defer src="verb_account.js?v=3"></script>
-  <script defer src="verb_cart.js?v=4"></script>
-  <script defer src="verb_gallery_scrub.js?v=8"></script>
-  <script defer src="verb_product_page.js?v=2"></script>
+  <script defer src="verb_cart.js?v=8"></script>
+  <script defer src="verb_gallery_scrub.js?v=9"></script>
+  <script defer src="verb_product_page.js?v=10"></script>
+  <script defer src="scripts/verbandco_3.js?v=3"></script>
   <script defer src="verb_csp_events.js?v=1"></script>
 </body>
 </html>

@@ -368,23 +368,44 @@ def test_full_auth_otp_lockout_single_use_and_server_priced_order(live_server):
     assert "deliveryAddress" not in tracked
 
 
-def test_otp_five_wrong_attempts_lockout(live_server):
-    port, _, _, _ = live_server
+def test_otp_three_wrong_attempts_lockout_and_argon2_storage(live_server):
+    port, db, redis_store, _ = live_server
     status, _, raw = _http_req(
         port, "POST", "/api/auth/send-otp",
         body={"email": "lockout@example.com"},
         headers={"Host": f"localhost:{port}"},
     )
     assert status == 200
-    real_code = json.loads(raw)["previewCode"]
+    payload = json.loads(raw)
+    assert payload.get("ttl") == 60
+    assert payload.get("maxAttempts") == 3
+    real_code = payload["previewCode"]
     assert len(real_code) == 6
+
+    # Stored hash in Redis & SQLite must be Argon2id, never plaintext
+    redis_rec = redis_store.get_otp("login", "lockout@example.com")
+    assert redis_rec and str(redis_rec["code_hash"]).startswith("$argon2id$")
+    assert real_code not in str(redis_rec["code_hash"])
+    with db._conn(auth_system=True) as cur:
+        cur.execute(
+            "SELECT code_hash FROM otp_challenges WHERE purpose = %s AND email = %s",
+            ("login", "lockout@example.com"),
+        )
+        row = cur.fetchone()
+        assert row is not None and str(row["code_hash"]).startswith("$argon2id$")
+        assert real_code not in str(row["code_hash"])
+
     wrong = "111111" if real_code != "111111" else "222222"
 
-    for _ in range(5):
-        s, _, _ = _http_req(port, "POST", "/api/auth/verify-otp", body={"email": "lockout@example.com", "code": wrong})
+    for attempt in range(3):
+        s, _, err_raw = _http_req(port, "POST", "/api/auth/verify-otp", body={"email": "lockout@example.com", "code": wrong})
         assert s == 400
+        if attempt < 2:
+            assert json.loads(err_raw).get("attemptsLeft") == 2 - attempt
+        else:
+            assert json.loads(err_raw).get("expired") is True
 
-    # Even entering the real code now fails because challenge was purged after 5 attempts
+    # Even entering the real code now fails because challenge was purged after 3 attempts
     s, _, raw = _http_req(port, "POST", "/api/auth/verify-otp", body={"email": "lockout@example.com", "code": real_code})
     assert s == 400
     assert json.loads(raw).get("expired") is True
@@ -759,8 +780,8 @@ def test_customer_addresses_sessions_tickets_and_invoice_idor(live_server, monke
     s, _, raw = _http_req(port, "GET", "/api/account/me", headers={"Authorization": f"Bearer {tok_a2}"})
     assert s == 200 and json.loads(raw)["loggedIn"] is False
 
-    # 3. Order + Printable Server-Rendered Invoice (HTML + JSON) + XSS/IDOR checks
-    s, _, raw = _http_req(
+    # 3. WAF rejects XSS payload on order input (403); plus server-rendered Invoice escapes stored DB XSS safely
+    s_waf_xss, _, _ = _http_req(
         port, "POST", "/api/orders",
         body={
             "email": "cust.a@example.com",
@@ -774,8 +795,29 @@ def test_customer_addresses_sessions_tickets_and_invoice_idor(live_server, monke
         },
         headers={"Authorization": f"Bearer {tok_a1}"},
     )
+    assert s_waf_xss == 403
+
+    s, _, raw = _http_req(
+        port, "POST", "/api/orders",
+        body={
+            "email": "cust.a@example.com",
+            "customerName": "Nadia Rahman",
+            "streetAddress": "House 14, Road 11, Banani",
+            "city": "Dhaka",
+            "area": "Banani",
+            "phone": "01712345678",
+            "paymentMethod": "Cash on Delivery (COD)",
+            "items": [{"handle": "backpack", "title": "Urban Leather Bagpack", "color": "Onyx Black", "qty": 1}],
+        },
+        headers={"Authorization": f"Bearer {tok_a1}"},
+    )
     assert s == 201, raw
     order_no = json.loads(raw)["order"]["orderNo"]
+    with db._conn(auth_system=True) as cur:
+        cur.execute(
+            "UPDATE orders SET customer_name = %s WHERE order_no = %s",
+            ("Nadia Rahman <script>alert(1)</script>", order_no),
+        )
 
     s, hdrs, html_bytes = _http_req(
         port, "GET", f"/api/account/orders/invoice?order_no={order_no}&format=html",
@@ -2156,6 +2198,131 @@ def test_cross_device_html_css_safari_samsung_and_cwv_standards():
     assert "one-time-code" in acct_js
     for js_name, js_src in [("verb_cart.js", cart_js), ("verb_account.js", acct_js), ("verb_search.js", srch_js)]:
         assert "addEventListener('unload'" not in js_src and 'addEventListener("unload"' not in js_src, f"{js_name} breaks bfcache with unload"
+
+
+# =============================================================================
+# 10. ENTERPRISE PROTOCOLS: GOOGLE OAUTH 2.0, WAF/DDOS, TLS, LOGS, DAILY BACKUPS
+# =============================================================================
+def test_google_oauth_rs256_strict_verification_and_cookie(live_server, monkeypatch):
+    import jwt
+    from cryptography.hazmat.primitives.asymmetric import rsa
+    import verb_server
+
+    port, _, _, _ = live_server
+    priv = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    pub_jwk = json.loads(jwt.algorithms.RSAAlgorithm.to_jwk(priv.public_key()))
+    pub_jwk["kid"] = "test-google-kid-1"
+    pub_jwk["use"] = "sig"
+    pub_jwk["alg"] = "RS256"
+
+    monkeypatch.setenv("GOOGLE_CLIENT_ID", "test-client-id.apps.googleusercontent.com")
+    monkeypatch.setenv("GOOGLE_CLIENT_SECRET", "test-client-secret")
+    verb_server.GOOGLE_OAUTH.refresh_from_env("VERB_")
+
+    orig_verify = verb_server.GOOGLE_OAUTH.verify_id_token
+    monkeypatch.setattr(
+        verb_server.GOOGLE_OAUTH,
+        "verify_id_token",
+        lambda id_token, expected_nonce=None: orig_verify(
+            id_token,
+            expected_nonce=expected_nonce,
+            jwks_loader=lambda: {"keys": [pub_jwk]},
+        ),
+    )
+
+    now = int(time.time())
+    good_token = jwt.encode(
+        {
+            "iss": "https://accounts.google.com",
+            "aud": "test-client-id.apps.googleusercontent.com",
+            "sub": "google-uid-verb-1",
+            "email": "oauth.user@example.com",
+            "email_verified": True,
+            "name": "OAuth User",
+            "iat": now,
+            "exp": now + 300,
+        },
+        priv,
+        algorithm="RS256",
+        headers={"kid": "test-google-kid-1"},
+    )
+    unverified_token = jwt.encode(
+        {
+            "iss": "https://accounts.google.com",
+            "aud": "test-client-id.apps.googleusercontent.com",
+            "sub": "google-uid-unverified",
+            "email": "unverified@example.com",
+            "email_verified": False,
+            "iat": now,
+            "exp": now + 300,
+        },
+        priv,
+        algorithm="RS256",
+        headers={"kid": "test-google-kid-1"},
+    )
+
+    s, _, _ = _http_req(port, "POST", "/api/auth/google/verify", body={"credential": unverified_token})
+    assert s == 403
+
+    s, hdrs, raw = _http_req(
+        port,
+        "POST",
+        "/api/auth/google/verify",
+        body={"credential": good_token},
+        headers={"X-Forwarded-Proto": "https"},
+    )
+    assert s == 200
+    body = json.loads(raw)
+    assert body["ok"] is True and body["user"]["email"] == "oauth.user@example.com"
+    cookie = hdrs.get("set-cookie", "")
+    assert "HttpOnly" in cookie and "Secure" in cookie and "SameSite=Strict" in cookie
+
+
+def test_waf_blocks_attacks_and_tls_redirect_and_backup_restore(live_server, monkeypatch):
+    from pathlib import Path
+    import verb_server
+    import backup_and_restore
+
+    port, _, redis_store, _ = live_server
+
+    s_sqli, _, _ = _http_req(port, "GET", "/api/products?q=1'%20UNION%20SELECT%20password%20FROM%20users--")
+    assert s_sqli == 403
+
+    s_xss, _, _ = _http_req(port, "GET", "/api/products?q=%3Cscript%3Ealert(1)%3C/script%3E")
+    assert s_xss == 403
+
+    if hasattr(redis_store, "_mem"):
+        redis_store._mem.clear()
+    if hasattr(redis_store, "_ratelimits"):
+        redis_store._ratelimits.clear()
+
+    monkeypatch.setenv("VERB_FORCE_HTTPS", "1")
+    s_redir, redir_hdrs, _ = _http_req(
+        port, "GET", "/account.html",
+        headers={"Host": "verbanco.example", "X-Forwarded-Proto": "http"},
+    )
+    assert s_redir == 301
+    assert redir_hdrs.get("location", "").startswith("https://verbanco.example/account.html")
+    monkeypatch.delenv("VERB_FORCE_HTTPS", raising=False)
+
+    s_adm, adm_hdrs, _ = _http_req(
+        port, "POST", "/api/admin/login",
+        body={"passcode": verb_server.ADMIN_PASSCODE_PLAIN or "verb2026"},
+    )
+    assert s_adm == 200
+    adm_cookie = adm_hdrs.get("set-cookie", "").split(";")[0]
+
+    s_logs, _, logs_raw = _http_req(port, "GET", "/api/admin/security-logs", headers={"Cookie": adm_cookie})
+    assert s_logs == 200
+    events = json.loads(logs_raw)["events"]
+    assert any(e.get("event") == "waf_blocked" for e in events)
+
+    b_res = backup_and_restore.run_backup("VERB AND CO")
+    assert Path(b_res["archive"]).exists()
+    r_res = backup_and_restore.run_restore_test(Path(b_res["archive"]))
+    assert r_res["ok"] is True
+    assert r_res["verifiedFilesCount"] > 0
+    assert r_res["dbIntegrity"] in ("ok", "skipped-empty", "pg-dump-verified")
 
 
 
